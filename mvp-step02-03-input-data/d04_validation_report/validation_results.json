@@ -1,0 +1,1091 @@
+{
+  "summary": {
+    "total_checks": 42,
+    "passed_checks": 42,
+    "failed_checks": 0,
+    "overall_status": "PASS"
+  },
+  "metrics": {
+    "mode": "full",
+    "elapsed_sec": 8.24,
+    "determinism_seeds": {
+      "master_seed": 20250901,
+      "be_seed": 20250902,
+      "ga4_seed": 20250903,
+      "quality_test_seed": 20250904,
+      "python_random_policy": "Use dedicated random.Random(seed) instances per generator phase; sort all dict keys and entity iteration orders deterministically so re-running produces byte-identical outputs."
+    },
+    "entity_counts": {
+      "hotel_branches": 20,
+      "hotel_room_configs": 90,
+      "customer_requests": 13948,
+      "hotel_bids": 34800,
+      "bid_room_options": 32254,
+      "accommodation_bookings": 9123,
+      "ga4_raw_events_unique_stream": 181922,
+      "observation_windows_requests": 13948,
+      "observation_windows_bids": 34800,
+      "class_b_be_rows": 24,
+      "class_b_ga4_rows": 33,
+      "class_b_obs_rows": 1
+    },
+    "raw_status_distributions": {
+      "customer_requests.requestStatus": {
+        "completed": 9133,
+        "cancelled": 1736,
+        "expired": 2468,
+        "cancelledNoMatchedHotel": 472,
+        "open": 139
+      },
+      "hotel_bids.bidStatus": {
+        "accepted": 9143,
+        "rejected": 17406,
+        "expired": 6947,
+        "cancelledByHotel": 978,
+        "pending": 114,
+        "waiting": 212
+      },
+      "accommodation_bookings.bookingStatus": {
+        "CONFIRMED": 7836,
+        "CANCELLED": 832,
+        "REFUNDED": 455
+      },
+      "observation_windows_bids.coverage_all": {
+        "FULL": 24025,
+        "PARTIAL": 1527,
+        "NOT_APPLICABLE": 7485,
+        "UNKNOWN": 1763
+      },
+      "observation_windows_bids.coverage_submitted": {
+        "FULL": 24025,
+        "PARTIAL": 1527,
+        "UNKNOWN": 1763
+      }
+    },
+    "ga4_event_counts": {
+      "explore_stay_active_time_summary": 12047,
+      "explore_stay_description_engage": 8626,
+      "explore_stay_gallery_open": 5479,
+      "explore_stay_gallery_tab_switch": 2843,
+      "explore_stay_map_interact": 4732,
+      "explore_stay_media_click": 12263,
+      "explore_stay_modal_close": 7227,
+      "explore_stay_modal_view": 12672,
+      "explore_stay_ota_compare_click": 4468,
+      "explore_stay_review_inspect": 4271,
+      "explore_stay_room_carousel_interact": 7697,
+      "explore_stay_scroll_summary": 10932,
+      "explore_stay_select_click": 5467,
+      "offer_browse_click": 13189,
+      "offer_card_impression": 31990,
+      "offer_card_ota_expand": 4065,
+      "offer_card_photo_slide": 10912,
+      "offer_card_select_click": 3711,
+      "offer_listing_view": 12055,
+      "offer_reject_attempt": 2472,
+      "offer_reject_confirm": 1384,
+      "offer_rejection_feedback_submit": 709,
+      "offer_room_option_switch": 2711
+    },
+    "ga4_group_counts": {
+      "G01_Exposure": 31990,
+      "G02_Position": 31990,
+      "G03_Card_Interaction": 10912,
+      "G04_Room_Interest": 2711,
+      "G05_Detail_Interest": 25861,
+      "G06_Content_Interest": 8626,
+      "G07_Gallery_Interest": 17742,
+      "G08_Location_Interest": 4732,
+      "G09_Review_Interest": 4271,
+      "G10_Price_Interest": 4468,
+      "G11_Selection": 9178,
+      "G12_Rejection": 1384,
+      "G13_Engagement_Time": 12047
+    },
+    "month_deltas": {
+      "2025-09": {
+        "target_vn": 900,
+        "actual_vn": 900,
+        "delta_vn": 0,
+        "target_kr": 1000,
+        "actual_kr": 1000,
+        "delta_kr": 0,
+        "target_total": 1900,
+        "actual_total": 1900,
+        "delta_total": 0
+      },
+      "2025-10": {
+        "target_vn": 800,
+        "actual_vn": 800,
+        "delta_vn": 0,
+        "target_kr": 1600,
+        "actual_kr": 1600,
+        "delta_kr": 0,
+        "target_total": 2400,
+        "actual_total": 2400,
+        "delta_total": 0
+      },
+      "2025-11": {
+        "target_vn": 800,
+        "actual_vn": 800,
+        "delta_vn": 0,
+        "target_kr": 800,
+        "actual_kr": 800,
+        "delta_kr": 0,
+        "target_total": 1600,
+        "actual_total": 1600,
+        "delta_total": 0
+      },
+      "2025-12": {
+        "target_vn": 1400,
+        "actual_vn": 1400,
+        "delta_vn": 0,
+        "target_kr": 1400,
+        "actual_kr": 1400,
+        "delta_kr": 0,
+        "target_total": 2800,
+        "actual_total": 2800,
+        "delta_total": 0
+      },
+      "2026-01": {
+        "target_vn": 1000,
+        "actual_vn": 1000,
+        "delta_vn": 0,
+        "target_kr": 1000,
+        "actual_kr": 1000,
+        "delta_kr": 0,
+        "target_total": 2000,
+        "actual_total": 2000,
+        "delta_total": 0
+      },
+      "2026-02": {
+        "target_vn": 1600,
+        "actual_vn": 1600,
+        "delta_vn": 0,
+        "target_kr": 1600,
+        "actual_kr": 1600,
+        "delta_kr": 0,
+        "target_total": 3200,
+        "actual_total": 3200,
+        "delta_total": 0
+      },
+      "2026-03": {
+        "target_vn": 800,
+        "actual_vn": 800,
+        "delta_vn": 0,
+        "target_kr": 800,
+        "actual_kr": 800,
+        "delta_kr": 0,
+        "target_total": 1600,
+        "actual_total": 1600,
+        "delta_total": 0
+      },
+      "2026-04": {
+        "target_vn": 1200,
+        "actual_vn": 1200,
+        "delta_vn": 0,
+        "target_kr": 1100,
+        "actual_kr": 1100,
+        "delta_kr": 0,
+        "target_total": 2300,
+        "actual_total": 2300,
+        "delta_total": 0
+      },
+      "2026-05": {
+        "target_vn": 1200,
+        "actual_vn": 1200,
+        "delta_vn": 0,
+        "target_kr": 1200,
+        "actual_kr": 1200,
+        "delta_kr": 0,
+        "target_total": 2400,
+        "actual_total": 2400,
+        "delta_total": 0
+      },
+      "2026-06": {
+        "target_vn": 1400,
+        "actual_vn": 1400,
+        "delta_vn": 0,
+        "target_kr": 1000,
+        "actual_kr": 1000,
+        "delta_kr": 0,
+        "target_total": 2400,
+        "actual_total": 2400,
+        "delta_total": 0
+      },
+      "2026-07": {
+        "target_vn": 1600,
+        "actual_vn": 1600,
+        "delta_vn": 0,
+        "target_kr": 1200,
+        "actual_kr": 1200,
+        "delta_kr": 0,
+        "target_total": 2800,
+        "actual_total": 2800,
+        "delta_total": 0
+      },
+      "2026-08": {
+        "target_vn": 1600,
+        "actual_vn": 1600,
+        "delta_vn": 0,
+        "target_kr": 1400,
+        "actual_kr": 1400,
+        "delta_kr": 0,
+        "target_total": 3000,
+        "actual_total": 3000,
+        "delta_total": 0
+      },
+      "2026-09": {
+        "target_vn": 1100,
+        "actual_vn": 1100,
+        "delta_vn": 0,
+        "target_kr": 1600,
+        "actual_kr": 1600,
+        "delta_kr": 0,
+        "target_total": 2700,
+        "actual_total": 2700,
+        "delta_total": 0
+      },
+      "2026-10": {
+        "target_vn": 900,
+        "actual_vn": 900,
+        "delta_vn": 0,
+        "target_kr": 1200,
+        "actual_kr": 1200,
+        "delta_kr": 0,
+        "target_total": 2100,
+        "actual_total": 2100,
+        "delta_total": 0
+      },
+      "2026-11": {
+        "target_vn": 800,
+        "actual_vn": 800,
+        "delta_vn": 0,
+        "target_kr": 800,
+        "actual_kr": 800,
+        "delta_kr": 0,
+        "target_total": 1600,
+        "actual_total": 1600,
+        "delta_total": 0
+      }
+    },
+    "bids_per_request_distribution": {
+      "0": 472,
+      "1": 2365,
+      "2": 2985,
+      "3": 6039,
+      "4": 2087
+    },
+    "sample_adequacy_raw_slices": {
+      "auto_bid:False": 13343,
+      "auto_bid:True": 13972,
+      "country:KR": 13924,
+      "country:VN": 13391,
+      "coverage:FULL": 24025,
+      "coverage:PARTIAL": 1527,
+      "coverage:UNKNOWN": 1763,
+      "destination:KR-11": 5528,
+      "destination:KR-26": 4278,
+      "destination:KR-49": 4118,
+      "destination:VN-DN": 5199,
+      "destination:VN-HCM": 4271,
+      "destination:VN-HN": 3921,
+      "season:holiday_month": 15374,
+      "season:normal_month": 11941,
+      "star:2": 3656,
+      "star:3": 5837,
+      "star:4": 7281,
+      "star:5": 10541
+    },
+    "class_a_summary": {
+      "historical_room_option_bids": 24,
+      "historical_room_option_with_v1_v2_ga4": 24,
+      "cumulative_checkpoint_sessions": 320,
+      "non_comparable_currency_usd": 12,
+      "non_comparable_tax_excluded": 12,
+      "non_comparable_room_night_scope": 12,
+      "non_comparable_ota_bids": 24,
+      "missing_booking_on_completed_accepted": 15,
+      "missing_fulfillment_snapshot_bookings": 10,
+      "conflicting_cancelled_req_with_booking": 5,
+      "conflicting_expired_req_with_accepted_bid": 5,
+      "trap_unsubmitted_rt0": 15,
+      "trap_unsubmitted_rejected_stale_price": 15,
+      "valid_subsec_responseTime_0_autobids": 219
+    },
+    "class_b_total_reserved_ids": 50,
+    "manifests_meta": {
+      "be_manifest_present": true,
+      "ga4_manifest_present": true
+    }
+  },
+  "checks": [
+    {
+      "check_id": "FILE-01",
+      "category": "Files & Contract",
+      "description": "All D01 Data Dictionary files exist",
+      "status": "PASS",
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "check_id": "FILE-02",
+      "category": "Files & Contract",
+      "description": "All D02 BE clean files + Class B BE files exist at exact contract output_paths",
+      "status": "PASS",
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "check_id": "FILE-03",
+      "category": "Files & Contract",
+      "description": "All D03 GA4 clean files + observation_windows + Class B GA4 files exist at exact contract output_paths",
+      "status": "PASS",
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "check_id": "BE-SCHEMA-01",
+      "category": "Schema & Anti-Leakage",
+      "description": "Exact BE column schema matches D01 BE_data_dictionary.csv across all 6 entities",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "BE-LEAK-01",
+      "category": "Schema & Anti-Leakage",
+      "description": "ZERO forbidden STEP 01/04 derived fields or generator-only keys in raw BE",
+      "status": "PASS",
+      "details": {
+        "hit_count": 0
+      }
+    },
+    {
+      "check_id": "BE-LEAK-02",
+      "category": "Schema & Anti-Leakage",
+      "description": "ZERO forbidden derived outcome/segment/tier values in raw BE",
+      "status": "PASS",
+      "details": {
+        "hit_count": 0
+      }
+    },
+    {
+      "check_id": "BE-PII-01",
+      "category": "Schema & Anti-Leakage",
+      "description": "ZERO real hotel names, emails, phones, or PANs in raw BE",
+      "status": "PASS",
+      "details": {
+        "hit_count": 0
+      }
+    },
+    {
+      "check_id": "BE-PK-01",
+      "category": "PK/FK Integrity",
+      "description": "100% unique PKs across all 6 clean BE entities and zero *_qt_* leaks in clean main files",
+      "status": "PASS",
+      "details": {
+        "duplicate_pks": 0,
+        "qt_leaks": 0
+      }
+    },
+    {
+      "check_id": "BE-SCALE-01",
+      "category": "Scale & Targets",
+      "description": "20 synthetic hotels (10 VN: 4 DN/3 HCM/3 HN; 10 KR: 4 Seoul/3 Busan/3 Jeju), 2-5 stars, rated/unrated, 12 Auto-Bid ON / 8 OFF",
+      "status": "PASS",
+      "details": {
+        "total_hotels": 20,
+        "countries": {
+          "VN": 10,
+          "KR": 10
+        },
+        "provinces": {
+          "VN-DN": 4,
+          "VN-HCM": 3,
+          "VN-HN": 3,
+          "KR-11": 4,
+          "KR-26": 3,
+          "KR-49": 3
+        },
+        "stars": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "auto_bid_on": 12,
+        "auto_bid_off": 8,
+        "unrated_count": 4,
+        "city_autobid_mix_ok": true
+      }
+    },
+    {
+      "check_id": "BE-SCALE-02",
+      "category": "Scale & Targets",
+      "description": "60-120 logical room configs (3-6 per hotel), valid FKs, zero-stock/hidden & OTA full/partial/missing/non_comparable diversity",
+      "status": "PASS",
+      "details": {
+        "total_room_configs": 90,
+        "min_per_hotel": 3,
+        "max_per_hotel": 6,
+        "zero_stock_count": 3,
+        "hidden_count": 3,
+        "ota_profiles": {
+          "full": 46,
+          "partial": 20,
+          "missing": 18,
+          "non_comparable": 6
+        }
+      }
+    },
+    {
+      "check_id": "BE-REQ-01",
+      "category": "Schema & Diversity",
+      "description": "Customer requests valid schema/constraints, ~12k-14.5k scale, full room/night/lead/party/stay-past-cutoff diversity",
+      "status": "PASS",
+      "details": {
+        "total_requests": 13948,
+        "status_counts": {
+          "completed": 9133,
+          "cancelled": 1736,
+          "expired": 2468,
+          "cancelledNoMatchedHotel": 472,
+          "open": 139
+        },
+        "room_buckets": {
+          "1": 7525,
+          "2": 3398,
+          "3": 1742,
+          "4+": 1283
+        },
+        "night_buckets": {
+          "2_3_nights": 6140,
+          "4_7_nights": 3353,
+          "1_night": 3367,
+          "8_plus_nights": 1088
+        },
+        "lead_buckets": {
+          "8_30_days": 3948,
+          "over_30_days": 1965,
+          "4_7_days": 3361,
+          "same_day": 1341,
+          "1_3_days": 3333
+        },
+        "inferred_party_diversity": {
+          "couple": 4710,
+          "family": 3869,
+          "solo": 2442,
+          "group": 2927
+        },
+        "over_8_guests": 538,
+        "over_4_rooms": 600,
+        "stay_past_cutoff": 510,
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "BE-SCALE-03",
+      "category": "Scale & Targets",
+      "description": "Exact 15-month UTC matrix (2025-09..2026-11), every hotel active in all 15 months (300/300 cells), 34,800 target check",
+      "status": "PASS",
+      "details": {
+        "actual_total": 34800,
+        "actual_vn": 17100,
+        "actual_kr": 17700,
+        "exact_matrix_match": true,
+        "zero_hotel_months": 0,
+        "outside_months": []
+      }
+    },
+    {
+      "check_id": "BE-SCALE-04",
+      "category": "Scale & Targets",
+      "description": "Non-uniform distribution across hotels & days, natural bids/request (NOT forced 3/req), submitted share ~75-85%, all 6 bidStatuses",
+      "status": "PASS",
+      "details": {
+        "hotel_volume_cv": 0.1603,
+        "min_monthly_day_cv": 0.2969,
+        "bids_per_request_dist": {
+          "0": 472,
+          "1": 2365,
+          "2": 2985,
+          "3": 6039,
+          "4": 2087
+        },
+        "share_3_bids_among_matched": 0.4481,
+        "submitted_ratio": 0.7849,
+        "submitted_count": 27315,
+        "unsubmitted_count": 7485,
+        "bid_status_counts": {
+          "accepted": 9143,
+          "rejected": 17406,
+          "expired": 6947,
+          "cancelledByHotel": 978,
+          "pending": 114,
+          "waiting": 212
+        }
+      }
+    },
+    {
+      "check_id": "BE-FK-01",
+      "category": "PK/FK Integrity",
+      "description": "Zero orphan FKs, zero duplicate (request, branch), zero cross-country/destination bids, valid booking & option FKs",
+      "status": "PASS",
+      "details": {
+        "bid_errs": 0,
+        "cross_dest_errs": 0,
+        "opt_errs": 0,
+        "bkg_errs": 0,
+        "req_bid_link_errs": 0
+      }
+    },
+    {
+      "check_id": "BE-LOGIC-01",
+      "category": "Logical Integrity",
+      "description": "Active option qty/price reconciles with parent hotel_bids, room-capacity passes, Auto-Bid guardrails hold, all 3 bookingStatuses present",
+      "status": "PASS",
+      "details": {
+        "reconcile_errs": 0,
+        "capacity_errs": 0,
+        "autobid_errs": 0,
+        "booking_status_counts": {
+          "CONFIRMED": 7836,
+          "CANCELLED": 832,
+          "REFUNDED": 455
+        },
+        "total_bookings": 9123
+      }
+    },
+    {
+      "check_id": "BE-TIME-01",
+      "category": "Timeline & Cutoff",
+      "description": "All clean BE timestamps strictly in [2025-09-01T00:00:00Z, 2026-12-01T00:00:00Z) with coherent lifecycle ordering",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "BE-CAUSAL-01",
+      "category": "Causal Lifecycle",
+      "description": "Zero peer bids submitted (respondAt) after winning_booking.createdAt on awarded requests",
+      "status": "PASS",
+      "details": {
+        "late_peer_respond_count": 0
+      }
+    },
+    {
+      "check_id": "BE-OUTCOME-01",
+      "category": "Scale & Diversity",
+      "description": "Request scenario reference shares realistic (~65% winner, ~34% ended no-winner, ~1% still open near cutoff)",
+      "status": "PASS",
+      "details": {
+        "completed_share": 0.6548,
+        "ended_no_winner_share": 0.3352,
+        "open_share": 0.01,
+        "counts": {
+          "completed": 9133,
+          "ended_no_winner": 4676,
+          "open": 139
+        }
+      }
+    },
+    {
+      "check_id": "CLASSA-BE-01",
+      "category": "Class A & B Quality Cases",
+      "description": "All Class A BE special cases present & valid (resubmits>=24, 3-axis non-comparable 12/12/12 + 24 OTA, missing/conflicting award 15/10/5/5, traps 15/15 + valid sub-sec Auto-Bids)",
+      "status": "PASS",
+      "details": {
+        "historical_room_option_bids": 24,
+        "non_comp_usd": 12,
+        "non_comp_tax_excluded": 12,
+        "non_comp_room_night_scope": 12,
+        "non_comp_ota_bids": 24,
+        "missing_booking_on_completed_accepted": 15,
+        "missing_fulfillment_snapshot_bookings": 10,
+        "conflicting_cancelled_req_with_booking": 5,
+        "conflicting_expired_req_with_accepted_bid": 5,
+        "trap_unsubmitted_rt0": 15,
+        "trap_unsubmitted_rejected_stale_price": 15,
+        "valid_subsec_responseTime_0_autobids": 219
+      }
+    },
+    {
+      "check_id": "CLASSB-BE-01",
+      "category": "Class A & B Quality Cases",
+      "description": "All 21 isolated Class B BE *_qt_* records exist and actively trigger their exact expected fault class",
+      "status": "PASS",
+      "details": {
+        "verified_count": 21,
+        "expected_count": 21
+      }
+    },
+    {
+      "check_id": "SEC4-BE-01",
+      "category": "Section 4 Counter-Examples",
+      "description": "All 18 BE Section 4 counter-example floors satisfied",
+      "status": "PASS",
+      "details": {
+        "low_price_wins": {
+          "actual": 2524,
+          "floor": 500
+        },
+        "low_price_loses": {
+          "actual": 4106,
+          "floor": 300
+        },
+        "high_price_wins": {
+          "actual": 4104,
+          "floor": 300
+        },
+        "high_match_wins": {
+          "actual": 2830,
+          "floor": 500
+        },
+        "high_match_loses": {
+          "actual": 3787,
+          "floor": 300
+        },
+        "current_above_winner_below_peer_median": {
+          "actual": 536,
+          "floor": 150
+        },
+        "fast_response_wins": {
+          "actual": 6660,
+          "floor": 500
+        },
+        "fast_response_loses": {
+          "actual": 6876,
+          "floor": 300
+        },
+        "slow_response_wins": {
+          "actual": 906,
+          "floor": 200
+        },
+        "unsubmitted_raw_rejected": {
+          "actual": 5659,
+          "floor": 1000
+        },
+        "expired_before_award": {
+          "actual": 5365,
+          "floor": 300
+        },
+        "cancelled_by_hotel_before_award": {
+          "actual": 978,
+          "floor": 200
+        },
+        "manual_bid_resubmit_option_replaced": {
+          "actual": 24,
+          "floor": 24
+        },
+        "single_offer_wins": {
+          "actual": 2480,
+          "floor": 200
+        },
+        "single_offer_no_winner": {
+          "actual": 981,
+          "floor": 150
+        },
+        "ended_request_zero_submitted_offers": {
+          "actual": 791,
+          "floor": 150
+        },
+        "no_match_requests": {
+          "actual": 472,
+          "floor": 200
+        },
+        "winner_not_cheapest_in_multi_offer": {
+          "actual": 4104,
+          "floor": 400
+        }
+      }
+    },
+    {
+      "check_id": "SEC4-BE-02",
+      "category": "Section 4 Counter-Examples",
+      "description": "Hotel volume trajectories (growing/declining/stable) AND Holiday award-rate split (both up and down cohorts present)",
+      "status": "PASS",
+      "details": {
+        "empirical_volume_growing": 8,
+        "empirical_volume_declining": 6,
+        "empirical_volume_stable": 6,
+        "empirical_holiday_up_hotels": 10,
+        "empirical_holiday_down_hotels": 10
+      }
+    },
+    {
+      "check_id": "GA4-OBS-01",
+      "category": "Coverage & Missingness",
+      "description": "observation_windows 1:1 with requests/bids, asOf <= cutoff, exact sourceComplete & 3-way missingness, 10-15% UNKNOWN/PARTIAL on submitted offers",
+      "status": "PASS",
+      "details": {
+        "obs_requests": 13948,
+        "obs_bids": 34800,
+        "coverage_all": {
+          "FULL": 24025,
+          "PARTIAL": 1527,
+          "NOT_APPLICABLE": 7485,
+          "UNKNOWN": 1763
+        },
+        "coverage_submitted": {
+          "FULL": 24025,
+          "PARTIAL": 1527,
+          "UNKNOWN": 1763
+        },
+        "submitted_unknown_plus_partial_share": 0.1204,
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-SCALE-01",
+      "category": "Scale & Targets",
+      "description": "Clean GA4 raw events in 100k-250k range (contract target 140k-220k), 100% unique event_uid, zero *_qt_* leaks",
+      "status": "PASS",
+      "details": {
+        "total_clean_ga4_events": 181922,
+        "duplicate_event_uids": 0,
+        "qt_leaks": 0
+      }
+    },
+    {
+      "check_id": "GA4-PARITY-01",
+      "category": "Dual-Format Parity",
+      "description": "Exact 1:1 row count, event_uid order, 15-col header, and lossless parameters_json<->event_params bijection (clean main)",
+      "status": "PASS",
+      "details": {
+        "checked_rows": 181922,
+        "parity_errors": 0
+      }
+    },
+    {
+      "check_id": "GA4-LEAK-01",
+      "category": "Schema & Anti-Leakage",
+      "description": "ZERO payment_*/post_booking_*/checkout_* events, ZERO forbidden fields, ZERO real brands/PII in GA4",
+      "status": "PASS",
+      "details": {
+        "forbidden_events": 0,
+        "forbidden_fields": 0,
+        "pii_hits": 0
+      }
+    },
+    {
+      "check_id": "GA4-FK-01",
+      "category": "PK/FK Integrity",
+      "description": "Zero orphan GA4 FKs (customer_request_id, hotel_bid_id, room_option_id, hotel_branch_id), schema & view_session_id valid",
+      "status": "PASS",
+      "details": {
+        "fk_errors": 0,
+        "schema_errors": 0,
+        "view_session_errors": 0
+      }
+    },
+    {
+      "check_id": "GA4-TIME-01",
+      "category": "Timeline & Cutoff",
+      "description": "All clean GA4 timestamps strictly < 2026-12-01T00:00:00Z, valid lifecycle ordering + valid pre-resubmit v1 window [bid.createdAt, supersededAt)",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-ASOF-01",
+      "category": "Timeline & Cutoff",
+      "description": "Zero GA4 events occur after their per-request or per-bid observation_windows.asOf cutoff",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-CAUSAL-01",
+      "category": "Causal Lifecycle",
+      "description": "Zero clean GA4 events (winner, losing peers, or listing view) occur after winning_booking.createdAt on awarded requests",
+      "status": "PASS",
+      "details": {
+        "post_award_event_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-POS-01",
+      "category": "Causal Lifecycle",
+      "description": "Zero causal offer-count or card-position violations (total_offers_count==avail_at_ts, active_offers_count==active_at_ts, 1<=card_position<=avail_at_ts)",
+      "status": "PASS",
+      "details": {
+        "causal_pos_or_count_violations": 0
+      }
+    },
+    {
+      "check_id": "GA4-DICT-01",
+      "category": "Schema & Anti-Leakage",
+      "description": "100% of emitted GA4 event_params keys match D01 GA4_tracking_dictionary.csv (zero undocumented params)",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-XBE-01",
+      "category": "Logical Integrity",
+      "description": "Cross-BE/GA4 consistency: 0 reject_confirm on winners, 0 select after booking.createdAt, 0 displayed price/currency/isAutoBid/star mismatches",
+      "status": "PASS",
+      "details": {
+        "error_count": 0
+      }
+    },
+    {
+      "check_id": "GA4-COHORT-01",
+      "category": "Coverage & Missingness",
+      "description": "All 6 PARTIAL presets present AND insufficient_evidence_high_unknown cohort shows elevated missingness (>=25%) vs positive_price_match (<=15%)",
+      "status": "PASS",
+      "details": {
+        "partial_presets_active": 6,
+        "cohort_unknown_plus_partial_rates": {
+          "insufficient_evidence_high_unknown": 0.3472,
+          "mixed_pattern": 0.1022,
+          "negative_counter_example": 0.1047,
+          "positive_price_match": 0.0811,
+          "unclear_small_effect": 0.11
+        }
+      }
+    },
+    {
+      "check_id": "GA4-ENUM-01",
+      "category": "Logical Integrity",
+      "description": "All locked GA4 enums valid, slide_index 1-based (>=1), offer_room_option_switch ONLY on >=2-option bids, coverage enforcement 100%",
+      "status": "PASS",
+      "details": {
+        "enum_errors": 0,
+        "slide_index_errors": 0,
+        "room_switch_errors": 0,
+        "coverage_errors": 0
+      }
+    },
+    {
+      "check_id": "GA4-GROUPS-01",
+      "category": "Coverage & Missingness",
+      "description": "All 13 tracking groups (G01-G13) + all 8 supporting events present, AND full-coverage zero-event submitted offers present",
+      "status": "PASS",
+      "details": {
+        "group_counts": {
+          "G01_Exposure": 31990,
+          "G02_Position": 31990,
+          "G03_Card_Interaction": 10912,
+          "G04_Room_Interest": 2711,
+          "G05_Detail_Interest": 25861,
+          "G06_Content_Interest": 8626,
+          "G07_Gallery_Interest": 17742,
+          "G08_Location_Interest": 4732,
+          "G09_Review_Interest": 4271,
+          "G10_Price_Interest": 4468,
+          "G11_Selection": 9178,
+          "G12_Rejection": 1384,
+          "G13_Engagement_Time": 12047
+        },
+        "supporting_event_counts": {
+          "offer_listing_view": 12055,
+          "offer_card_ota_expand": 4065,
+          "offer_reject_attempt": 2472,
+          "offer_rejection_feedback_submit": 709,
+          "explore_stay_room_carousel_interact": 7697,
+          "explore_stay_gallery_tab_switch": 2843,
+          "explore_stay_scroll_summary": 10932,
+          "explore_stay_modal_close": 7227
+        },
+        "full_coverage_zero_event_bids": 2634
+      }
+    },
+    {
+      "check_id": "CLASSA-GA4-01",
+      "category": "Class A & B Quality Cases",
+      "description": "Class A GA4 valid historical v1 pre-resubmit events (>=24 bids with v1+v2) AND valid monotonic cumulative checkpoints (>=60 sessions)",
+      "status": "PASS",
+      "details": {
+        "resubmit_bids_with_pre_v1_and_post_v2_ga4": 24,
+        "valid_cumulative_checkpoint_sessions": 320,
+        "cumulative_order_errors": 0
+      }
+    },
+    {
+      "check_id": "GA4-DIVERSITY-01",
+      "category": "Coverage & Diversity",
+      "description": "All 15 GA4 journey diversity floors satisfied",
+      "status": "PASS",
+      "details": {
+        "unqualified_impressions_min": {
+          "actual": 1472,
+          "floor": 500
+        },
+        "position_shift_across_impressions_min": {
+          "actual": 4862,
+          "floor": 800
+        },
+        "photo_slide_return_to_previous_min": {
+          "actual": 1635,
+          "floor": 400
+        },
+        "room_switch_return_to_prior_min": {
+          "actual": 639,
+          "floor": 300
+        },
+        "browse_click_without_modal_view_min": {
+          "actual": 517,
+          "floor": 250
+        },
+        "direct_select_without_impression_min": {
+          "actual": 518,
+          "floor": 250
+        },
+        "media_click_without_gallery_open_min": {
+          "actual": 1596,
+          "floor": 400
+        },
+        "video_media_clicks_min": {
+          "actual": 2048,
+          "floor": 300
+        },
+        "select_retry_valid_min": {
+          "actual": 273,
+          "floor": 150
+        },
+        "selected_without_award_min": {
+          "actual": 790,
+          "floor": 350
+        },
+        "reject_attempt_without_confirm_min": {
+          "actual": 1088,
+          "floor": 300
+        },
+        "reject_confirm_with_feedback_min": {
+          "actual": 709,
+          "floor": 250
+        },
+        "multi_session_revisit_bids_min": {
+          "actual": 1345,
+          "floor": 600
+        },
+        "missing_active_time_summary_sessions_min": {
+          "actual": 971,
+          "floor": 400
+        },
+        "cumulative_checkpoint_sessions_min": {
+          "actual": 320,
+          "floor": 60
+        }
+      }
+    },
+    {
+      "check_id": "SEC4-GA4-01",
+      "category": "Section 4 Counter-Examples",
+      "description": "All 13 GA4 & combined BE+GA4 Section 4 counter-example floors satisfied",
+      "status": "PASS",
+      "details": {
+        "high_impression_loses": {
+          "actual": 5868,
+          "floor": 200
+        },
+        "long_dwell_loses": {
+          "actual": 3854,
+          "floor": 200
+        },
+        "low_interaction_wins": {
+          "actual": 1874,
+          "floor": 200
+        },
+        "direct_select_wins": {
+          "actual": 2331,
+          "floor": 150
+        },
+        "ota_compare_click_on_winners": {
+          "actual": 1990,
+          "floor": 300
+        },
+        "ota_compare_click_on_losers": {
+          "actual": 1923,
+          "floor": 300
+        },
+        "map_interact_on_winners": {
+          "actual": 2132,
+          "floor": 300
+        },
+        "map_interact_on_losers": {
+          "actual": 1918,
+          "floor": 300
+        },
+        "review_inspect_on_winners": {
+          "actual": 2033,
+          "floor": 300
+        },
+        "review_inspect_on_losers": {
+          "actual": 1708,
+          "floor": 300
+        },
+        "selected_without_award": {
+          "actual": 790,
+          "floor": 350
+        },
+        "multi_offer_no_winner_high_interaction": {
+          "actual": 899,
+          "floor": 200
+        },
+        "multi_offer_no_winner_zero_or_low_interaction": {
+          "actual": 1003,
+          "floor": 200
+        }
+      }
+    },
+    {
+      "check_id": "SAMPLE-ADEQ-01",
+      "category": "Sample Adequacy",
+      "description": "Raw eligible submitted-offer counts >= 30 in all key test slices (country, city, Auto/Manual, star 2-5, holiday/normal, coverage) — raw counts only, zero STEP 04 KPIs",
+      "status": "PASS",
+      "details": {
+        "auto_bid:False": 13343,
+        "auto_bid:True": 13972,
+        "country:KR": 13924,
+        "country:VN": 13391,
+        "coverage:FULL": 24025,
+        "coverage:PARTIAL": 1527,
+        "coverage:UNKNOWN": 1763,
+        "destination:KR-11": 5528,
+        "destination:KR-26": 4278,
+        "destination:KR-49": 4118,
+        "destination:VN-DN": 5199,
+        "destination:VN-HCM": 4271,
+        "destination:VN-HN": 3921,
+        "season:holiday_month": 15374,
+        "season:normal_month": 11941,
+        "star:2": 3656,
+        "star:3": 5837,
+        "star:4": 7281,
+        "star:5": 10541
+      }
+    },
+    {
+      "check_id": "GA4-PARITY-02",
+      "category": "Dual-Format Parity",
+      "description": "Exact 1:1 JSONL<->CSV parity on Class B ga4_quality_test_events",
+      "status": "PASS",
+      "details": {
+        "checked_rows": 33,
+        "parity_errors": 0
+      }
+    },
+    {
+      "check_id": "CLASSB-GA4-01",
+      "category": "Class A & B Quality Cases",
+      "description": "All 29 isolated Class B GA4 & observation_windows *_qt_* records exist and actively trigger their exact expected fault class (total 50/50 Class B)",
+      "status": "PASS",
+      "details": {
+        "ga4_verified_count": 29,
+        "ga4_expected_count": 29,
+        "total_class_b_expected": 50
+      }
+    }
+  ]
+}

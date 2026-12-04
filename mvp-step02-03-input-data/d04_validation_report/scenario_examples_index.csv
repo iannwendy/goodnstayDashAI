@@ -1,0 +1,207 @@
+scenario_key,request_id,bid_id,event_uid,note
+browse_click_without_modal_render,req_202509_vn_00046,bid_202509_vn_00113,evt_202509_0000984,view_session_id=vs_202509_vn_00113_1 clicked without modal render
+browse_click_without_modal_render,req_202509_kr_00025,bid_202509_kr_00065,evt_202509_0001061,view_session_id=vs_202509_kr_00065_1 clicked without modal render
+browse_click_without_modal_render,req_202509_kr_00034,bid_202509_kr_00088,evt_202509_0001305,view_session_id=vs_202509_kr_00088_1 clicked without modal render
+cancelled_by_hotel_before_award,req_202509_kr_00033,bid_202509_kr_00085,,Bid withdrawn cancelledByHotel before award
+cancelled_by_hotel_before_award,req_202509_kr_00034,bid_202509_kr_00090,,Bid withdrawn cancelledByHotel before award
+cancelled_by_hotel_before_award,req_202509_kr_00045,bid_202509_kr_00116,,Bid withdrawn cancelledByHotel before award
+cancelled_by_hotel_before_award,req_202509_kr_00051,bid_202509_kr_00135,,Bid withdrawn cancelledByHotel before award
+cancelled_by_hotel_before_award,req_202509_kr_00079,bid_202509_kr_00203,,Bid withdrawn cancelledByHotel before award
+cumulative_checkpoint_valid,req_202509_kr_00004,bid_202509_kr_00009,evt_202509_0000320,VALID cumulative 4 checkpoints (vs_202509_kr_00009_2)
+cumulative_checkpoint_valid,req_202509_vn_00021,bid_202509_vn_00050,evt_202509_0000401,VALID cumulative 4 checkpoints (vs_202509_vn_00050_1)
+cumulative_checkpoint_valid,req_202509_vn_00021,bid_202509_vn_00051,evt_202509_0000415,VALID cumulative 2 checkpoints (vs_202509_vn_00051_2)
+current_above_winner_below_peer_median,req_202509_kr_00022,bid_202509_kr_00057,,Current=1495230 > winner=857670 and < peer_median=1753290.0
+current_above_winner_below_peer_median,req_202509_kr_00044,bid_202509_kr_00114,,Current=211255 > winner=207460 and < peer_median=216947.5
+current_above_winner_below_peer_median,req_202509_kr_00048,bid_202509_kr_00128,,Current=1733050 > winner=1290300 and < peer_median=2011350
+current_above_winner_below_peer_median,req_202509_kr_00067,bid_202509_kr_00175,,Current=2717220 > winner=1609080 and < peer_median=4250400.0
+current_above_winner_below_peer_median,req_202509_kr_00113,bid_202509_kr_00281,,Current=489555 > winner=292215 and < peer_median=751410.0
+direct_select_wins,req_202512_kr_00525,bid_202512_kr_01378,evt_202512_0014195,Direct card select winner
+direct_select_wins,req_202603_kr_00291,bid_202603_kr_00774,evt_202603_0007758,Direct card select winner
+direct_select_wins,req_202512_kr_00327,bid_202512_kr_00846,evt_202512_0008769,Direct card select winner
+direct_select_wins,req_202512_kr_00402,bid_202512_kr_01044,evt_202512_0010909,Direct card select winner
+direct_select_wins,req_202604_kr_00240,bid_202604_kr_00621,evt_202604_0006104,Direct card select winner
+direct_select_without_impression,req_202607_vn_00010,bid_202607_vn_00025,evt_202607_0000174,Direct select without prior impression
+direct_select_without_impression,req_202510_kr_00301,bid_202510_kr_00751,evt_202510_0005567,Direct select without prior impression
+direct_select_without_impression,req_202611_kr_00079,bid_202611_kr_00177,evt_202611_0001812,Direct select without prior impression
+ended_request_zero_submitted_offers,req_202509_kr_00013,bid_202509_kr_00031,,"Eligible bids=3, 0 submitted"
+ended_request_zero_submitted_offers,req_202509_kr_00047,bid_202509_kr_00123,,"Eligible bids=3, 0 submitted"
+ended_request_zero_submitted_offers,req_202509_kr_00058,bid_202509_kr_00152,,"Eligible bids=1, 0 submitted"
+ended_request_zero_submitted_offers,req_202509_kr_00077,bid_202509_kr_00197,,"Eligible bids=3, 0 submitted"
+ended_request_zero_submitted_offers,req_202509_kr_00105,bid_202509_kr_00254,,"Eligible bids=3, 0 submitted"
+expired_before_award,req_202509_kr_00010,bid_202509_kr_00025,,Submitted offer expired before award
+expired_before_award,req_202509_kr_00011,bid_202509_kr_00028,,Submitted offer expired before award
+expired_before_award,req_202509_kr_00011,bid_202509_kr_00029,,Submitted offer expired before award
+expired_before_award,req_202509_kr_00014,bid_202509_kr_00034,,Submitted offer expired before award
+expired_before_award,req_202509_kr_00014,bid_202509_kr_00036,,Submitted offer expired before award
+fast_response_loses,req_202509_kr_00003,bid_202509_kr_00007,,Fast loser responseTime=17s
+fast_response_loses,req_202509_kr_00006,bid_202509_kr_00014,,Fast loser responseTime=2s
+fast_response_loses,req_202509_kr_00006,bid_202509_kr_00015,,Fast loser responseTime=17s
+fast_response_loses,req_202509_kr_00007,bid_202509_kr_00019,,Fast loser responseTime=2s
+fast_response_loses,req_202509_kr_00019,bid_202509_kr_00047,,Fast loser responseTime=7s
+fast_response_wins,req_202509_kr_00001,bid_202509_kr_00001,,responseTime=116s
+fast_response_wins,req_202509_kr_00002,bid_202509_kr_00005,,responseTime=6s
+fast_response_wins,req_202509_kr_00003,bid_202509_kr_00006,,responseTime=13s
+fast_response_wins,req_202509_kr_00005,bid_202509_kr_00012,,responseTime=21s
+fast_response_wins,req_202509_kr_00006,bid_202509_kr_00016,,responseTime=151s
+full_coverage_zero_event,req_202605_kr_00002,bid_202605_kr_00005,,"Submitted offer, coverage=FULL, 0 observed events"
+full_coverage_zero_event,req_202604_vn_00265,bid_202604_vn_00674,,"Submitted offer, coverage=FULL, 0 observed events"
+full_coverage_zero_event,req_202606_vn_00168,bid_202606_vn_00411,,"Submitted offer, coverage=FULL, 0 observed events"
+high_impression_loses,req_202608_kr_00452,bid_202608_kr_01093,evt_202608_0012218,"impressions=3, non-winning"
+high_impression_loses,req_202607_vn_00565,bid_202607_vn_01436,evt_202607_0012736,"impressions=3, non-winning"
+high_impression_loses,req_202607_vn_00565,bid_202607_vn_01435,evt_202607_0012735,"impressions=2, non-winning"
+high_impression_loses,req_202608_kr_00294,bid_202608_kr_00710,evt_202608_0008163,"impressions=2, non-winning"
+high_impression_loses,req_202509_kr_00108,bid_202509_kr_00266,evt_202509_0003374,"impressions=2, non-winning"
+high_match_loses,req_202509_kr_00001,bid_202509_kr_00002,,Loser matchScore=90.3 vs winner=100.0
+high_match_loses,req_202509_kr_00003,bid_202509_kr_00007,,Loser matchScore=100.0 vs winner=100.0
+high_match_loses,req_202509_kr_00007,bid_202509_kr_00019,,Loser matchScore=86.3 vs winner=69.9
+high_match_loses,req_202509_kr_00020,bid_202509_kr_00051,,Loser matchScore=92.7 vs winner=100.0
+high_match_loses,req_202509_kr_00020,bid_202509_kr_00052,,Loser matchScore=90.1 vs winner=100.0
+high_match_wins,req_202509_kr_00001,bid_202509_kr_00001,,Winner matchScore=100.0
+high_match_wins,req_202509_kr_00002,bid_202509_kr_00005,,Winner matchScore=100.0
+high_match_wins,req_202509_kr_00003,bid_202509_kr_00006,,Winner matchScore=100.0
+high_match_wins,req_202509_kr_00009,bid_202509_kr_00022,,Winner matchScore=88.0
+high_match_wins,req_202509_kr_00015,bid_202509_kr_00037,,Winner matchScore=100.0
+high_price_wins,req_202509_kr_00003,bid_202509_kr_00006,,Winner price=278300 > min=234025
+high_price_wins,req_202509_kr_00005,bid_202509_kr_00012,,Winner price=951280 > min=404800
+high_price_wins,req_202509_kr_00006,bid_202509_kr_00016,,Winner price=1106875 > min=752675
+high_price_wins,req_202509_kr_00007,bid_202509_kr_00018,,Winner price=2626140 > min=2307360
+high_price_wins,req_202509_kr_00009,bid_202509_kr_00022,,Winner price=1457280 > min=796950
+historical_room_option_v1_valid,req_202509_kr_00274,bid_202509_kr_00650,evt_202509_0007154,VALID pre-resubmit v1 option event before supersededAt
+historical_room_option_v1_valid,req_202510_vn_00219,bid_202510_vn_00515,evt_202510_0008111,VALID pre-resubmit v1 option event before supersededAt
+historical_room_option_v1_valid,req_202511_kr_00175,bid_202511_kr_00436,evt_202511_0004390,VALID pre-resubmit v1 option event before supersededAt
+long_dwell_loses,req_202607_vn_00565,bid_202607_vn_01436,,"dwell_ms=80600, non-winning"
+long_dwell_loses,req_202607_vn_00336,bid_202607_vn_00849,evt_202607_0007603,"dwell_ms=88617, non-winning"
+long_dwell_loses,req_202607_vn_00565,bid_202607_vn_01435,evt_202607_0012744,"dwell_ms=159726, non-winning"
+long_dwell_loses,req_202608_kr_00294,bid_202608_kr_00710,evt_202608_0008170,"dwell_ms=116188, non-winning"
+long_dwell_loses,req_202509_kr_00108,bid_202509_kr_00266,evt_202509_0003392,"dwell_ms=88703, non-winning"
+low_interaction_wins,req_202512_kr_00402,bid_202512_kr_01044,evt_202512_0010909,"Winner with 2 events, no detail view"
+low_interaction_wins,req_202604_kr_00240,bid_202604_kr_00621,evt_202604_0006104,"Winner with 2 events, no detail view"
+low_interaction_wins,req_202510_kr_00369,bid_202510_kr_00924,evt_202510_0006920,"Winner with 2 events, no detail view"
+low_interaction_wins,req_202601_kr_00094,bid_202601_kr_00254,evt_202601_0002557,"Winner with 2 events, no detail view"
+low_interaction_wins,req_202608_vn_00504,bid_202608_vn_01229,,"Winner with 1 events, no detail view"
+low_price_loses,req_202509_kr_00003,bid_202509_kr_00007,,Loser price=234025 < winner=278300
+low_price_loses,req_202509_kr_00005,bid_202509_kr_00013,,Loser price=404800 < winner=951280
+low_price_loses,req_202509_kr_00006,bid_202509_kr_00017,,Loser price=752675 < winner=1106875
+low_price_loses,req_202509_kr_00007,bid_202509_kr_00019,,Loser price=2307360 < winner=2626140
+low_price_loses,req_202509_kr_00009,bid_202509_kr_00023,,Loser price=796950 < winner=1457280
+low_price_wins,req_202509_kr_00001,bid_202509_kr_00001,,"Winner price=736230 == min([736230, 781770])"
+low_price_wins,req_202509_kr_00002,bid_202509_kr_00005,,"Winner price=4409790 == min([6960030, 4409790])"
+low_price_wins,req_202509_kr_00018,bid_202509_kr_00045,,"Winner price=736230 == min([770385, 736230])"
+low_price_wins,req_202509_kr_00022,bid_202509_kr_00058,,"Winner price=857670 == min([2648910, 1495230, 857670])"
+low_price_wins,req_202509_kr_00023,bid_202509_kr_00061,,"Winner price=1141030 == min([3228280, 1141030])"
+manual_bid_resubmit_option_replaced,req_202509_kr_00274,bid_202509_kr_00650,,Manual resubmit updating respondAt & replacing v1->v2 option on same bid id
+manual_bid_resubmit_option_replaced,req_202510_vn_00219,bid_202510_vn_00515,,Manual resubmit updating respondAt & replacing v1->v2 option on same bid id
+manual_bid_resubmit_option_replaced,req_202511_kr_00175,bid_202511_kr_00436,,Manual resubmit updating respondAt & replacing v1->v2 option on same bid id
+manual_bid_resubmit_option_replaced,req_202512_kr_00382,bid_202512_kr_00992,,Manual resubmit updating respondAt & replacing v1->v2 option on same bid id
+manual_bid_resubmit_option_replaced,req_202601_kr_00039,bid_202601_kr_00104,,Manual resubmit updating respondAt & replacing v1->v2 option on same bid id
+map_interact_on_losers,req_202607_vn_00565,bid_202607_vn_01436,evt_202607_0012754,Map interact on loser
+map_interact_on_losers,req_202607_vn_00336,bid_202607_vn_00849,evt_202607_0007601,Map interact on loser
+map_interact_on_losers,req_202607_vn_00565,bid_202607_vn_01435,evt_202607_0012742,Map interact on loser
+map_interact_on_losers,req_202608_kr_00294,bid_202608_kr_00710,evt_202608_0008204,Map interact on loser
+map_interact_on_losers,req_202509_kr_00108,bid_202509_kr_00266,evt_202509_0003389,Map interact on loser
+map_interact_on_winners,req_202608_kr_00378,bid_202608_kr_00920,evt_202608_0010339,Map interact on winner
+map_interact_on_winners,req_202509_kr_00342,bid_202509_kr_00821,evt_202509_0008626,Map interact on winner
+map_interact_on_winners,req_202604_kr_00225,bid_202604_kr_00582,evt_202604_0005735,Map interact on winner
+map_interact_on_winners,req_202510_kr_00365,bid_202510_kr_00910,evt_202510_0006852,Map interact on winner
+map_interact_on_winners,req_202509_vn_00056,bid_202509_vn_00132,evt_202509_0001325,Map interact on winner
+media_click_without_gallery_open,req_202509_vn_00007,bid_202509_vn_00017,evt_202509_0000150,Inline media click without gallery open (vs_202509_vn_00017_1)
+media_click_without_gallery_open,req_202509_vn_00011,bid_202509_vn_00023,evt_202509_0000234,Inline media click without gallery open (vs_202509_vn_00023_1)
+media_click_without_gallery_open,req_202509_kr_00004,bid_202509_kr_00010,evt_202509_0000305,Inline media click without gallery open (vs_202509_kr_00010_1)
+missing_active_time_summary,req_202509_vn_00001,bid_202509_vn_00001,evt_202509_0000007,FULL coverage modal view vs_202509_vn_00001_1 without active_time_summary
+missing_active_time_summary,req_202509_vn_00004,bid_202509_vn_00009,evt_202509_0000052,FULL coverage modal view vs_202509_vn_00009_1 without active_time_summary
+missing_active_time_summary,req_202509_vn_00014,bid_202509_vn_00032,evt_202509_0000239,FULL coverage modal view vs_202509_vn_00032_1 without active_time_summary
+multi_offer_no_winner_high_interaction,req_202509_kr_00004,bid_202509_kr_00009,evt_202509_0000285,"offers=3, events=39"
+multi_offer_no_winner_high_interaction,req_202509_kr_00010,bid_202509_kr_00025,evt_202509_0000592,"offers=3, events=20"
+multi_offer_no_winner_high_interaction,req_202509_kr_00011,bid_202509_kr_00028,,"offers=2, events=15"
+multi_offer_no_winner_high_interaction,req_202509_kr_00016,bid_202509_kr_00040,evt_202509_0000779,"offers=2, events=27"
+multi_offer_no_winner_high_interaction,req_202509_kr_00017,bid_202509_kr_00042,,"offers=2, events=14"
+multi_offer_no_winner_zero_or_low_interaction,req_202509_kr_00027,bid_202509_kr_00071,evt_202509_0001104,"offers=3, events=2"
+multi_offer_no_winner_zero_or_low_interaction,req_202509_kr_00054,bid_202509_kr_00142,,"offers=2, events=1"
+multi_offer_no_winner_zero_or_low_interaction,req_202509_kr_00094,bid_202509_kr_00234,evt_202509_0003153,"offers=2, events=2"
+multi_offer_no_winner_zero_or_low_interaction,req_202509_kr_00099,bid_202509_kr_00244,evt_202509_0003246,"offers=2, events=2"
+multi_offer_no_winner_zero_or_low_interaction,req_202509_kr_00101,bid_202509_kr_00248,evt_202509_0003265,"offers=2, events=1"
+multi_session_revisit,req_202509_vn_00009,bid_202509_vn_00019,evt_202509_0000114,distinct_ga_sessions=2
+multi_session_revisit,req_202509_kr_00004,bid_202509_kr_00009,evt_202509_0000283,distinct_ga_sessions=2
+multi_session_revisit,req_202509_vn_00018,bid_202509_vn_00041,evt_202509_0000337,distinct_ga_sessions=2
+no_match_requests,req_202509_kr_00088,,,"cancelledNoMatchedHotel with 0 bids, 0 bookings"
+no_match_requests,req_202509_kr_00123,,,"cancelledNoMatchedHotel with 0 bids, 0 bookings"
+no_match_requests,req_202509_kr_00126,,,"cancelledNoMatchedHotel with 0 bids, 0 bookings"
+no_match_requests,req_202509_kr_00143,,,"cancelledNoMatchedHotel with 0 bids, 0 bookings"
+no_match_requests,req_202509_kr_00160,,,"cancelledNoMatchedHotel with 0 bids, 0 bookings"
+open_request_near_cutoff,req_202611_kr_00272,bid_202611_kr_00625,,Still open near 2026-12-01T00:00:00Z cutoff
+open_request_near_cutoff,req_202611_kr_00273,bid_202611_kr_00626,,Still open near 2026-12-01T00:00:00Z cutoff
+open_request_near_cutoff,req_202611_kr_00274,bid_202611_kr_00628,,Still open near 2026-12-01T00:00:00Z cutoff
+ota_compare_click_on_losers,req_202607_kr_00301,bid_202607_kr_00760,evt_202607_0009500,OTA compare on loser
+ota_compare_click_on_losers,req_202607_vn_00386,bid_202607_vn_00977,evt_202607_0008690,OTA compare on loser
+ota_compare_click_on_losers,req_202607_vn_00565,bid_202607_vn_01435,evt_202607_0012782,OTA compare on loser
+ota_compare_click_on_losers,req_202606_vn_00236,bid_202606_vn_00585,evt_202606_0005536,OTA compare on loser
+ota_compare_click_on_losers,req_202512_vn_00403,bid_202512_vn_00994,evt_202512_0010510,OTA compare on loser
+ota_compare_click_on_winners,req_202606_kr_00190,bid_202606_kr_00488,evt_202606_0005989,OTA compare on winner (proves not loss determinant)
+ota_compare_click_on_winners,req_202511_kr_00028,bid_202511_kr_00072,evt_202511_0000696,OTA compare on winner (proves not loss determinant)
+ota_compare_click_on_winners,req_202609_kr_00058,bid_202609_kr_00138,evt_202609_0001590,OTA compare on winner (proves not loss determinant)
+ota_compare_click_on_winners,req_202611_kr_00249,bid_202611_kr_00571,evt_202611_0006226,OTA compare on winner (proves not loss determinant)
+ota_compare_click_on_winners,req_202608_vn_00501,bid_202608_vn_01221,evt_202608_0012657,OTA compare on winner (proves not loss determinant)
+photo_slide_return_to_previous,req_202509_vn_00008,bid_202509_vn_00018,evt_202509_0000110,Photo slide returned to previous slide
+photo_slide_return_to_previous,req_202509_vn_00012,bid_202509_vn_00025,evt_202509_0000183,Photo slide returned to previous slide
+photo_slide_return_to_previous,req_202509_kr_00004,bid_202509_kr_00011,evt_202509_0000293,Photo slide returned to previous slide
+position_shift_across_impressions,req_202509_vn_00003,bid_202509_vn_00007,evt_202509_0000019,"positions=[1, 2]"
+position_shift_across_impressions,req_202509_kr_00001,bid_202509_kr_00002,evt_202509_0000084,"positions=[1, 2]"
+position_shift_across_impressions,req_202509_vn_00006,bid_202509_vn_00015,evt_202509_0000105,"positions=[1, 2]"
+reject_attempt_without_confirm,req_202509_vn_00022,bid_202509_vn_00054,evt_202509_0000420,Opened reject confirm without confirming
+reject_attempt_without_confirm,req_202509_kr_00006,bid_202509_kr_00017,evt_202509_0000446,Opened reject confirm without confirming
+reject_attempt_without_confirm,req_202509_kr_00010,bid_202509_kr_00025,evt_202509_0000597,Opened reject confirm without confirming
+reject_confirm_with_feedback,req_202509_vn_00004,bid_202509_vn_00010,evt_202509_0000042,Confirmed reject + structured feedback code
+reject_confirm_with_feedback,req_202509_vn_00010,bid_202509_vn_00022,evt_202509_0000168,Confirmed reject + structured feedback code
+reject_confirm_with_feedback,req_202509_vn_00019,bid_202509_vn_00045,evt_202509_0000370,Confirmed reject + structured feedback code
+review_inspect_on_losers,req_202607_vn_00386,bid_202607_vn_00977,evt_202607_0008689,Review inspect on loser
+review_inspect_on_losers,req_202509_kr_00108,bid_202509_kr_00266,evt_202509_0003390,Review inspect on loser
+review_inspect_on_losers,req_202606_vn_00236,bid_202606_vn_00585,evt_202606_0005512,Review inspect on loser
+review_inspect_on_losers,req_202606_kr_00179,bid_202606_kr_00455,evt_202606_0005475,Review inspect on loser
+review_inspect_on_losers,req_202605_kr_00223,bid_202605_kr_00566,evt_202605_0005495,Review inspect on loser
+review_inspect_on_winners,req_202511_kr_00028,bid_202511_kr_00072,evt_202511_0000695,Review inspect on winner
+review_inspect_on_winners,req_202602_vn_00588,bid_202602_vn_01488,evt_202602_0015459,Review inspect on winner
+review_inspect_on_winners,req_202510_kr_00365,bid_202510_kr_00910,evt_202510_0006853,Review inspect on winner
+review_inspect_on_winners,req_202602_kr_00390,bid_202602_kr_01051,evt_202602_0011168,Review inspect on winner
+review_inspect_on_winners,req_202509_kr_00200,bid_202509_kr_00481,evt_202509_0005499,Review inspect on winner
+room_switch_return_to_prior,req_202509_vn_00006,bid_202509_vn_00014,evt_202509_0000089,Room option switched and returned to prior option
+room_switch_return_to_prior,req_202509_vn_00012,bid_202509_vn_00025,evt_202509_0000187,Room option switched and returned to prior option
+room_switch_return_to_prior,req_202509_vn_00014,bid_202509_vn_00032,evt_202509_0000220,Room option switched and returned to prior option
+select_retry_valid,req_202509_vn_00003,bid_202509_vn_00006,evt_202509_0000035,Valid repeat select clicks (2x)
+select_retry_valid,req_202509_kr_00052,bid_202509_kr_00136,evt_202509_0001928,Valid repeat select clicks (2x)
+select_retry_valid,req_202509_kr_00056,bid_202509_kr_00148,evt_202509_0002067,Valid repeat select clicks (2x)
+selected_without_award,req_202509_vn_00027,bid_202509_vn_00066,evt_202509_0000474,Select click without confirmed booking
+selected_without_award,req_202509_kr_00007,bid_202509_kr_00019,evt_202509_0000512,Select click without confirmed booking
+selected_without_award,req_202509_vn_00033,bid_202509_vn_00083,evt_202509_0000648,Select click without confirmed booking
+selected_without_award,req_202509_kr_00015,bid_202509_kr_00039,evt_202509_0000771,Select click without confirmed booking
+selected_without_award,req_202509_vn_00039,bid_202509_vn_00096,evt_202509_0000860,Select click without confirmed booking
+single_offer_no_winner,req_202509_kr_00031,bid_202509_kr_00080,,Single offer ended expired
+single_offer_no_winner,req_202509_kr_00032,bid_202509_kr_00082,,Single offer ended expired
+single_offer_no_winner,req_202509_kr_00061,bid_202509_kr_00160,,Single offer ended expired
+single_offer_no_winner,req_202509_kr_00064,bid_202509_kr_00169,,Single offer ended cancelled
+single_offer_no_winner,req_202509_kr_00065,bid_202509_kr_00170,,Single offer ended expired
+single_offer_wins,req_202509_kr_00008,bid_202509_kr_00021,,Single submitted offer won booking
+single_offer_wins,req_202509_kr_00012,bid_202509_kr_00030,,Single submitted offer won booking
+single_offer_wins,req_202509_kr_00029,bid_202509_kr_00076,,Single submitted offer won booking
+single_offer_wins,req_202509_kr_00039,bid_202509_kr_00102,,Single submitted offer won booking
+single_offer_wins,req_202509_kr_00042,bid_202509_kr_00108,,Single submitted offer won booking
+slow_response_wins,req_202509_kr_00023,bid_202509_kr_00061,,Slow Manual winner responseTime=1868s
+slow_response_wins,req_202509_kr_00029,bid_202509_kr_00076,,Slow Manual winner responseTime=1098s
+slow_response_wins,req_202509_kr_00038,bid_202509_kr_00101,,Slow Manual winner responseTime=2018s
+slow_response_wins,req_202509_kr_00046,bid_202509_kr_00122,,Slow Manual winner responseTime=883s
+slow_response_wins,req_202509_kr_00071,bid_202509_kr_00185,,Slow Manual winner responseTime=1984s
+unqualified_impression,req_202509_vn_00003,bid_202509_vn_00007,evt_202509_0000019,offer_card_impression with is_qualified_impression=0
+unqualified_impression,req_202509_vn_00007,bid_202509_vn_00016,evt_202509_0000122,offer_card_impression with is_qualified_impression=0
+unqualified_impression,req_202509_vn_00016,bid_202509_vn_00039,evt_202509_0000278,offer_card_impression with is_qualified_impression=0
+unsubmitted_raw_rejected,req_202509_kr_00001,bid_202509_kr_00003,,Unsubmitted opportunity with raw bidStatus=rejected
+unsubmitted_raw_rejected,req_202509_kr_00003,bid_202509_kr_00008,,Unsubmitted opportunity with raw bidStatus=rejected
+unsubmitted_raw_rejected,req_202509_kr_00008,bid_202509_kr_00020,,Unsubmitted opportunity with raw bidStatus=rejected
+unsubmitted_raw_rejected,req_202509_kr_00009,bid_202509_kr_00024,,Unsubmitted opportunity with raw bidStatus=rejected
+unsubmitted_raw_rejected,req_202509_kr_00013,bid_202509_kr_00031,,Unsubmitted opportunity with raw bidStatus=rejected
+video_media_click,req_202509_vn_00009,bid_202509_vn_00019,evt_202509_0000129,explore_stay_media_click with media_type=video
+video_media_click,req_202509_vn_00021,bid_202509_vn_00051,evt_202509_0000409,explore_stay_media_click with media_type=video
+video_media_click,req_202509_vn_00035,bid_202509_vn_00086,evt_202509_0000688,explore_stay_media_click with media_type=video
+winner_not_cheapest_in_multi_offer,req_202509_kr_00003,bid_202509_kr_00006,,Winner=278300 vs min=234025
+winner_not_cheapest_in_multi_offer,req_202509_kr_00005,bid_202509_kr_00012,,Winner=951280 vs min=404800
+winner_not_cheapest_in_multi_offer,req_202509_kr_00006,bid_202509_kr_00016,,Winner=1106875 vs min=752675
+winner_not_cheapest_in_multi_offer,req_202509_kr_00007,bid_202509_kr_00018,,Winner=2626140 vs min=2307360
+winner_not_cheapest_in_multi_offer,req_202509_kr_00009,bid_202509_kr_00022,,Winner=1457280 vs min=796950

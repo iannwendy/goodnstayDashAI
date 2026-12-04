@@ -1,0 +1,301 @@
+hotel_branch_id,hotel_name,country_code,province_code,star_rating,enable_auto_bid,utc_month,total_bids,submitted_offers,unsubmitted_opportunities,auto_bids,manual_bids,accepted_with_booking,ga4_bid_events
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2025-09,95,82,13,62,33,30,566
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2025-10,155,132,23,97,58,68,907
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2025-11,81,71,10,56,25,29,451
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2025-12,145,124,21,91,54,59,870
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-01,108,94,14,65,43,37,615
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-02,178,153,25,111,67,88,1089
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-03,92,81,11,63,29,36,624
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-04,129,113,16,77,52,67,849
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-05,146,119,27,89,57,60,766
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-06,125,111,14,78,47,46,746
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-07,154,137,17,104,50,65,1009
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-08,184,156,28,121,63,95,1266
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-09,218,190,28,137,81,101,1486
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-10,165,150,15,122,43,80,991
+hb_kr_cju_01,Solara Basalt Mock Hotel Jeju,KR,KR-49,5,True,2026-11,113,93,20,73,40,42,640
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2025-09,125,104,21,79,46,48,710
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2025-10,192,172,20,126,66,44,1101
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2025-11,95,75,20,50,45,24,436
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2025-12,157,129,28,93,64,20,703
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-01,110,86,24,58,52,32,576
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-02,169,139,30,97,72,19,818
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-03,82,63,19,46,36,18,426
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-04,108,82,26,56,52,6,514
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-05,114,83,31,63,51,13,433
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-06,91,70,21,53,38,22,418
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-07,105,87,18,65,40,25,548
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-08,117,87,30,69,48,14,502
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-09,129,99,30,78,51,12,548
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-10,92,62,30,45,47,11,369
+hb_kr_cju_02,Taroa Ridge Synthetic Hotel Jeju,KR,KR-49,4,True,2026-11,59,47,12,34,25,13,258
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2025-09,77,53,24,0,77,15,326
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2025-10,127,92,35,0,127,30,441
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2025-11,61,44,17,0,61,10,237
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2025-12,111,71,40,0,111,33,405
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-01,77,53,24,0,77,15,291
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-02,124,83,41,0,124,27,340
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-03,61,42,19,0,61,16,180
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-04,85,52,33,0,85,21,242
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-05,92,69,23,0,92,25,377
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-06,76,55,21,0,76,17,220
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-07,92,60,32,0,92,22,332
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-08,106,72,34,0,106,27,381
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-09,119,79,40,0,119,31,374
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-10,91,66,25,0,91,25,281
+hb_kr_cju_03,Nariel Drift Demo Inn Jeju,KR,KR-49,2,False,2026-11,60,36,24,0,60,9,182
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2025-09,114,89,25,66,48,28,502
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2025-10,187,163,24,117,70,106,1128
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2025-11,91,70,21,48,43,25,373
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2025-12,164,137,27,100,64,88,998
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-01,114,98,16,68,46,31,618
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-02,183,159,24,122,61,108,1158
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-03,90,75,15,54,36,22,446
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-04,126,104,22,74,52,66,770
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-05,136,119,17,90,46,81,998
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-06,112,99,13,78,34,37,664
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-07,135,113,22,88,47,54,813
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-08,157,138,19,96,61,89,1061
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-09,176,148,28,108,68,100,1223
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-10,135,118,17,83,52,51,775
+hb_kr_pus_01,Onda Cove Mock Hotel Busan,KR,KR-26,5,True,2026-11,88,68,20,52,36,22,359
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2025-09,130,96,34,70,60,40,559
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2025-10,199,150,49,102,97,25,858
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2025-11,98,77,21,54,44,27,503
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2025-12,163,131,32,96,67,24,707
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-01,114,96,18,68,46,34,644
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-02,175,148,27,122,53,26,929
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-03,85,70,15,52,33,33,449
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-04,112,81,31,58,54,10,467
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-05,118,102,16,67,51,14,585
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-06,95,77,18,62,33,32,583
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-07,109,89,20,66,43,33,576
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-08,122,97,25,72,50,7,644
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-09,134,102,32,69,65,14,638
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-10,96,79,17,57,39,27,541
+hb_kr_pus_02,Boryeon Pier Synthetic Hotel Busan,KR,KR-26,4,True,2026-11,62,44,18,28,34,12,232
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2025-09,73,53,20,0,73,20,451
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2025-10,119,83,36,0,119,3,527
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2025-11,62,44,18,0,62,12,284
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2025-12,111,84,27,0,111,10,522
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-01,83,59,24,0,83,20,407
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-02,136,99,37,0,136,7,607
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-03,71,48,23,0,71,23,335
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-04,99,69,30,0,99,7,340
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-05,111,82,29,0,111,5,359
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-06,96,73,23,0,96,23,467
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-07,117,77,40,0,117,22,487
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-08,141,99,42,0,141,21,577
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-09,166,117,49,0,166,28,661
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-10,126,90,36,0,126,30,577
+hb_kr_pus_03,Mirin Harbor Demo Inn Busan,KR,KR-26,3,False,2026-11,86,64,22,0,86,17,448
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2025-09,100,93,7,67,33,34,678
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2025-10,163,144,19,117,46,69,1004
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2025-11,85,81,4,60,25,36,590
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2025-12,152,133,19,98,54,68,927
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-01,113,103,10,74,39,33,723
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-02,187,169,18,130,57,75,1182
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-03,97,80,17,55,42,20,570
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-04,136,122,14,87,49,67,862
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-05,153,126,27,94,59,71,1047
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-06,132,112,20,80,52,39,883
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-07,161,144,17,113,48,51,954
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-08,194,177,17,132,62,84,1068
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-09,228,198,30,135,93,106,1412
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-10,173,154,19,111,62,49,959
+hb_kr_sel_01,Maris Tower Mock Hotel Seoul,KR,KR-11,5,True,2026-11,119,94,25,60,59,30,533
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2025-09,109,94,15,68,41,27,523
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2025-10,179,141,38,108,71,22,819
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2025-11,87,74,13,59,28,24,473
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2025-12,157,120,37,88,69,17,695
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-01,109,93,16,71,38,28,598
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-02,176,141,35,95,81,9,718
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-03,86,67,19,42,44,17,371
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-04,121,96,25,71,50,9,517
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-05,130,99,31,67,63,5,572
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-06,107,81,26,57,50,25,522
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-07,130,107,23,74,56,34,726
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-08,150,116,34,85,65,8,675
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-09,169,126,43,94,75,7,580
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-10,129,110,19,86,43,29,691
+hb_kr_sel_02,Soraeon Terrace Synthetic Hotel Seoul,KR,KR-11,4,True,2026-11,85,65,20,48,37,13,322
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2025-09,116,90,26,0,116,23,620
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2025-10,179,114,65,0,179,7,671
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2025-11,88,60,28,0,88,13,348
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2025-12,147,103,44,0,147,10,544
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-01,102,72,30,0,102,12,480
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-02,158,112,46,0,158,4,707
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-03,77,54,23,0,77,12,250
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-04,101,69,32,0,101,1,361
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-05,106,77,29,0,106,4,485
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-06,85,61,24,0,85,8,391
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-07,98,67,31,0,98,8,339
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-08,110,79,31,0,110,8,421
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-09,121,82,39,0,121,6,498
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-10,86,58,28,0,86,9,418
+hb_kr_sel_03,Dalan Urban Demo Hotel Seoul,KR,KR-11,3,False,2026-11,55,40,15,0,55,4,182
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2025-09,61,43,18,0,61,16,218
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2025-10,100,67,33,0,100,37,385
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2025-11,52,31,21,0,52,9,154
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2025-12,93,71,22,0,93,30,385
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-01,70,49,21,0,70,16,194
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-02,114,83,31,0,114,31,431
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-03,59,38,21,0,59,13,156
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-04,83,55,28,0,83,28,249
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-05,94,59,35,0,94,30,334
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-06,81,51,30,0,81,16,251
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-07,99,72,27,0,99,22,339
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-08,119,88,31,0,119,38,390
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-09,140,92,48,0,140,35,388
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-10,107,82,25,0,107,25,341
+hb_kr_sel_04,Pino Alley Sandbox Inn Seoul,KR,KR-11,2,False,2026-11,73,49,24,0,73,14,209
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2025-09,86,75,11,53,33,32,475
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2025-10,78,69,9,51,27,17,493
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2025-11,82,70,12,54,28,20,430
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2025-12,146,127,19,90,56,56,829
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-01,109,92,17,67,42,25,515
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-02,180,152,28,109,71,81,1109
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-03,94,83,11,63,31,21,479
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-04,142,123,19,85,57,65,825
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-05,147,123,24,84,63,52,883
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-06,177,151,26,116,61,50,1061
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-07,207,170,37,112,95,85,1144
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-08,213,187,26,147,66,111,1421
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-09,151,125,26,99,52,58,973
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-10,125,108,17,81,44,45,631
+hb_vn_dn_01,Sintra Bay Mock Hotel Da Nang,VN,VN-DN,5,True,2026-11,114,95,19,67,47,30,607
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2025-09,98,75,23,57,41,26,569
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2025-10,89,71,18,51,38,28,434
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2025-11,86,64,22,49,37,17,324
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2025-12,156,124,32,96,60,15,617
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-01,108,78,30,58,50,29,475
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-02,175,135,40,105,70,9,699
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-03,85,71,14,54,31,23,440
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-04,131,107,24,77,54,6,591
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-05,129,94,35,73,56,12,678
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-06,149,121,28,91,58,33,952
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-07,172,134,38,96,76,7,647
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-08,171,145,26,98,73,9,818
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-09,116,91,25,72,44,9,567
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-10,96,79,17,63,33,26,549
+hb_vn_dn_02,Coraline Crest Synthetic Hotel Da Nang,VN,VN-DN,4,True,2026-11,84,61,23,39,45,14,311
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2025-09,106,75,31,0,106,18,523
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2025-10,91,61,30,0,91,12,401
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2025-11,90,62,28,0,90,16,320
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2025-12,149,111,38,0,149,15,641
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-01,104,76,28,0,104,10,440
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-02,160,106,54,0,160,8,615
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-03,78,52,26,0,78,4,231
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-04,112,77,35,0,112,5,379
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-05,108,68,40,0,108,6,413
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-06,121,86,35,0,121,20,553
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-07,132,87,45,0,132,6,465
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-08,127,83,44,0,127,8,437
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-09,84,57,27,0,84,4,236
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-10,66,41,25,0,66,9,267
+hb_vn_dn_03,Myra Breeze Demo Hotel Da Nang,VN,VN-DN,3,False,2026-11,57,40,17,0,57,8,205
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2025-09,56,35,21,0,56,9,198
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2025-10,51,31,20,0,51,9,112
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2025-11,53,37,16,0,53,15,186
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2025-12,95,66,29,0,95,30,306
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-01,71,48,23,0,71,11,160
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-02,117,85,32,0,117,36,436
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-03,61,47,14,0,61,12,217
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-04,92,65,27,0,92,26,306
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-05,96,72,24,0,96,31,272
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-06,115,75,40,0,115,18,268
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-07,135,90,45,0,135,41,459
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-08,138,86,52,0,138,28,392
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-09,98,73,25,0,98,29,328
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-10,81,53,28,0,81,12,180
+hb_vn_dn_04,Vela Sand Sandbox Inn Da Nang,VN,VN-DN,2,False,2026-11,74,54,20,0,74,16,234
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2025-09,110,91,19,71,39,32,620
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2025-10,100,88,12,65,35,40,639
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2025-11,97,87,10,58,39,33,524
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2025-12,176,143,33,110,66,77,955
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-01,122,104,18,82,40,38,742
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-02,196,173,23,128,68,117,1377
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-03,96,83,13,61,35,26,500
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-04,148,129,19,93,55,79,928
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-05,146,133,13,101,45,87,893
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-06,168,144,24,112,56,57,806
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-07,194,170,24,120,74,108,1217
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-08,192,165,27,117,75,123,1281
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-09,130,119,11,69,61,78,1032
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-10,108,101,7,72,36,41,665
+hb_vn_hcm_01,Aurelia Spire Mock Hotel HCMC,VN,VN-HCM,5,True,2026-11,95,82,13,60,35,28,473
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2025-09,76,69,7,51,25,19,367
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2025-10,69,55,14,41,28,16,275
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2025-11,72,58,14,34,38,20,387
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2025-12,128,107,21,85,43,13,687
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-01,96,80,16,57,39,21,495
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-02,158,122,36,90,68,11,630
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-03,82,66,16,51,31,25,384
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-04,125,105,20,83,42,21,597
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-05,129,101,28,77,52,7,557
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-06,156,122,34,92,64,34,742
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-07,182,148,34,103,79,19,891
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-08,187,152,35,114,73,20,917
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-09,133,119,14,90,43,25,637
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-10,110,92,18,55,55,18,549
+hb_vn_hcm_02,Novera Quarter Synthetic Hotel HCMC,VN,VN-HCM,4,True,2026-11,100,81,19,56,44,23,421
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2025-09,100,65,35,0,100,22,351
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2025-10,86,53,33,0,86,18,322
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2025-11,84,57,27,0,84,16,345
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2025-12,141,93,48,0,141,15,442
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-01,98,63,35,0,98,23,380
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-02,151,92,59,0,151,6,415
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-03,73,48,25,0,73,15,259
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-04,105,64,41,0,105,4,325
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-05,102,68,34,0,102,7,325
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-06,115,68,47,0,115,25,438
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-07,125,89,36,0,125,4,400
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-08,120,89,31,0,120,9,544
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-09,79,51,28,0,79,1,298
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-10,62,48,14,0,62,17,311
+hb_vn_hcm_03,Kestrel Corner Demo Hotel HCMC,VN,VN-HCM,3,False,2026-11,53,34,19,0,53,7,197
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2025-09,125,104,21,84,41,67,809
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2025-10,107,86,21,65,42,58,639
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2025-11,105,85,20,63,42,54,686
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2025-12,175,146,29,111,64,78,1055
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-01,123,103,20,71,52,70,665
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-02,188,162,26,119,69,75,1147
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-03,91,80,11,53,38,43,602
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-04,131,102,29,82,49,51,735
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-05,127,105,22,79,48,51,784
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-06,143,120,23,94,49,59,775
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-07,156,129,27,97,59,57,800
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-08,150,123,27,100,50,62,888
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-09,99,81,18,54,45,39,498
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-10,77,62,15,43,34,41,539
+hb_vn_hn_01,Celeste Veranda Mock Hotel Ha Noi,VN,VN-HN,5,True,2026-11,66,57,9,46,20,33,403
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2025-09,75,64,11,38,37,11,355
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2025-10,68,53,15,32,36,11,327
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2025-11,71,61,10,34,37,14,283
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2025-12,126,111,15,62,64,36,754
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-01,94,67,27,36,58,22,508
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-02,155,129,26,89,66,46,853
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-03,81,69,12,43,38,15,415
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-04,123,88,35,49,74,36,585
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-05,127,103,24,61,66,52,710
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-06,153,137,16,78,75,45,890
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-07,178,161,17,94,84,65,940
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-08,184,163,21,92,92,62,1159
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-09,130,108,22,64,66,52,831
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-10,108,90,18,59,49,33,575
+hb_vn_hn_02,Linden Lantern Synthetic Hotel Ha Noi,VN,VN-HN,3,True,2026-11,99,90,9,54,45,29,599
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2025-09,68,50,18,0,68,12,267
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2025-10,61,39,22,0,61,9,177
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2025-11,60,44,16,0,60,6,271
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2025-12,108,80,28,0,108,18,441
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-01,75,50,25,0,75,7,230
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-02,120,90,30,0,120,20,418
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-03,59,42,17,0,59,6,178
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-04,91,62,29,0,91,14,406
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-05,89,61,28,0,89,14,373
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-06,103,68,35,0,103,10,382
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-07,119,83,36,0,119,15,521
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-08,118,72,46,0,118,13,332
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-09,80,53,27,0,80,11,326
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-10,67,44,23,0,67,11,199
+hb_vn_hn_03,Bramble Courtyard Demo Inn Ha Noi,VN,VN-HN,2,False,2026-11,58,44,14,0,58,6,244
