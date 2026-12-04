@@ -1,0 +1,1510 @@
+{
+  "schema_version": "1.0.0",
+  "project": "goodNstay STEP 02-03 MVP Synthetic Input Data (20 Hotels, 15 Months)",
+  "baseline_reference": "DEC-AIDA-004 (calibrated C01-C10) + Workbook v4 + Staging API verification + spec_baseline/BASELINE_CONTRACT.md",
+  "scope_guardrail": {
+    "in_scope": ["D01_Data_Dictionary", "D02_BE_Synthetic_Dataset (STEP 02)", "D03_GA4_Synthetic_Raw_Dataset (STEP 03)", "D04_Coverage_And_Validation_Report"],
+    "out_of_scope": ["STEP 04-10", "KPI calculations", "Analytical outputs baked into raw BE/GA4", "DB migrations", "Production versioning/snapshot systems", "Real GA4/STAG/PROD event transmission", "Payment/post-booking GA4 events", "Finance/RBAC/UI changes"],
+    "property_scope": "Accommodation - Hotel only (accommodation-config id=1, code='hotel')"
+  },
+  "determinism": {
+    "master_seed": 20250901,
+    "be_seed": 20250902,
+    "ga4_seed": 20250903,
+    "quality_test_seed": 20250904,
+    "python_random_policy": "Use dedicated random.Random(seed) instances per generator phase; sort all dict keys and entity iteration orders deterministically so re-running produces byte-identical outputs."
+  },
+  "output_paths": {
+    "d01_dir": "mvp-step02-03-input-data/d01_data_dictionary",
+    "d02_dir": "mvp-step02-03-input-data/d02_be_dataset",
+    "d02_files": {
+      "hotel_branches": "mvp-step02-03-input-data/d02_be_dataset/hotel_branches.jsonl",
+      "hotel_room_configs": "mvp-step02-03-input-data/d02_be_dataset/hotel_room_configs.jsonl",
+      "customer_requests": "mvp-step02-03-input-data/d02_be_dataset/customer_requests.jsonl",
+      "hotel_bids": "mvp-step02-03-input-data/d02_be_dataset/hotel_bids.jsonl",
+      "bid_room_options": "mvp-step02-03-input-data/d02_be_dataset/bid_room_options.jsonl",
+      "accommodation_bookings": "mvp-step02-03-input-data/d02_be_dataset/accommodation_bookings.jsonl",
+      "catalog_reference": "mvp-step02-03-input-data/d02_be_dataset/catalog_reference.json",
+      "manifest": "mvp-step02-03-input-data/d02_be_dataset/be_generation_manifest.json",
+      "quality_test_dir": "mvp-step02-03-input-data/quality_test_cases",
+      "quality_test_files": {
+        "customer_requests": "mvp-step02-03-input-data/quality_test_cases/qt_customer_requests.jsonl",
+        "hotel_bids": "mvp-step02-03-input-data/quality_test_cases/qt_hotel_bids.jsonl",
+        "accommodation_bookings": "mvp-step02-03-input-data/quality_test_cases/qt_accommodation_bookings.jsonl"
+      }
+    },
+    "d03_dir": "mvp-step02-03-input-data/d03_ga4_dataset",
+    "d03_files": {
+      "ga4_raw_events_jsonl": "mvp-step02-03-input-data/d03_ga4_dataset/ga4_raw_events.jsonl",
+      "ga4_raw_events_csv": "mvp-step02-03-input-data/d03_ga4_dataset/ga4_raw_events.csv",
+      "observation_windows_requests": "mvp-step02-03-input-data/d03_ga4_dataset/observation_windows_requests.jsonl",
+      "observation_windows_bids": "mvp-step02-03-input-data/d03_ga4_dataset/observation_windows_bids.jsonl",
+      "manifest": "mvp-step02-03-input-data/d03_ga4_dataset/ga4_generation_manifest.json",
+      "quality_test_dir": "mvp-step02-03-input-data/quality_test_cases",
+      "quality_test_files": {
+        "ga4_events_jsonl": "mvp-step02-03-input-data/quality_test_cases/ga4_quality_test_events.jsonl",
+        "ga4_events_csv": "mvp-step02-03-input-data/quality_test_cases/ga4_quality_test_events.csv",
+        "observation_windows": "mvp-step02-03-input-data/quality_test_cases/observation_windows_quality_test.jsonl"
+      }
+    },
+    "d04_dir": "mvp-step02-03-input-data/d04_validation_report",
+    "d04_files": {
+      "report_md": "mvp-step02-03-input-data/d04_validation_report/D04_Coverage_and_Validation_Report.md",
+      "validation_results_json": "mvp-step02-03-input-data/d04_validation_report/validation_results.json",
+      "summary_by_hotel_month_csv": "mvp-step02-03-input-data/d04_validation_report/summary_by_hotel_month.csv",
+      "summary_by_country_month_csv": "mvp-step02-03-input-data/d04_validation_report/summary_by_country_month.csv",
+      "scenario_examples_index_csv": "mvp-step02-03-input-data/d04_validation_report/scenario_examples_index.csv",
+      "quality_cases_registry_csv": "mvp-step02-03-input-data/d04_validation_report/quality_cases_registry.csv",
+      "sha256sums": "mvp-step02-03-input-data/d04_validation_report/SHA256SUMS.txt",
+      "package_readme": "mvp-step02-03-input-data/README.md"
+    }
+  },
+  "time_contract": {
+    "window_start_utc": "2025-09-01T00:00:00Z",
+    "window_start_epoch_micros": 1756684800000000,
+    "window_end_utc_exclusive": "2026-12-01T00:00:00Z",
+    "global_cutoff_utc": "2026-12-01T00:00:00Z",
+    "global_cutoff_epoch_micros": 1796083200000000,
+    "clean_event_and_outcome_upper_bound": "strictly_less_than_cutoff (< 2026-12-01T00:00:00Z; Class B post-cutoff faults are >= 2026-12-01T00:00:00Z)",
+    "observation_windows_asof_upper_bound": "less_than_or_equal_cutoff (<= 2026-12-01T00:00:00Z; Class B obs_qt_postcut_01 is strictly > 2026-12-01T00:00:00Z)",
+    "monthly_count_anchor": "hotel_bids.createdAt",
+    "months_ordered": [
+      "2025-09", "2025-10", "2025-11", "2025-12", "2026-01",
+      "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
+      "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"
+    ],
+    "timezones": {
+      "VN": "Asia/Ho_Chi_Minh",
+      "KR": "Asia/Seoul"
+    },
+    "open_request_cutoff_window_hours": 18,
+    "stay_dates_may_exceed_cutoff": true,
+    "updated_at_never_transition_history": true
+  },
+  "catalogs": {
+    "accommodation_config": {
+      "availability_status": "source-verified",
+      "id": "acfg_1",
+      "strapi_numeric_id": 1,
+      "code": "hotel",
+      "label": "Hotel",
+      "hardRulesFilter": ["accommodation.room"]
+    },
+    "locations": {
+      "availability_status": "source-verified",
+      "VN": {
+        "countryCode": "VN",
+        "countryNameEn": "Vietnam",
+        "currency": "VND",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "destinations": {
+          "VN-DN": {"provinceCode": "VN-DN", "cityCode": "VN-DN", "label": "Da Nang", "hotel_count": 4},
+          "VN-HCM": {"provinceCode": "VN-HCM", "cityCode": "VN-HCM", "label": "Ho Chi Minh City", "hotel_count": 3},
+          "VN-HN": {"provinceCode": "VN-HN", "cityCode": "VN-HN", "label": "Ha Noi", "hotel_count": 3}
+        }
+      },
+      "KR": {
+        "countryCode": "KR",
+        "countryNameEn": "Republic of Korea",
+        "currency": "KRW",
+        "timezone": "Asia/Seoul",
+        "op834_note": "KR metropolitan/special cities mirror stayingCity = stayingProvince with empty stayingDistrict/stayingWard.",
+        "destinations": {
+          "KR-11": {"provinceCode": "KR-11", "cityCode": "KR-11", "label": "Seoul", "hotel_count": 4},
+          "KR-26": {"provinceCode": "KR-26", "cityCode": "KR-26", "label": "Busan", "hotel_count": 3},
+          "KR-49": {"provinceCode": "KR-49", "cityCode": "KR-49", "label": "Jeju", "hotel_count": 3}
+        }
+      }
+    },
+    "roomTypes_concrete": ["standard", "deluxe", "executive", "suite", "superior"],
+    "roomTypes_request_allowed": ["standard", "deluxe", "executive", "suite", "superior", "anyRoom"],
+    "bedTypes_concrete": ["single", "doubleSingle", "double", "queen"],
+    "bedTypes_request_allowed": ["single", "doubleSingle", "double", "queen", "anyBed"],
+    "serviceTypes_verified": [
+      "breakfast", "swimmingPool", "wifi", "parkingLot", "petAllow",
+      "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"
+    ],
+    "amenityTypes_verified": ["minibar", "tv", "wifi", "airConditioner"],
+    "otaCodes_verified": ["agoda", "booking", "trip", "expedia"],
+    "viewTypes_mock_only": {
+      "availability_status": "mock-only",
+      "concrete": ["cityView", "oceanView", "riverView", "mountainView", "gardenView"],
+      "request_allowed": ["cityView", "oceanView", "riverView", "mountainView", "gardenView", "anyView"]
+    },
+    "rejection_feedback_reason_codes_mock_only": {
+      "availability_status": "mock-only",
+      "allowed_values": ["PRICE_HIGH", "LOCATION", "ROOM_MISMATCH", "AMENITY_MISSING", "FOUND_BETTER", "PLANS_CHANGED"]
+    },
+    "system_parameters": {
+      "BID_TTL_HOURS": 1,
+      "MAX_GUESTS_FOR_AUTOBID": 8,
+      "MAX_ROOMS_FOR_AUTOBID": 4,
+      "VAT_PERCENT": 10,
+      "FEE_PERCENT": 15,
+      "CLEAN_PRICE_BASIS": "TAX_AND_FEE_INCLUDED",
+      "OPTION_PRICE_BASIS": "HOTEL_BASE_RATE"
+    },
+    "raw_status_enums": {
+      "customer_requests_requestStatus": ["open", "completed", "cancelled", "cancelledNoMatchedHotel", "expired"],
+      "hotel_bids_bidStatus": ["pending", "waiting", "accepted", "rejected", "expired", "cancelledByHotel"],
+      "accommodation_bookings_bookingStatus": ["CONFIRMED", "CANCELLED", "REFUNDED"],
+      "accommodation_bookings_productType": "accommodation"
+    },
+    "forbidden_raw_be_fields_and_values": {
+      "forbidden_field_names": [
+        "segment", "group_type", "traveler_segment", "price_tier", "tier",
+        "outcome", "win_loss", "bid_outcome", "loss_reason", "win_reason",
+        "price_bucket", "price_band", "kpi_win_rate", "updatedAt"
+      ],
+      "forbidden_status_values": [
+        "WIN", "LOSS_TO_OTHER", "NO_WINNER", "PENDING", "UNKNOWN",
+        "budget", "premium", "solo", "couple", "family", "group"
+      ],
+      "forbidden_ga4_event_prefixes": ["payment_", "post_booking_", "checkout_"]
+    }
+  },
+  "monthly_bid_targets": {
+    "total_bids_target": 34800,
+    "vn_total_target": 17100,
+    "kr_total_target": 17700,
+    "seasonality_note": "Mock exercise seasonality scenarios ONLY (NOT official market figures or production holiday calendars).",
+    "day_of_week_weights_mon_to_sun": [0.82, 0.85, 0.90, 0.98, 1.22, 1.28, 0.95],
+    "trajectory_curves_15_months": {
+      "growing": [0.76, 0.79, 0.82, 0.86, 0.90, 0.94, 0.98, 1.01, 1.05, 1.09, 1.13, 1.17, 1.21, 1.25, 1.29],
+      "declining": [1.28, 1.24, 1.20, 1.16, 1.12, 1.08, 1.04, 1.00, 0.96, 0.92, 0.88, 0.84, 0.80, 0.77, 0.74],
+      "stable": [0.98, 1.02, 0.97, 1.03, 0.99, 1.01, 0.98, 1.02, 1.00, 0.99, 1.01, 1.00, 0.98, 1.02, 1.00]
+    },
+    "months": [
+      {"month": "2025-09", "vn": 900,  "kr": 1000, "total": 1900, "scenario": "Binh thuong",          "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [1, 2],       "mock_peak_days_kr": [13, 14, 20, 21]},
+      {"month": "2025-10", "vn": 800,  "kr": 1600, "total": 2400, "scenario": "Korea Holiday",        "is_holiday_vn": false, "is_holiday_kr": true,  "mock_peak_days_vn": [18, 19],     "mock_peak_days_kr": [3, 4, 5, 6, 7, 8, 9]},
+      {"month": "2025-11", "vn": 800,  "kr": 800,  "total": 1600, "scenario": "Thap diem",            "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [15, 16],     "mock_peak_days_kr": [15, 16]},
+      {"month": "2025-12", "vn": 1400, "kr": 1400, "total": 2800, "scenario": "Holiday cuoi nam",     "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [20, 24, 25, 28, 29, 30, 31], "mock_peak_days_kr": [20, 24, 25, 28, 29, 30, 31]},
+      {"month": "2026-01", "vn": 1000, "kr": 1000, "total": 2000, "scenario": "Dau nam / mua dong",   "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [1, 2, 3],    "mock_peak_days_kr": [1, 2, 3, 17, 18]},
+      {"month": "2026-02", "vn": 1600, "kr": 1600, "total": 3200, "scenario": "Lunar New Year",       "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [14, 15, 16, 17, 18, 19, 20, 21], "mock_peak_days_kr": [14, 15, 16, 17, 18, 19, 20]},
+      {"month": "2026-03", "vn": 800,  "kr": 800,  "total": 1600, "scenario": "Binh thuong",          "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [7, 8],       "mock_peak_days_kr": [1, 2]},
+      {"month": "2026-04", "vn": 1200, "kr": 1100, "total": 2300, "scenario": "Holiday / mua xuan",   "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [25, 26, 29, 30], "mock_peak_days_kr": [4, 5, 11, 12]},
+      {"month": "2026-05", "vn": 1200, "kr": 1200, "total": 2400, "scenario": "Cao diem",             "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [1, 2, 3],    "mock_peak_days_kr": [1, 2, 3, 4, 5]},
+      {"month": "2026-06", "vn": 1400, "kr": 1000, "total": 2400, "scenario": "Mua he",               "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [12, 13, 19, 20, 26, 27], "mock_peak_days_kr": [6, 7]},
+      {"month": "2026-07", "vn": 1600, "kr": 1200, "total": 2800, "scenario": "Cao diem he",          "is_holiday_vn": true,  "is_holiday_kr": false, "mock_peak_days_vn": [10, 11, 17, 18, 24, 25], "mock_peak_days_kr": [25, 26, 31]},
+      {"month": "2026-08", "vn": 1600, "kr": 1400, "total": 3000, "scenario": "Cao diem he",          "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [7, 8, 14, 15, 28, 29],   "mock_peak_days_kr": [1, 2, 8, 9, 14, 15, 16]},
+      {"month": "2026-09", "vn": 1100, "kr": 1600, "total": 2700, "scenario": "Korea Holiday",        "is_holiday_vn": true,  "is_holiday_kr": true,  "mock_peak_days_vn": [1, 2, 3],    "mock_peak_days_kr": [23, 24, 25, 26, 27]},
+      {"month": "2026-10", "vn": 900,  "kr": 1200, "total": 2100, "scenario": "Mua thu",              "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [17, 18],     "mock_peak_days_kr": [3, 4, 9, 10]},
+      {"month": "2026-11", "vn": 800,  "kr": 800,  "total": 1600, "scenario": "Thap diem",            "is_holiday_vn": false, "is_holiday_kr": false, "mock_peak_days_vn": [14, 15],     "mock_peak_days_kr": [14, 15]}
+    ]
+  },
+  "hotels": [
+    {
+      "be_record": {
+        "id": "hb_vn_dn_01",
+        "hotelName": "Sintra Bay Mock Hotel Da Nang",
+        "countryCode": "VN",
+        "provinceCode": "VN-DN",
+        "cityCode": "VN-DN",
+        "destinationLabel": "Da Nang",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["standard", "superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "cityView", "riverView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.8,
+        "reviewCount": 214,
+        "eloScore": 1490,
+        "mediaCount": 24,
+        "createdAt": "2025-05-10T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only, NEVER exported as BE enum)",
+        "base_volume_weight": 1.32,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.90,
+        "price_aggressiveness": 0.94,
+        "holiday_price_multiplier": 0.96,
+        "holiday_win_bonus": 0.14,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_vn_dn_01_r01", "roomName": "Standard City Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 1850000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2150000, "comparePriceBooking": 2200000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_vn_dn_01_r02", "roomName": "Superior River Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "riverView", "maxGuestPerRoom": 2, "pricePerNight": 2200000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2550000, "comparePriceBooking": 2600000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_vn_dn_01_r03", "roomName": "Deluxe Ocean Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 2650000, "minNights": 1, "stockCount": 7, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 3050000, "comparePriceBooking": 3100000, "otaProfile": "full", "mediaCount": 8},
+        {"id": "hrc_vn_dn_01_r04", "roomName": "Deluxe Ocean Single (Mock)", "roomType": "deluxe", "bedType": "single", "viewType": "oceanView", "maxGuestPerRoom": 2, "pricePerNight": 2450000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 2800000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_vn_dn_01_r05", "roomName": "Executive Panorama Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 3400000, "minNights": 2, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 3900000, "comparePriceBooking": 3980000, "otaProfile": "full", "mediaCount": 7},
+        {"id": "hrc_vn_dn_01_r06", "roomName": "Ocean Signature Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 4600000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 9}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_dn_02",
+        "hotelName": "Coraline Crest Synthetic Hotel Da Nang",
+        "countryCode": "VN",
+        "provinceCode": "VN-DN",
+        "cityCode": "VN-DN",
+        "destinationLabel": "Da Nang",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 4,
+        "roomTypes": ["standard", "superior", "deluxe", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "cityView", "gardenView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "petAllow", "amenities", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.3,
+        "reviewCount": 118,
+        "eloScore": 1340,
+        "mediaCount": 17,
+        "createdAt": "2025-05-12T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid-upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.15,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "mixed_pattern",
+        "base_submit_prob": 0.84,
+        "price_aggressiveness": 1.00,
+        "holiday_price_multiplier": 1.24,
+        "holiday_win_bonus": -0.15,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_vn_dn_02_r01", "roomName": "Standard Garden Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 1350000, "minNights": 1, "stockCount": 12, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1550000, "comparePriceBooking": 1600000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_dn_02_r02", "roomName": "Superior City Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 1650000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1900000, "comparePriceBooking": 1940000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_dn_02_r03", "roomName": "Deluxe Ocean Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 2050000, "minNights": 1, "stockCount": 6, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2320000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 6},
+        {"id": "hrc_vn_dn_02_r04", "roomName": "Coraline Family Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 3100000, "minNights": 2, "stockCount": 3, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 3500000, "comparePriceBooking": 3550000, "otaProfile": "non_comparable", "mediaCount": 6},
+        {"id": "hrc_vn_dn_02_r05", "roomName": "Superior Hidden Reserve (Mock)", "roomType": "superior", "bedType": "double", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 1700000, "minNights": 1, "stockCount": 0, "isVisible": false, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 3}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_dn_03",
+        "hotelName": "Myra Breeze Demo Hotel Da Nang",
+        "countryCode": "VN",
+        "provinceCode": "VN-DN",
+        "cityCode": "VN-DN",
+        "destinationLabel": "Da Nang",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 3,
+        "roomTypes": ["standard", "superior", "deluxe"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView", "riverView"],
+        "serviceTypes": ["breakfast", "wifi", "parkingLot", "laundry", "elevator"],
+        "enableAutoBid": false,
+        "rating": 3.8,
+        "reviewCount": 64,
+        "eloScore": 1190,
+        "mediaCount": 12,
+        "createdAt": "2025-05-15T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "lower-mid price distribution (generator metadata only)",
+        "base_volume_weight": 0.92,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "negative_counter_example",
+        "base_submit_prob": 0.72,
+        "price_aggressiveness": 0.92,
+        "holiday_price_multiplier": 1.28,
+        "holiday_win_bonus": -0.18,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_vn_dn_03_r01", "roomName": "Standard City Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 820000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 950000, "comparePriceBooking": 970000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_vn_dn_03_r02", "roomName": "Standard City Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 980000, "minNights": 1, "stockCount": 12, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1120000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 4},
+        {"id": "hrc_vn_dn_03_r03", "roomName": "Superior River Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "riverView", "maxGuestPerRoom": 3, "pricePerNight": 1250000, "minNights": 1, "stockCount": 6, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1440000, "comparePriceBooking": 1460000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_dn_03_r04", "roomName": "Deluxe River Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "riverView", "maxGuestPerRoom": 3, "pricePerNight": 1520000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 5}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_dn_04",
+        "hotelName": "Vela Sand Sandbox Inn Da Nang",
+        "countryCode": "VN",
+        "provinceCode": "VN-DN",
+        "cityCode": "VN-DN",
+        "destinationLabel": "Da Nang",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 2,
+        "roomTypes": ["standard", "superior"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView", "gardenView"],
+        "serviceTypes": ["wifi", "parkingLot", "petAllow", "OTT"],
+        "enableAutoBid": false,
+        "rating": null,
+        "reviewCount": 0,
+        "eloScore": null,
+        "mediaCount": 8,
+        "createdAt": "2025-07-01T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy price distribution (generator metadata only)",
+        "base_volume_weight": 0.68,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "insufficient_evidence_high_unknown",
+        "base_submit_prob": 0.74,
+        "price_aggressiveness": 0.90,
+        "holiday_price_multiplier": 0.98,
+        "holiday_win_bonus": 0.10,
+        "ga4_unknown_rate": 0.22,
+        "ga4_partial_rate": 0.16
+      },
+      "room_configs": [
+        {"id": "hrc_vn_dn_04_r01", "roomName": "Economy Single Room (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 620000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 720000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 3},
+        {"id": "hrc_vn_dn_04_r02", "roomName": "Standard Garden Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 760000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 3},
+        {"id": "hrc_vn_dn_04_r03", "roomName": "Superior Twin Loft (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 940000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1090000, "comparePriceBooking": 1100000, "otaProfile": "full", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hcm_01",
+        "hotelName": "Aurelia Spire Mock Hotel HCMC",
+        "countryCode": "VN",
+        "provinceCode": "VN-HCM",
+        "cityCode": "VN-HCM",
+        "destinationLabel": "Ho Chi Minh City",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["standard", "superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "riverView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.7,
+        "reviewCount": 305,
+        "eloScore": 1465,
+        "mediaCount": 22,
+        "createdAt": "2025-04-20T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.38,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.91,
+        "price_aggressiveness": 0.95,
+        "holiday_price_multiplier": 0.97,
+        "holiday_win_bonus": 0.12,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hcm_01_r01", "roomName": "Standard Skyline Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 2050000, "minNights": 1, "stockCount": 14, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2380000, "comparePriceBooking": 2410000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_hcm_01_r02", "roomName": "Superior Spire Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 2400000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2760000, "comparePriceBooking": 2800000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_vn_hcm_01_r03", "roomName": "Deluxe River Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "riverView", "maxGuestPerRoom": 3, "pricePerNight": 2850000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 3280000, "comparePriceBooking": 3320000, "otaProfile": "full", "mediaCount": 7},
+        {"id": "hrc_vn_hcm_01_r04", "roomName": "Executive Club Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 3550000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 4050000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 7},
+        {"id": "hrc_vn_hcm_01_r05", "roomName": "Aurelia Corner Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "riverView", "maxGuestPerRoom": 4, "pricePerNight": 4800000, "minNights": 2, "stockCount": 3, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 5400000, "comparePriceBooking": 5500000, "otaProfile": "non_comparable", "mediaCount": 8},
+        {"id": "hrc_vn_hcm_01_r06", "roomName": "Deluxe River Twin Maintenance (Mock)", "roomType": "deluxe", "bedType": "doubleSingle", "viewType": "riverView", "maxGuestPerRoom": 2, "pricePerNight": 2800000, "minNights": 1, "stockCount": 0, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hcm_02",
+        "hotelName": "Novera Quarter Synthetic Hotel HCMC",
+        "countryCode": "VN",
+        "provinceCode": "VN-HCM",
+        "cityCode": "VN-HCM",
+        "destinationLabel": "Ho Chi Minh City",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 4,
+        "roomTypes": ["standard", "superior", "deluxe", "executive"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "gardenView"],
+        "serviceTypes": ["breakfast", "wifi", "parkingLot", "lateCheckout", "amenities", "OTT", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.2,
+        "reviewCount": 92,
+        "eloScore": 1310,
+        "mediaCount": 15,
+        "createdAt": "2025-05-22T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid price distribution (generator metadata only)",
+        "base_volume_weight": 1.08,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "unclear_small_effect",
+        "base_submit_prob": 0.85,
+        "price_aggressiveness": 1.02,
+        "holiday_price_multiplier": 1.22,
+        "holiday_win_bonus": -0.14,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hcm_02_r01", "roomName": "Standard Quarter Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 1320000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1520000, "comparePriceBooking": 1550000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_vn_hcm_02_r02", "roomName": "Standard Quarter Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 1480000, "minNights": 1, "stockCount": 11, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1700000, "comparePriceBooking": 1740000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_hcm_02_r03", "roomName": "Superior Courtyard Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 1750000, "minNights": 1, "stockCount": 7, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1980000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_vn_hcm_02_r04", "roomName": "Deluxe Urban Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 2150000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2480000, "comparePriceBooking": 2500000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_vn_hcm_02_r05", "roomName": "Executive Studio Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 4, "pricePerNight": 2750000, "minNights": 2, "stockCount": 3, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 6}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hcm_03",
+        "hotelName": "Kestrel Corner Demo Hotel HCMC",
+        "countryCode": "VN",
+        "provinceCode": "VN-HCM",
+        "cityCode": "VN-HCM",
+        "destinationLabel": "Ho Chi Minh City",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 3,
+        "roomTypes": ["standard", "superior", "deluxe"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView"],
+        "serviceTypes": ["wifi", "laundry", "elevator", "petAllow"],
+        "enableAutoBid": false,
+        "rating": 3.5,
+        "reviewCount": 41,
+        "eloScore": 1120,
+        "mediaCount": 10,
+        "createdAt": "2025-06-02T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy-mid price distribution (generator metadata only)",
+        "base_volume_weight": 0.84,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "mixed_pattern",
+        "base_submit_prob": 0.70,
+        "price_aggressiveness": 0.96,
+        "holiday_price_multiplier": 1.25,
+        "holiday_win_bonus": -0.16,
+        "ga4_unknown_rate": 0.06,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hcm_03_r01", "roomName": "Standard Compact Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 780000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 900000, "comparePriceBooking": 920000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_vn_hcm_03_r02", "roomName": "Standard Corner Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 960000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1100000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 4},
+        {"id": "hrc_vn_hcm_03_r03", "roomName": "Superior Street Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 1180000, "minNights": 1, "stockCount": 6, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 4},
+        {"id": "hrc_vn_hcm_03_r04", "roomName": "Deluxe City Family (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 1460000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1680000, "comparePriceBooking": 1700000, "otaProfile": "full", "mediaCount": 5}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hn_01",
+        "hotelName": "Celeste Veranda Mock Hotel Ha Noi",
+        "countryCode": "VN",
+        "provinceCode": "VN-HN",
+        "cityCode": "VN-HN",
+        "destinationLabel": "Ha Noi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "gardenView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "lateCheckout", "amenities", "laundry", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.6,
+        "reviewCount": 186,
+        "eloScore": 1435,
+        "mediaCount": 20,
+        "createdAt": "2025-05-01T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.18,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "negative_counter_example",
+        "base_submit_prob": 0.86,
+        "price_aggressiveness": 1.07,
+        "holiday_price_multiplier": 1.26,
+        "holiday_win_bonus": -0.15,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hn_01_r01", "roomName": "Superior Heritage Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 2150000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2460000, "comparePriceBooking": 2500000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_hn_01_r02", "roomName": "Deluxe Veranda Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 2580000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 2950000, "comparePriceBooking": 3000000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_vn_hn_01_r03", "roomName": "Executive Terrace Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 3300000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 3790000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 6},
+        {"id": "hrc_vn_hn_01_r04", "roomName": "Celeste Grand Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "gardenView", "maxGuestPerRoom": 4, "pricePerNight": 4450000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 5100000, "comparePriceBooking": 5200000, "otaProfile": "non_comparable", "mediaCount": 8},
+        {"id": "hrc_vn_hn_01_r05", "roomName": "Deluxe Archive Wing (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 2650000, "minNights": 2, "stockCount": 2, "isVisible": false, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hn_02",
+        "hotelName": "Linden Lantern Synthetic Hotel Ha Noi",
+        "countryCode": "VN",
+        "provinceCode": "VN-HN",
+        "cityCode": "VN-HN",
+        "destinationLabel": "Ha Noi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 3,
+        "roomTypes": ["standard", "superior", "deluxe"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "gardenView"],
+        "serviceTypes": ["breakfast", "wifi", "lateCheckout", "OTT", "laundry", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.1,
+        "reviewCount": 77,
+        "eloScore": 1275,
+        "mediaCount": 14,
+        "createdAt": "2025-05-28T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid price distribution (generator metadata only)",
+        "base_volume_weight": 1.05,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.87,
+        "price_aggressiveness": 0.93,
+        "holiday_price_multiplier": 0.96,
+        "holiday_win_bonus": 0.13,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hn_02_r01", "roomName": "Standard Lantern Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 920000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1060000, "comparePriceBooking": 1090000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_vn_hn_02_r02", "roomName": "Standard Linden Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 1120000, "minNights": 1, "stockCount": 11, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1290000, "comparePriceBooking": 1320000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_vn_hn_02_r03", "roomName": "Superior Garden Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 1380000, "minNights": 1, "stockCount": 7, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 1590000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_vn_hn_02_r04", "roomName": "Deluxe Balcony Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "gardenView", "maxGuestPerRoom": 3, "pricePerNight": 1680000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1950000, "comparePriceBooking": 1990000, "otaProfile": "full", "mediaCount": 6}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_vn_hn_03",
+        "hotelName": "Bramble Courtyard Demo Inn Ha Noi",
+        "countryCode": "VN",
+        "provinceCode": "VN-HN",
+        "cityCode": "VN-HN",
+        "destinationLabel": "Ha Noi",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "currency": "VND",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 2,
+        "roomTypes": ["standard", "superior"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView", "gardenView"],
+        "serviceTypes": ["wifi", "petAllow", "laundry"],
+        "enableAutoBid": false,
+        "rating": null,
+        "reviewCount": 0,
+        "eloScore": null,
+        "mediaCount": 7,
+        "createdAt": "2025-07-10T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy price distribution (generator metadata only)",
+        "base_volume_weight": 0.65,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "unclear_small_effect",
+        "base_submit_prob": 0.71,
+        "price_aggressiveness": 0.91,
+        "holiday_price_multiplier": 0.99,
+        "holiday_win_bonus": 0.09,
+        "ga4_unknown_rate": 0.06,
+        "ga4_partial_rate": 0.06
+      },
+      "room_configs": [
+        {"id": "hrc_vn_hn_03_r01", "roomName": "Bramble Compact Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 580000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 3},
+        {"id": "hrc_vn_hn_03_r02", "roomName": "Standard Courtyard Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 720000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 840000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 3},
+        {"id": "hrc_vn_hn_03_r03", "roomName": "Superior Courtyard Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "gardenView", "maxGuestPerRoom": 3, "pricePerNight": 910000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 1050000, "comparePriceBooking": 1070000, "otaProfile": "full", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_sel_01",
+        "hotelName": "Maris Tower Mock Hotel Seoul",
+        "countryCode": "KR",
+        "provinceCode": "KR-11",
+        "cityCode": "KR-11",
+        "destinationLabel": "Seoul",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["standard", "superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "riverView", "mountainView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.8,
+        "reviewCount": 289,
+        "eloScore": 1510,
+        "mediaCount": 25,
+        "createdAt": "2025-04-15T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.40,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.91,
+        "price_aggressiveness": 0.94,
+        "holiday_price_multiplier": 0.97,
+        "holiday_win_bonus": 0.14,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_kr_sel_01_r01", "roomName": "Standard City Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 195000, "minNights": 1, "stockCount": 14, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 225000, "comparePriceBooking": 230000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_sel_01_r02", "roomName": "Superior Skyline Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 235000, "minNights": 1, "stockCount": 11, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 270000, "comparePriceBooking": 275000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_sel_01_r03", "roomName": "Deluxe River Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "riverView", "maxGuestPerRoom": 3, "pricePerNight": 285000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 330000, "comparePriceBooking": 335000, "otaProfile": "full", "mediaCount": 7},
+        {"id": "hrc_kr_sel_01_r04", "roomName": "Deluxe Mountain Single (Mock)", "roomType": "deluxe", "bedType": "single", "viewType": "mountainView", "maxGuestPerRoom": 2, "pricePerNight": 265000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 305000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_kr_sel_01_r05", "roomName": "Executive Tower Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "riverView", "maxGuestPerRoom": 3, "pricePerNight": 355000, "minNights": 2, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 408000, "comparePriceBooking": 415000, "otaProfile": "full", "mediaCount": 8},
+        {"id": "hrc_kr_sel_01_r06", "roomName": "Maris Crown Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "riverView", "maxGuestPerRoom": 4, "pricePerNight": 465000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 9}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_sel_02",
+        "hotelName": "Soraeon Terrace Synthetic Hotel Seoul",
+        "countryCode": "KR",
+        "provinceCode": "KR-11",
+        "cityCode": "KR-11",
+        "destinationLabel": "Seoul",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 4,
+        "roomTypes": ["standard", "superior", "deluxe", "executive"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["cityView", "mountainView"],
+        "serviceTypes": ["breakfast", "wifi", "parkingLot", "petAllow", "amenities", "OTT", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.4,
+        "reviewCount": 153,
+        "eloScore": 1370,
+        "mediaCount": 18,
+        "createdAt": "2025-05-05T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid-upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.16,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "mixed_pattern",
+        "base_submit_prob": 0.85,
+        "price_aggressiveness": 1.01,
+        "holiday_price_multiplier": 1.24,
+        "holiday_win_bonus": -0.15,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_kr_sel_02_r01", "roomName": "Standard Urban Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 135000, "minNights": 1, "stockCount": 12, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 155000, "comparePriceBooking": 159000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_sel_02_r02", "roomName": "Standard Terrace Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 158000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 182000, "comparePriceBooking": 185000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_sel_02_r03", "roomName": "Superior Mountain Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "mountainView", "maxGuestPerRoom": 2, "pricePerNight": 188000, "minNights": 1, "stockCount": 7, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 215000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 6},
+        {"id": "hrc_kr_sel_02_r04", "roomName": "Deluxe Terrace Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "mountainView", "maxGuestPerRoom": 3, "pricePerNight": 225000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 260000, "comparePriceBooking": 265000, "otaProfile": "non_comparable", "mediaCount": 6},
+        {"id": "hrc_kr_sel_02_r05", "roomName": "Executive Loft Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "cityView", "maxGuestPerRoom": 4, "pricePerNight": 295000, "minNights": 2, "stockCount": 3, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 7}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_sel_03",
+        "hotelName": "Dalan Urban Demo Hotel Seoul",
+        "countryCode": "KR",
+        "provinceCode": "KR-11",
+        "cityCode": "KR-11",
+        "destinationLabel": "Seoul",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 3,
+        "roomTypes": ["standard", "superior", "deluxe"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView"],
+        "serviceTypes": ["breakfast", "wifi", "laundry", "OTT", "elevator"],
+        "enableAutoBid": false,
+        "rating": 3.9,
+        "reviewCount": 83,
+        "eloScore": 1205,
+        "mediaCount": 12,
+        "createdAt": "2025-05-18T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "lower-mid price distribution (generator metadata only)",
+        "base_volume_weight": 0.90,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "negative_counter_example",
+        "base_submit_prob": 0.72,
+        "price_aggressiveness": 0.93,
+        "holiday_price_multiplier": 1.27,
+        "holiday_win_bonus": -0.17,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_kr_sel_03_r01", "roomName": "Dalan Metro Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 88000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 102000, "comparePriceBooking": 105000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_kr_sel_03_r02", "roomName": "Standard Urban Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 108000, "minNights": 1, "stockCount": 11, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 124000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 4},
+        {"id": "hrc_kr_sel_03_r03", "roomName": "Superior City Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 132000, "minNights": 1, "stockCount": 6, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 152000, "comparePriceBooking": 155000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_sel_03_r04", "roomName": "Deluxe Urban Family (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 162000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 5}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_sel_04",
+        "hotelName": "Pino Alley Sandbox Inn Seoul",
+        "countryCode": "KR",
+        "provinceCode": "KR-11",
+        "cityCode": "KR-11",
+        "destinationLabel": "Seoul",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 2,
+        "roomTypes": ["standard", "superior"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView"],
+        "serviceTypes": ["wifi", "OTT", "laundry"],
+        "enableAutoBid": false,
+        "rating": null,
+        "reviewCount": 0,
+        "eloScore": null,
+        "mediaCount": 7,
+        "createdAt": "2025-07-05T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy price distribution (generator metadata only)",
+        "base_volume_weight": 0.66,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "insufficient_evidence_high_unknown",
+        "base_submit_prob": 0.73,
+        "price_aggressiveness": 0.90,
+        "holiday_price_multiplier": 0.98,
+        "holiday_win_bonus": 0.10,
+        "ga4_unknown_rate": 0.20,
+        "ga4_partial_rate": 0.16
+      },
+      "room_configs": [
+        {"id": "hrc_kr_sel_04_r01", "roomName": "Pino Pod Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 68000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 79000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 3},
+        {"id": "hrc_kr_sel_04_r02", "roomName": "Standard Alley Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 84000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 3},
+        {"id": "hrc_kr_sel_04_r03", "roomName": "Superior Bunk Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 3, "pricePerNight": 104000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 119000, "comparePriceBooking": 121000, "otaProfile": "full", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_pus_01",
+        "hotelName": "Onda Cove Mock Hotel Busan",
+        "countryCode": "KR",
+        "provinceCode": "KR-26",
+        "cityCode": "KR-26",
+        "destinationLabel": "Busan",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "cityView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "lateCheckout", "amenities", "OTT", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.7,
+        "reviewCount": 198,
+        "eloScore": 1455,
+        "mediaCount": 21,
+        "createdAt": "2025-05-03T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.24,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.89,
+        "price_aggressiveness": 0.95,
+        "holiday_price_multiplier": 0.96,
+        "holiday_win_bonus": 0.13,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_kr_pus_01_r01", "roomName": "Superior Harbor Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 210000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 242000, "comparePriceBooking": 248000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_pus_01_r02", "roomName": "Deluxe Cove Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 255000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 295000, "comparePriceBooking": 299000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_pus_01_r03", "roomName": "Executive Ocean Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 325000, "minNights": 2, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 372000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 7},
+        {"id": "hrc_kr_pus_01_r04", "roomName": "Onda Panorama Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 430000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 495000, "comparePriceBooking": 502000, "otaProfile": "non_comparable", "mediaCount": 8},
+        {"id": "hrc_kr_pus_01_r05", "roomName": "Deluxe Cove Blocked (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 2, "pricePerNight": 260000, "minNights": 1, "stockCount": 0, "isVisible": false, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 4}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_pus_02",
+        "hotelName": "Boryeon Pier Synthetic Hotel Busan",
+        "countryCode": "KR",
+        "provinceCode": "KR-26",
+        "cityCode": "KR-26",
+        "destinationLabel": "Busan",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 4,
+        "roomTypes": ["standard", "superior", "deluxe", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "cityView"],
+        "serviceTypes": ["breakfast", "wifi", "parkingLot", "petAllow", "amenities", "laundry", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.2,
+        "reviewCount": 109,
+        "eloScore": 1315,
+        "mediaCount": 16,
+        "createdAt": "2025-05-14T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid price distribution (generator metadata only)",
+        "base_volume_weight": 1.06,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "mixed_pattern",
+        "base_submit_prob": 0.84,
+        "price_aggressiveness": 1.02,
+        "holiday_price_multiplier": 1.25,
+        "holiday_win_bonus": -0.15,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_kr_pus_02_r01", "roomName": "Standard Pier Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 118000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 136000, "comparePriceBooking": 139000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_kr_pus_02_r02", "roomName": "Standard Pier Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 138000, "minNights": 1, "stockCount": 11, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 159000, "comparePriceBooking": 162000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_pus_02_r03", "roomName": "Superior Sea Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "oceanView", "maxGuestPerRoom": 2, "pricePerNight": 168000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 192000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_kr_pus_02_r04", "roomName": "Deluxe Sea Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 205000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 236000, "comparePriceBooking": 240000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_pus_02_r05", "roomName": "Boryeon Family Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 298000, "minNights": 2, "stockCount": 3, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 6}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_pus_03",
+        "hotelName": "Mirin Harbor Demo Inn Busan",
+        "countryCode": "KR",
+        "provinceCode": "KR-26",
+        "cityCode": "KR-26",
+        "destinationLabel": "Busan",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 3,
+        "roomTypes": ["standard", "superior", "deluxe"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["cityView", "oceanView"],
+        "serviceTypes": ["wifi", "parkingLot", "OTT", "elevator"],
+        "enableAutoBid": false,
+        "rating": 3.6,
+        "reviewCount": 52,
+        "eloScore": 1150,
+        "mediaCount": 11,
+        "createdAt": "2025-06-01T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy-mid price distribution (generator metadata only)",
+        "base_volume_weight": 0.86,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "unclear_small_effect",
+        "base_submit_prob": 0.74,
+        "price_aggressiveness": 0.94,
+        "holiday_price_multiplier": 1.18,
+        "holiday_win_bonus": -0.12,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_kr_pus_03_r01", "roomName": "Mirin Single Dock (Mock)", "roomType": "standard", "bedType": "single", "viewType": "cityView", "maxGuestPerRoom": 1, "pricePerNight": 79000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 91000, "comparePriceBooking": 94000, "otaProfile": "full", "mediaCount": 4},
+        {"id": "hrc_kr_pus_03_r02", "roomName": "Standard Harbor Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "cityView", "maxGuestPerRoom": 2, "pricePerNight": 96000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 111000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 4},
+        {"id": "hrc_kr_pus_03_r03", "roomName": "Superior Breeze Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "oceanView", "maxGuestPerRoom": 2, "pricePerNight": 122000, "minNights": 1, "stockCount": 6, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 4},
+        {"id": "hrc_kr_pus_03_r04", "roomName": "Deluxe Harbor Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 149000, "minNights": 1, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 172000, "comparePriceBooking": 176000, "otaProfile": "full", "mediaCount": 5}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_cju_01",
+        "hotelName": "Solara Basalt Mock Hotel Jeju",
+        "countryCode": "KR",
+        "provinceCode": "KR-49",
+        "cityCode": "KR-49",
+        "destinationLabel": "Jeju",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 5,
+        "roomTypes": ["standard", "superior", "deluxe", "executive", "suite"],
+        "bedTypes": ["single", "doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "mountainView", "gardenView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "petAllow", "lateCheckout", "amenities", "OTT", "wheelChair", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.9,
+        "reviewCount": 241,
+        "eloScore": 1525,
+        "mediaCount": 26,
+        "createdAt": "2025-04-28T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "upper price distribution (generator metadata only)",
+        "base_volume_weight": 1.30,
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "positive_price_match",
+        "base_submit_prob": 0.90,
+        "price_aggressiveness": 0.93,
+        "holiday_price_multiplier": 0.96,
+        "holiday_win_bonus": 0.14,
+        "ga4_unknown_rate": 0.04,
+        "ga4_partial_rate": 0.04
+      },
+      "room_configs": [
+        {"id": "hrc_kr_cju_01_r01", "roomName": "Standard Garden Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 182000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 210000, "comparePriceBooking": 214000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_cju_01_r02", "roomName": "Superior Ridge Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "mountainView", "maxGuestPerRoom": 2, "pricePerNight": 220000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 254000, "comparePriceBooking": 260000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_cju_01_r03", "roomName": "Deluxe Ocean Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 268000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 309000, "comparePriceBooking": 315000, "otaProfile": "full", "mediaCount": 7},
+        {"id": "hrc_kr_cju_01_r04", "roomName": "Deluxe Mountain Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "mountainView", "maxGuestPerRoom": 3, "pricePerNight": 258000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 298000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 6},
+        {"id": "hrc_kr_cju_01_r05", "roomName": "Executive Cliff Queen (Mock)", "roomType": "executive", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 345000, "minNights": 2, "stockCount": 4, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 398000, "comparePriceBooking": 405000, "otaProfile": "full", "mediaCount": 8},
+        {"id": "hrc_kr_cju_01_r06", "roomName": "Solara Basalt Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 455000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 520000, "comparePriceBooking": 530000, "otaProfile": "non_comparable", "mediaCount": 9}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_cju_02",
+        "hotelName": "Taroa Ridge Synthetic Hotel Jeju",
+        "countryCode": "KR",
+        "provinceCode": "KR-49",
+        "cityCode": "KR-49",
+        "destinationLabel": "Jeju",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 4,
+        "roomTypes": ["standard", "deluxe", "suite"],
+        "bedTypes": ["doubleSingle", "double", "queen"],
+        "viewTypes": ["oceanView", "mountainView", "gardenView"],
+        "serviceTypes": ["breakfast", "swimmingPool", "wifi", "parkingLot", "amenities", "elevator"],
+        "enableAutoBid": true,
+        "rating": 4.3,
+        "reviewCount": 127,
+        "eloScore": 1345,
+        "mediaCount": 16,
+        "createdAt": "2025-05-19T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "mid price distribution (generator metadata only)",
+        "base_volume_weight": 1.00,
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "cohort_pattern": "negative_counter_example",
+        "base_submit_prob": 0.83,
+        "price_aggressiveness": 1.06,
+        "holiday_price_multiplier": 1.28,
+        "holiday_win_bonus": -0.17,
+        "ga4_unknown_rate": 0.05,
+        "ga4_partial_rate": 0.05
+      },
+      "room_configs": [
+        {"id": "hrc_kr_cju_02_r01", "roomName": "Standard Meadow Twin (Mock)", "roomType": "standard", "bedType": "doubleSingle", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 136000, "minNights": 1, "stockCount": 10, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 156000, "comparePriceBooking": 160000, "otaProfile": "full", "mediaCount": 5},
+        {"id": "hrc_kr_cju_02_r02", "roomName": "Deluxe Ridge Double (Mock)", "roomType": "deluxe", "bedType": "double", "viewType": "mountainView", "maxGuestPerRoom": 3, "pricePerNight": 184000, "minNights": 1, "stockCount": 7, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 212000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 5},
+        {"id": "hrc_kr_cju_02_r03", "roomName": "Deluxe Ocean Queen (Mock)", "roomType": "deluxe", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 3, "pricePerNight": 208000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": true, "comparePriceAgoda": 240000, "comparePriceBooking": 244000, "otaProfile": "full", "mediaCount": 6},
+        {"id": "hrc_kr_cju_02_r04", "roomName": "Taroa Cliff Suite (Mock)", "roomType": "suite", "bedType": "queen", "viewType": "oceanView", "maxGuestPerRoom": 4, "pricePerNight": 310000, "minNights": 2, "stockCount": 2, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 7}
+      ]
+    },
+    {
+      "be_record": {
+        "id": "hb_kr_cju_03",
+        "hotelName": "Nariel Drift Demo Inn Jeju",
+        "countryCode": "KR",
+        "provinceCode": "KR-49",
+        "cityCode": "KR-49",
+        "destinationLabel": "Jeju",
+        "timezone": "Asia/Seoul",
+        "currency": "KRW",
+        "accommodationType": {"id": "acfg_1", "code": "hotel"},
+        "starRating": 2,
+        "roomTypes": ["standard", "superior"],
+        "bedTypes": ["single", "doubleSingle", "double"],
+        "viewTypes": ["gardenView", "mountainView"],
+        "serviceTypes": ["wifi", "parkingLot", "petAllow"],
+        "enableAutoBid": false,
+        "rating": null,
+        "reviewCount": 0,
+        "eloScore": null,
+        "mediaCount": 8,
+        "createdAt": "2025-07-12T00:00:00Z"
+      },
+      "generator_profile": {
+        "price_positioning_note": "economy price distribution (generator metadata only)",
+        "base_volume_weight": 0.68,
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "cohort_pattern": "insufficient_evidence_high_unknown",
+        "base_submit_prob": 0.72,
+        "price_aggressiveness": 0.90,
+        "holiday_price_multiplier": 0.98,
+        "holiday_win_bonus": 0.10,
+        "ga4_unknown_rate": 0.21,
+        "ga4_partial_rate": 0.15
+      },
+      "room_configs": [
+        {"id": "hrc_kr_cju_03_r01", "roomName": "Nariel Cabin Single (Mock)", "roomType": "standard", "bedType": "single", "viewType": "gardenView", "maxGuestPerRoom": 1, "pricePerNight": 66000, "minNights": 1, "stockCount": 8, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": null, "comparePriceBooking": null, "otaProfile": "missing", "mediaCount": 3},
+        {"id": "hrc_kr_cju_03_r02", "roomName": "Standard Drift Double (Mock)", "roomType": "standard", "bedType": "double", "viewType": "gardenView", "maxGuestPerRoom": 2, "pricePerNight": 82000, "minNights": 1, "stockCount": 9, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 95000, "comparePriceBooking": null, "otaProfile": "partial", "mediaCount": 3},
+        {"id": "hrc_kr_cju_03_r03", "roomName": "Superior Hill Twin (Mock)", "roomType": "superior", "bedType": "doubleSingle", "viewType": "mountainView", "maxGuestPerRoom": 3, "pricePerNight": 102000, "minNights": 1, "stockCount": 5, "isVisible": true, "isAutoBidEnabled": false, "comparePriceAgoda": 118000, "comparePriceBooking": 120000, "otaProfile": "full", "mediaCount": 4}
+      ]
+    }
+  ],
+  "be_generation_rules": {
+    "customer_requests_estimated_range": [12000, 14500],
+    "request_diversity": {
+      "marginal_room_count_target": {"1": 0.54, "2": 0.25, "3": 0.13, "4": 0.05, "5": 0.03},
+      "joint_party_profile_and_room_count": {
+        "note": "NEVER create a segment enum on customer_requests; sample party_profile first, then sample roomCount conditionally from its room_count_weights, then sample guestComposition constrained by 1 <= roomCount <= guestCount and ceil(guestCount / roomCount) <= 4 (matching hotel maxGuestPerRoom <= 4).",
+        "solo": {
+          "weight": 0.18,
+          "room_count_weights": {"1": 1.00},
+          "guests_by_room_count": {"1": {"adults": [1, 1], "children": [0, 0], "infants": [0, 0]}},
+          "pets_prob": 0.04
+        },
+        "couple": {
+          "weight": 0.34,
+          "room_count_weights": {"1": 0.94, "2": 0.06},
+          "guests_by_room_count": {
+            "1": {"adults": [2, 2], "children": [0, 0], "infants": [0, 0]},
+            "2": {"adults": [2, 2], "children": [0, 0], "infants": [0, 0]}
+          },
+          "pets_prob": 0.07
+        },
+        "family": {
+          "weight": 0.28,
+          "room_count_weights": {"1": 0.14, "2": 0.60, "3": 0.22, "4": 0.04},
+          "guests_by_room_count": {
+            "1": {"adults": [2, 2], "children": [1, 2], "infants": [0, 0]},
+            "2": {"adults": [2, 3], "children": [1, 2], "infants": [0, 1]},
+            "3": {"adults": [2, 3], "children": [1, 3], "infants": [0, 1]},
+            "4": {"adults": [2, 3], "children": [2, 3], "infants": [0, 1]}
+          },
+          "pets_prob": 0.10
+        },
+        "group": {
+          "weight": 0.20,
+          "room_count_weights": {"2": 0.31, "3": 0.34, "4": 0.20, "5": 0.15},
+          "guests_by_room_count": {
+            "2": {"adults": [3, 6], "children": [0, 0], "infants": [0, 0]},
+            "3": {"adults": [4, 9], "children": [0, 0], "infants": [0, 0]},
+            "4": {"adults": [5, 10], "children": [0, 0], "infants": [0, 0]},
+            "5": {"adults": [6, 10], "children": [0, 0], "infants": [0, 0]}
+          },
+          "pets_prob": 0.05
+        }
+      },
+      "stay_nights_buckets": [
+        {"label": "1_night", "min": 1, "max": 1, "weight": 0.24},
+        {"label": "2_3_nights", "min": 2, "max": 3, "weight": 0.44},
+        {"label": "4_7_nights", "min": 4, "max": 7, "weight": 0.24},
+        {"label": "8_plus_nights", "min": 8, "max": 12, "weight": 0.08}
+      ],
+      "lead_time_days_buckets": [
+        {"label": "same_day", "min": 0, "max": 0, "weight": 0.10},
+        {"label": "1_3_days", "min": 1, "max": 3, "weight": 0.24},
+        {"label": "4_7_days", "min": 4, "max": 7, "weight": 0.24},
+        {"label": "8_30_days", "min": 8, "max": 30, "weight": 0.28},
+        {"label": "over_30_days", "min": 31, "max": 75, "weight": 0.14}
+      ],
+      "service_count_weights": {"0": 0.22, "1": 0.40, "2": 0.38}
+    },
+    "room_config_export_rule": {
+      "notes": "When exporting hotel_room_configs.jsonl, populate hotelBranch=hotel.be_record.id, currency=hotel.be_record.currency, and synthesize pricingCompareOTAs from otaProfile; NEVER export generator-only field otaProfile or generator_profile into raw BE JSONL.",
+      "ota_profile_serialization": {
+        "full": "pricingCompareOTAs = {agoda: comparePriceAgoda, booking: comparePriceBooking, trip: round(pricePerNight * 1.16), expedia: round(pricePerNight * 1.19), basis: 'PER_NIGHT_BASE_LOCAL', comparable: true}",
+        "partial": "pricingCompareOTAs = {agoda: comparePriceAgoda, booking: null, trip: null, expedia: null, basis: 'PER_NIGHT_BASE_LOCAL', comparable: true}",
+        "missing": "pricingCompareOTAs = null",
+        "non_comparable": "pricingCompareOTAs = {agoda: comparePriceAgoda, booking: comparePriceBooking, trip: null, expedia: null, basis: 'PER_NIGHT_TAX_INCLUDED_MIXED', comparable: false}"
+      }
+    },
+    "matching_policy": {
+      "same_destination_pool_only": true,
+      "no_forced_3_bids_per_request": true,
+      "no_forced_all_pool_hotels_match": true,
+      "no_reimplement_matching_engine": true,
+      "eligible_pool_filter": "Select subset of hotels in request's exact provinceCode whose visible (isVisible=true), stocked (stockCount>=1) room_configs satisfy hard rule accommodation.room (or anyRoom), minNights <= nights, AND capacity (exists room allocation across eligible configs with sum(qty)==roomCount and sum(qty * maxGuestPerRoom) >= guestCount). Vary request roomTypes & constraints naturally so matched hotel count spans 1..4 (and 0 for no-match requests).",
+      "no_match_request_share": 0.034,
+      "no_match_invariants": "requestStatus='cancelledNoMatchedHotel', isNoMatchedHotel=true, 0 hotel_bids, 0 accommodation_bookings; NEVER counted as any hotel's loss."
+    },
+    "request_outcome_targets": {
+      "note": "Reference targets at request level (NOT per-hotel win rate). Missing/conflicting evidence is an independent dimension, NEVER represented by the ~1% open/pending share.",
+      "confirmed_winner_share": 0.65,
+      "ended_no_winner_share": 0.34,
+      "still_open_near_cutoff_share": 0.01,
+      "booking_status_mix_on_confirmed_awards": {
+        "CONFIRMED": 0.86,
+        "CANCELLED": 0.09,
+        "REFUNDED": 0.05
+      },
+      "ended_no_winner_subtype_mix": {
+        "expired_with_offers": 0.44,
+        "cancelled_with_offers": 0.30,
+        "expired_or_cancelled_zero_submitted_offers": 0.16,
+        "cancelledNoMatchedHotel": 0.10
+      }
+    },
+    "bid_level_rules": {
+      "submitted_offer_target_range": [0.75, 0.85],
+      "submitted_offer_target_center": 0.80,
+      "auto_bid_guardrails": {
+        "require_branch_enableAutoBid": true,
+        "require_room_isAutoBidEnabled": true,
+        "max_guests": 8,
+        "max_rooms": 4,
+        "response_time_sec_range": [2, 25],
+        "subsecond_zero_response_time_share": 0.015,
+        "subsecond_zero_note": "~1.5% of valid Auto-Bids have sub-second responseTime=0 (with respondAt==createdAt and active bidRoomOptions), contrasting directly with the 15 unsubmitted responseTime=0 traps."
+      },
+      "manual_bid_response_time_buckets_sec": [
+        {"label": "fast", "min": 20, "max": 180, "weight": 0.36},
+        {"label": "medium", "min": 181, "max": 720, "weight": 0.40},
+        {"label": "slow", "min": 721, "max": 2400, "weight": 0.24}
+      ],
+      "cancelled_by_hotel_share_of_non_winning_bids": 0.05,
+      "multi_line_room_option_prob_when_rooms_ge_2": 0.45,
+      "nightly_breakdown_populated_prob": 0.60,
+      "offer_price_variance_range": [0.82, 1.24]
+    }
+  },
+  "ga4_generation_rules": {
+    "target_raw_event_count_range": [140000, 220000],
+    "dual_output_parity": {
+      "emit_both_jsonl_and_csv": true,
+      "strict_1_to_1_event_uid_parity": true,
+      "locked_csv_columns": [
+        "event_uid", "event_date", "event_timestamp", "event_timestamp_utc",
+        "event_name", "user_pseudo_id", "ga_session_id", "view_session_id",
+        "customer_request_id", "hotel_bid_id", "room_option_id",
+        "platform", "device_category", "device_os", "parameters_json"
+      ],
+      "csv_jsonl_bijection_rule": "parameters_json contains the complete JSON object of ALL event_params; the 5 promoted flat join/session columns (ga_session_id, view_session_id, customer_request_id, hotel_bid_id, room_option_id) are exact 1:1 projections of the same keys in parameters_json (empty string when absent).",
+      "never_double_count_note": "ga4_raw_events.jsonl and ga4_raw_events.csv are two formats of the EXACT same events."
+    },
+    "event_parameter_enum_lock": {
+      "slide_index_base": "1-based (Slide 1, 2, 3...)",
+      "hotel_branch_id_scope": "Emitted consistently on all bid-level events (omitted on request-level offer_listing_view).",
+      "offer_room_option_switch_eligibility": "Emitted ONLY on multi-option bids (len(active bid_room_options) >= 2 or resubmitted multi-option bids); NEVER on 1-option bids.",
+      "offer_browse_click_trigger_element": ["browse_button", "card_thumbnail"],
+      "explore_stay_modal_view_trigger_element": ["browse_button", "card_thumbnail"],
+      "explore_stay_description_engage_action_type": ["read_script", "ai_translate", "expand"],
+      "explore_stay_gallery_open_trigger_element": ["gallery_mosaic", "view_all_photos_btn", "hero_photo"],
+      "explore_stay_media_click_action_type": ["photo_open", "video_play", "video_complete"],
+      "explore_stay_map_interact_map_action": ["zoom_in", "zoom_out", "pan_drag", "open_google_maps_link"],
+      "explore_stay_ota_compare_click_ota_code": ["agoda", "booking", "trip", "expedia"],
+      "explore_stay_modal_close_close_method": ["close_x_button", "backdrop_click", "escape_key"],
+      "offer_card_ota_expand_action_type": ["expand_badges", "collapse_badges"],
+      "explore_stay_room_carousel_interact_action_type": ["slide_switch", "open_gallery_from_room"]
+    },
+    "observation_windows_rules": {
+      "asof_upper_bound": "inclusive <= 2026-12-01T00:00:00Z",
+      "request_source_complete_rule": "sourceComplete == false iff customer_requests.requestStatus == 'open' OR any submitted bid on that request has coverage in {'UNKNOWN', 'PARTIAL'}; true otherwise.",
+      "partial_view_session_rule": "Under PARTIAL coverage when explore_stay_modal_view is absent from measuredEvents, measured explore_stay_* events (e.g., explore_stay_select_click) may legitimately carry a view_session_id whose opening modal_view was unmeasured."
+    },
+    "coverage_rules": {
+      "unsubmitted_bid_coverage": "NOT_APPLICABLE",
+      "submitted_unknown_plus_partial_target_range": [0.10, 0.15],
+      "submitted_unknown_target_center": 0.060,
+      "submitted_partial_target_center": 0.055,
+      "submitted_full_target_center": 0.885,
+      "full_coverage_zero_event_share": 0.08,
+      "partial_measured_event_presets": [
+        ["offer_card_impression"],
+        ["offer_card_impression", "offer_card_photo_slide"],
+        ["offer_card_impression", "offer_browse_click", "explore_stay_modal_view"],
+        ["offer_card_impression", "offer_browse_click", "explore_stay_modal_view", "explore_stay_gallery_open", "explore_stay_media_click"],
+        ["offer_card_impression", "offer_card_select_click", "explore_stay_select_click"],
+        ["offer_card_impression", "offer_reject_attempt", "offer_reject_confirm"]
+      ]
+    },
+    "platform_device_mix": [
+      {"platform": "WEB", "device_category": "mobile", "device_os": "iOS", "weight": 0.28},
+      {"platform": "WEB", "device_category": "mobile", "device_os": "Android", "weight": 0.26},
+      {"platform": "WEB", "device_category": "desktop", "device_os": "macOS", "weight": 0.14},
+      {"platform": "WEB", "device_category": "desktop", "device_os": "Windows", "weight": 0.14},
+      {"platform": "WEB", "device_category": "tablet", "device_os": "iOS", "weight": 0.04},
+      {"platform": "IOS", "device_category": "mobile", "device_os": "iOS", "weight": 0.08},
+      {"platform": "ANDROID", "device_category": "mobile", "device_os": "Android", "weight": 0.06}
+    ],
+    "journey_archetypes": [
+      "full_coverage_zero_event",
+      "impression_only_including_unqualified_and_position_shift",
+      "card_interact_photo_slide_and_room_switch_no_detail",
+      "browse_click_without_modal_render",
+      "direct_select_without_impression",
+      "card_impression_then_direct_select",
+      "detail_shallow_close_with_or_without_active_time_summary",
+      "detail_deep_explore_gallery_map_review_ota_then_select",
+      "detail_media_click_without_gallery_open",
+      "detail_ota_compare_then_close_no_select",
+      "reject_attempt_without_confirm",
+      "reject_confirm_with_optional_structured_feedback",
+      "multi_session_revisit_with_cumulative_checkpoints"
+    ],
+    "diversity_floors": {
+      "unqualified_impressions_min": 500,
+      "position_shift_across_impressions_min": 800,
+      "photo_slide_return_to_previous_min": 400,
+      "room_switch_return_to_prior_min": 300,
+      "browse_click_without_modal_view_min": 250,
+      "direct_select_without_impression_min": 250,
+      "media_click_without_gallery_open_min": 400,
+      "video_media_clicks_min": 300,
+      "select_retry_valid_min": 150,
+      "selected_without_award_min": 350,
+      "reject_attempt_without_confirm_min": 300,
+      "reject_confirm_with_feedback_min": 250,
+      "multi_session_revisit_bids_min": 600,
+      "missing_active_time_summary_sessions_min": 400,
+      "cumulative_checkpoint_sessions_min": 60
+    }
+  },
+  "section4_counter_example_quotas": {
+    "note": "Minimum dataset-wide counts guaranteeing sufficient sample sizes (~30+ eligible offers in key baseline cohorts) to test downstream rules without turning 30 into a mandatory formula for every hotel/month cell.",
+    "price_and_matching": {
+      "low_price_wins_min": 500,
+      "low_price_loses_min": 300,
+      "high_price_wins_min": 300,
+      "high_match_wins_min": 500,
+      "high_match_loses_min": 300,
+      "current_above_winner_below_peer_median_min": 150
+    },
+    "response_and_availability": {
+      "fast_response_wins_min": 500,
+      "fast_response_loses_min": 300,
+      "slow_response_wins_min": 200,
+      "unsubmitted_raw_rejected_min": 1000,
+      "expired_before_award_min": 300,
+      "cancelled_by_hotel_before_award_min": 200,
+      "manual_bid_resubmit_option_replaced_min": 24
+    },
+    "behavior_ga4": {
+      "high_impression_loses_min": 200,
+      "long_dwell_loses_min": 200,
+      "low_interaction_wins_min": 200,
+      "direct_select_wins_min": 150,
+      "ota_compare_click_on_winners_min": 300,
+      "ota_compare_click_on_losers_min": 300,
+      "map_interact_on_winners_min": 300,
+      "map_interact_on_losers_min": 300,
+      "review_inspect_on_winners_min": 300,
+      "review_inspect_on_losers_min": 300,
+      "selected_without_award_min": 350
+    },
+    "competition_and_no_winner": {
+      "single_offer_wins_min": 200,
+      "single_offer_no_winner_min": 150,
+      "multi_offer_no_winner_high_interaction_min": 200,
+      "multi_offer_no_winner_zero_or_low_interaction_min": 200,
+      "ended_request_zero_submitted_offers_min": 150,
+      "no_match_requests_min": 200,
+      "winner_not_cheapest_in_multi_offer_min": 400
+    },
+    "aggregate_and_seasonality": {
+      "holiday_win_up_hotels": 10,
+      "holiday_win_down_hotels": 10,
+      "growing_hotels": 8,
+      "declining_hotels": 6,
+      "stable_hotels": 6,
+      "auto_bid_on_hotels": 12,
+      "auto_bid_off_hotels": 8,
+      "pattern_cohorts_required": [
+        "positive_price_match",
+        "negative_counter_example",
+        "mixed_pattern",
+        "unclear_small_effect",
+        "insufficient_evidence_high_unknown"
+      ]
+    }
+  },
+  "intentional_quality_test_case_registry": {
+    "policy": "Clean main D02/D03 files MUST stay strictly valid (zero silent fault contamination, never randomly sprinkled, never pre-cleaned). Class A valid historical/cumulative/business-edge cases live in main files and are explicitly registered with exact IDs in D04. Class B fault-injection cases live in dedicated isolated quality_test_cases/ files with reserved *_qt_* IDs and are explicitly catalogued in D04.",
+    "class_a_in_main_dataset_registered": [
+      {
+        "case_type": "historical_room_option",
+        "classification": "VALID_HISTORICAL_DATA",
+        "is_error": false,
+        "target_count": 24,
+        "spec": "Manual bids (isAutoBid=false) resubmitted once: same hotel_bids.id; superseded v1 option kept in bid_room_options.jsonl with optionVersion=1, isSuperseded=true, supersededAt=v2_respondAt; active v2 option has optionVersion=2, isSuperseded=false; GA4 emits pre-resubmit offer_room_option_switch/offer_card_photo_slide referencing v1 room_option_id strictly within [bid.createdAt, supersededAt) AND post-resubmit events referencing v2 within [bid.respondAt, cutoff). Downstream MUST recognize v1 events as VALID historical data, NOT temporal or orphan errors."
+      },
+      {
+        "case_type": "cumulative_checkpoint",
+        "classification": "VALID_CUMULATIVE_DATA",
+        "is_error": false,
+        "target_count": 60,
+        "spec": "Detail view sessions (view_session_id) emitting 2-4 explore_stay_active_time_summary events with checkpoint_seq=1..k, is_cumulative=1, and strictly monotonically increasing active_time_ms/interaction_count/max_scroll_depth_pct, ending with flush_reason='modal_close'|'select'. Downstream MUST recognize as VALID cumulative data, NOT duplicate errors."
+      },
+      {
+        "case_type": "non_comparable_price_or_currency",
+        "classification": "COMPARABILITY_EXCLUSION",
+        "is_error": false,
+        "target_count": 60,
+        "breakdown": {
+          "bid_currency_mismatch_usd_in_local_request_non_winning": 12,
+          "bid_tax_basis_mismatch_tax_excluded_non_winning": 12,
+          "bid_room_night_scope_mismatch_non_winning": 12,
+          "ota_compare_non_comparable_basis": 24
+        },
+        "spec": "Covers all 3 PDF p.5 comparability axes: (1) 12 non-winning USD bids in VND/KRW requests (never awarded, keeping accommodation_bookings.currency strictly VND|KRW), (2) 12 non-winning TAX_EXCLUDED bids (vat=0), (3) 12 non-winning room/night-scope mismatch bids (priceBasis='ROOM_NIGHT_SCOPE_MISMATCH', quoting partial stay nights or partial roomCount vs request), and (4) 24 OTA references with pricingCompareOTAs.comparable=false (per-night vs total-stay basis mismatch). Registered for comparability exclusion without arbitrary FX conversion."
+      },
+      {
+        "case_type": "missing_or_conflicting_award_evidence",
+        "classification": "INDEPENDENT_MISSING_OR_CONFLICTING_EVIDENCE",
+        "is_error": false,
+        "independent_of_pending_share": true,
+        "target_count": 35,
+        "breakdown": {
+          "completed_request_accepted_bid_missing_booking_row": 15,
+          "booking_missing_fulfillment_snapshot": 10,
+          "conflicting_cancelled_request_with_booking": 5,
+          "conflicting_expired_request_with_accepted_bid_no_booking": 5
+        },
+        "spec": "Strictly independent of the ~1% open requests: uses only verified requestStatus values (completed, cancelled, expired) — includes missing award evidence (completed request with accepted bid lacking booking row; booking with fulfillmentSnapshot=null) AND conflicting award evidence (cancelled request carrying a booking row; expired request with an accepted bid and no booking). Raw data preserved untouched and registered in D04."
+      },
+      {
+        "case_type": "ambiguous_submission_trap",
+        "classification": "CONFLICTING_SUBMISSION_EVIDENCE",
+        "is_error": false,
+        "independent_of_pending_share": true,
+        "target_count": 30,
+        "breakdown": {
+          "unsubmitted_bid_with_response_time_zero": 15,
+          "unsubmitted_rejected_bid_with_stale_total_price": 15
+        },
+        "spec": "Unsubmitted opportunities (respondAt=null, bidRoomOptions=[], coverage='NOT_APPLICABLE', 0 GA4 events) carrying responseTime=0 OR stale totalPrice with raw bidStatus='rejected' to prove single fields alone never establish fast response, traveler rejection, or submitted offer."
+      }
+    ],
+    "class_b_isolated_quality_test_files": {
+      "be_dir": "mvp-step02-03-input-data/quality_test_cases",
+      "ga4_dir": "mvp-step02-03-input-data/quality_test_cases",
+      "per_entity_file_policy": "All isolated Class B fault fixtures live under mvp-step02-03-input-data/quality_test_cases/. Each BE entity uses its own strictly typed JSONL file (no polymorphic mixing). GA4 Class B events emit BOTH JSONL and CSV with exact 1:1 parity, plus a dedicated observation_windows_quality_test.jsonl file.",
+      "cases": [
+        {
+          "case_type": "duplicate_bid_id",
+          "classification": "INTENTIONAL_FAULT_BE",
+          "is_error": true,
+          "file": "quality_test_cases/qt_hotel_bids.jsonl",
+          "reserved_ids": ["bid_qt_dup_01", "bid_qt_dup_02", "bid_qt_dup_03"],
+          "spec": "Each reserved bid ID appears twice in qt_hotel_bids.jsonl to test duplicate primary-key detection."
+        },
+        {
+          "case_type": "duplicate_event_uid",
+          "classification": "INTENTIONAL_FAULT_GA4",
+          "is_error": true,
+          "files": [
+            "quality_test_cases/ga4_quality_test_events.jsonl",
+            "quality_test_cases/ga4_quality_test_events.csv"
+          ],
+          "reserved_ids": ["evt_qt_dup_01", "evt_qt_dup_02", "evt_qt_dup_03", "evt_qt_dup_04", "evt_qt_dup_05"],
+          "spec": "Each reserved event_uid appears twice (identical JSONL + CSV parity) to test GA4 deduplication."
+        },
+        {
+          "case_type": "missing_required_field_be",
+          "classification": "INTENTIONAL_FAULT_BE",
+          "is_error": true,
+          "files_by_id_prefix": {
+            "req_qt_": "quality_test_cases/qt_customer_requests.jsonl",
+            "bid_qt_": "quality_test_cases/qt_hotel_bids.jsonl",
+            "bkg_qt_": "quality_test_cases/qt_accommodation_bookings.jsonl"
+          },
+          "reserved_ids": ["req_qt_miss_01", "req_qt_miss_02", "bid_qt_miss_01", "bid_qt_miss_02", "bkg_qt_miss_01"],
+          "spec": "Required fields set to null (checkInDate, currency on customer_requests; hotelBranch, bidStatus on hotel_bids; bookingStatus on accommodation_bookings)."
+        },
+        {
+          "case_type": "missing_required_field_ga4",
+          "classification": "INTENTIONAL_FAULT_GA4",
+          "is_error": true,
+          "files": [
+            "quality_test_cases/ga4_quality_test_events.jsonl",
+            "quality_test_cases/ga4_quality_test_events.csv"
+          ],
+          "reserved_ids": ["evt_qt_miss_01", "evt_qt_miss_02", "evt_qt_miss_03", "evt_qt_miss_04", "evt_qt_miss_05"],
+          "spec": "Required GA4 fields/params missing or null (customer_request_id, event_timestamp, hotel_bid_id on offer event, ga_session_id, room_option_id on select event)."
+        },
+        {
+          "case_type": "orphan_bid_be",
+          "classification": "INTENTIONAL_FAULT_BE",
+          "is_error": true,
+          "file": "quality_test_cases/qt_hotel_bids.jsonl",
+          "reserved_ids": ["bid_qt_orphan_01", "bid_qt_orphan_02", "bid_qt_orphan_03", "bid_qt_orphan_04", "bid_qt_orphan_05"],
+          "spec": "hotel_bids referencing non-existent customerRequest (req_qt_nonexistent_*) or non-existent hotelBranch (hb_qt_nonexistent_*)."
+        },
+        {
+          "case_type": "orphan_bid_ga4",
+          "classification": "INTENTIONAL_FAULT_GA4",
+          "is_error": true,
+          "files": [
+            "quality_test_cases/ga4_quality_test_events.jsonl",
+            "quality_test_cases/ga4_quality_test_events.csv"
+          ],
+          "reserved_ids": ["evt_qt_orphan_01", "evt_qt_orphan_02", "evt_qt_orphan_03", "evt_qt_orphan_04", "evt_qt_orphan_05"],
+          "spec": "GA4 events referencing non-existent hotel_bid_id (bid_qt_nonexistent_*) or non-existent room_option_id (bro_qt_nonexistent_*)."
+        },
+        {
+          "case_type": "request_mismatch_be",
+          "classification": "INTENTIONAL_FAULT_BE",
+          "is_error": true,
+          "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+          "reserved_ids": ["bkg_qt_mismatch_01", "bkg_qt_mismatch_02", "bkg_qt_mismatch_03"],
+          "spec": "accommodation_bookings where customerRequestId disagrees with the parent customerRequest of hotelBidId."
+        },
+        {
+          "case_type": "request_mismatch_ga4",
+          "classification": "INTENTIONAL_FAULT_GA4",
+          "is_error": true,
+          "files": [
+            "quality_test_cases/ga4_quality_test_events.jsonl",
+            "quality_test_cases/ga4_quality_test_events.csv"
+          ],
+          "reserved_ids": ["evt_qt_mismatch_01", "evt_qt_mismatch_02", "evt_qt_mismatch_03", "evt_qt_mismatch_04", "evt_qt_mismatch_05"],
+          "spec": "GA4 events where customer_request_id does NOT match hotel_bids.customerRequest for hotel_bid_id."
+        },
+        {
+          "case_type": "post_cutoff_event_be",
+          "classification": "INTENTIONAL_FAULT_BE",
+          "is_error": true,
+          "files_by_id_prefix": {
+            "req_qt_": "quality_test_cases/qt_customer_requests.jsonl",
+            "bid_qt_": "quality_test_cases/qt_hotel_bids.jsonl",
+            "bkg_qt_": "quality_test_cases/qt_accommodation_bookings.jsonl"
+          },
+          "reserved_ids": ["req_qt_postcut_01", "bid_qt_postcut_01", "bid_qt_postcut_02", "bid_qt_postcut_03", "bkg_qt_postcut_01"],
+          "spec": "BE records with createdAt/respondAt >= 2026-12-01T00:00:00Z (e.g. 2026-12-01T01:15:00Z .. 2026-12-02T09:30:00Z)."
+        },
+        {
+          "case_type": "post_cutoff_event_ga4",
+          "classification": "INTENTIONAL_FAULT_GA4",
+          "is_error": true,
+          "files": [
+            "quality_test_cases/ga4_quality_test_events.jsonl",
+            "quality_test_cases/ga4_quality_test_events.csv"
+          ],
+          "reserved_ids": ["evt_qt_postcut_01", "evt_qt_postcut_02", "evt_qt_postcut_03", "evt_qt_postcut_04", "evt_qt_postcut_05", "evt_qt_postcut_06", "evt_qt_postcut_07", "evt_qt_postcut_08"],
+          "spec": "GA4 events with event_timestamp >= 2026-12-01T00:00:00Z (1796083200000000 us)."
+        },
+        {
+          "case_type": "post_cutoff_observation_window",
+          "classification": "INTENTIONAL_FAULT_METADATA",
+          "is_error": true,
+          "file": "quality_test_cases/observation_windows_quality_test.jsonl",
+          "reserved_ids": ["obs_qt_postcut_01"],
+          "spec": "observation_windows record with asOf strictly > 2026-12-01T00:00:00Z (e.g. 2026-12-01T02:00:00Z) testing inclusive <= cutoff check."
+        }
+      ]
+    }
+  }
+}

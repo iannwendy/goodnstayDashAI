@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-04T06:42:00Z",
+  "scope": "STEP 03 - Expected GA4 Raw Input (DA-03) - 13 Tracking Groups + Supporting Events + observation_windows Mock Metadata",
+  "explicit_exclusions": [
+    "No payment_* events (payment_form_view, payment_submit_attempt, payment_complete, payment_fail, etc.)",
+    "No post-booking events",
+    "No real GA4 / STAG / PROD event transmission",
+    "No new BE/GA4 production schema or production adapter/storage system"
+  ],
+  "id_and_session_contract": {
+    "canonical_keys": {
+      "event_uid": {"type": "string_value (top-level + unique in main dataset)", "source_status": "source-verified (PDF p.8)", "notes": "Globally unique per raw event in clean main dataset; duplicates only in registered intentional quality cases"},
+      "customer_request_id": {"type": "string_value", "source_status": "source-verified (PDF p.8)", "legacy_alias_in_wb4_gns_xlsx": "request_id", "notes": "Joins to customer_requests.id"},
+      "hotel_bid_id": {"type": "string_value (nullable on request-level events)", "source_status": "source-verified (PDF p.8)", "legacy_alias_in_wb4_gns_xlsx": "offer_id", "notes": "Joins to hotel_bids.id; null/omitted on request-level offer_listing_view"},
+      "room_option_id": {"type": "string_value (when event requires room context)", "source_status": "source-verified (PDF p.8)", "legacy_alias_in_wb4_gns_xlsx": "room_id", "notes": "Joins to bid_room_options.id (or hotel_room_configs.id per documented join rule — MUST belong to hotel_bid_id at event timestamp; historical option valid if version evidence exists)"},
+      "hotel_branch_id": {"type": "string_value (optional supporting ref)", "source_status": "source-verified alias (Workbook v4 property_id; server-side derived, never trusted from client)", "legacy_alias_in_wb4_gns_xlsx": "property_id"},
+      "user_pseudo_id": {"type": "string_value", "source_status": "source-verified (PDF p.8 + GA4 BigQuery Export)", "notes": "Pseudonymous client ID; zero PII"},
+      "ga_session_id": {"type": "int_value", "source_status": "source-verified (PDF p.8 + GA4 BigQuery Export)", "notes": "Unix epoch seconds integer identifying a GA4 session; multi-session revisits use distinct ga_session_id values"},
+      "view_session_id": {"type": "string_value (nullable outside detail modal)", "source_status": "source-verified (PDF p.8 + Workbook v4 + [GNS] Database Schema.xlsx)", "notes": "Created on offer_browse_click and carried across explore_stay_* events in that detail modal open session"}
+    },
+    "timestamp_and_window_rules": [
+      "All timestamps in UTC (event_timestamp as int64 UTC microseconds per GA4 BigQuery Export, plus event_date YYYYMMDD UTC and optional ISO-8601 UTC column in CSV).",
+      "Strict cutoff boundary: clean GA4 event_timestamp MUST be strictly < 2026-12-01T00:00:00Z (post-cutoff quality test cases are >= 2026-12-01T00:00:00Z). observation_windows.asOf MUST be <= 2026-12-01T00:00:00Z (exact cutoff valid for open requests; post-cutoff observation window fault is strictly > 2026-12-01T00:00:00Z).",
+      "Temporal bounds by event kind: (a) request-level offer_listing_view requires request.createdAt <= event_ts < 2026-12-01T00:00:00Z; (b) normal/post-resubmit offer-level events require bid.respondAt <= event_ts < 2026-12-01T00:00:00Z; (c) valid historical pre-resubmit v1 room-option events (referencing bid_room_options where isSuperseded == true) require bid.createdAt <= event_ts < bid_room_options.supersededAt (where supersededAt == updated bid.respondAt) and are explicitly VALID historical data, NOT temporal errors.",
+      "Direct select (offer_card_select_click) does NOT require a prior recorded offer_card_impression (Workbook v4 EC-06 & PDF p.8).",
+      "NEVER generate behavioral events for an unsubmitted opportunity (an offer that never appeared to the traveler)."
+    ]
+  },
+  "dual_representation_contract": {
+    "rule": "PDF p.8-9: Provide a single raw CSV with parameters_json OR JSONL with typed event_params (per STEP 03.3). If BOTH CSV and JSONL are emitted, they MUST be exact 1:1 representations of the same event set (identical event count and identical event_uid set — NEVER double-counted).",
+    "jsonl_schema": {
+      "source_status": "source-verified GA4 BigQuery Export structure (local GA4/BQ docs + PDF p.8-9; exact STEP 03.3 top-level column subset unverified due to Confluence 403)",
+      "top_level_fields": {
+        "event_uid": "string",
+        "event_date": "string (YYYYMMDD UTC)",
+        "event_timestamp": "int64 (UTC microseconds)",
+        "event_name": "string",
+        "user_pseudo_id": "string",
+        "platform": "string ('WEB' | 'IOS' | 'ANDROID')",
+        "device": {"category": "string ('desktop' | 'mobile' | 'tablet')", "operating_system": "string ('Web' | 'iOS' | 'Android' | 'Windows' | 'macOS')"},
+        "event_params": "array<{\"key\": string, \"value\": {\"string_value\": string|null, \"int_value\": int64|null, \"float_value\": float|null, \"double_value\": float|null}}>"
+      }
+    },
+    "csv_schema": {
+      "source_status": "source-verified concept (PDF p.8 'Một raw CSV có parameters_json'; exact column list unverified due to Confluence 403)",
+      "columns": [
+        "event_uid",
+        "event_date",
+        "event_timestamp",
+        "event_timestamp_utc",
+        "event_name",
+        "user_pseudo_id",
+        "ga_session_id",
+        "view_session_id",
+        "customer_request_id",
+        "hotel_bid_id",
+        "room_option_id",
+        "platform",
+        "device_category",
+        "device_os",
+        "parameters_json"
+      ]
+    }
+  },
+  "observation_windows_mock_metadata": {
+    "source_status": "source-verified fields (PDF p.8); coverage enum labels mock-convention (Confluence DEC-AIDA-003 example inaccessible)",
+    "important_guardrail": "Mock metadata ONLY — NOT a new BE or GA4 production schema.",
+    "request_level": {
+      "fields": {
+        "requestId": "string (FK -> customer_requests.id)",
+        "asOf": "string (ISO-8601 UTC, <= 2026-12-01T00:00:00Z)",
+        "sourceComplete": "boolean"
+      }
+    },
+    "bid_level": {
+      "fields": {
+        "requestId": "string (FK -> customer_requests.id)",
+        "bidId": "string (FK -> hotel_bids.id)",
+        "asOf": "string (ISO-8601 UTC, <= 2026-12-01T00:00:00Z)",
+        "coverage": "string enum: 'FULL' | 'PARTIAL' | 'UNKNOWN' | 'NOT_APPLICABLE' (mock-convention labels)",
+        "measuredEvents": "array<string>: ['ALL_13'] when all 13 tracking groups measured, or explicit subset of measured event names/group codes when PARTIAL, or [] when UNKNOWN / NOT_APPLICABLE"
+      },
+      "missingness_semantics": {
+        "zero_observed": "coverage == 'FULL' (or group included in measuredEvents) AND 0 events recorded -> valid observed zero",
+        "null_or_unknown": "coverage == 'UNKNOWN' OR group omitted from measuredEvents (target ~10-15% of submitted offers) -> UNKNOWN / unmeasured (NEVER treat as 0; one event present NEVER proves other groups were measured)",
+        "not_applicable": "Bid opportunity never submitted an offer -> coverage == 'NOT_APPLICABLE', measuredEvents == [], 0 events"
+      }
+    }
+  },
+  "tracking_groups_13": [
+    {
+      "group_id": 1,
+      "group_name": "Exposure",
+      "events": ["offer_card_impression"],
+      "shared_event_note": "Shared with Group 2 (Position) — 13 groups are NOT 13 separate tables or tracking systems.",
+      "trigger": "Offer card enters viewport (>=50% visible for >=1s) in Offer Listing (Workbook v4)",
+      "required_diversity_pdf": "0 observed impressions (under full coverage), 1 or multiple impressions, unqualified impression (visible_pct < 50 or visible_duration_ms < 1000)",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_branch_id", "value_type": "string_value", "required": false, "source_status": "source-verified alias ([GNS] property_id)"},
+        {"key": "card_position", "value_type": "int_value", "required": true, "source_status": "source-verified (Workbook v4 + [GNS] xlsx)"},
+        {"key": "total_offers_count", "value_type": "int_value", "required": true, "source_status": "source-verified (Workbook v4 + [GNS] xlsx)"},
+        {"key": "is_auto_bid", "value_type": "int_value (0|1)", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "match_rate_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "currency", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "is_expired", "value_type": "int_value (0|1)", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "visible_pct", "value_type": "int_value", "required": false, "source_status": "mock-only / unverified (supports PDF p.6-7 'impression chưa đủ điều kiện' + Workbook v4 Dev_Notes #04)"},
+        {"key": "visible_duration_ms", "value_type": "int_value", "required": false, "source_status": "mock-only / unverified (supports unqualified impression diversity)"},
+        {"key": "is_qualified_impression", "value_type": "int_value (0|1)", "required": false, "source_status": "mock-only / unverified"}
+      ]
+    },
+    {
+      "group_id": 2,
+      "group_name": "Position",
+      "events": ["offer_card_impression"],
+      "shared_event_note": "Derived from parameters (card_position, total_offers_count) of offer_card_impression; top/middle/bottom positions and position changes across impressions.",
+      "trigger": "Same as Group 1 (offer_card_impression)",
+      "required_diversity_pdf": "Top/middle/bottom of list; position changes across repeated impressions",
+      "parameters_ref": "Uses Group 1 offer_card_impression (specifically card_position, total_offers_count)"
+    },
+    {
+      "group_id": 3,
+      "group_name": "Card Interaction",
+      "events": ["offer_card_photo_slide"],
+      "trigger": "User clicks < / > or slide dots on offer card room thumbnail carousel (Workbook v4)",
+      "required_diversity_pdf": "No slide, 1 or multiple slides, sliding back to a previous photo",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "room_option_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] room_id)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "slide_index", "value_type": "int_value (1-based: 1, 2, 3...)", "required": true, "source_status": "source-verified ([GNS] xlsx r27 explicitly specifies 1-based)"},
+        {"key": "direction", "value_type": "string_value ('next'|'prev'|'dot')", "required": false, "source_status": "mock-only / unverified"}
+      ]
+    },
+    {
+      "group_id": 4,
+      "group_name": "Room Interest",
+      "events": ["offer_room_option_switch"],
+      "trigger": "User switches room option (< 1 / N >) on multi-room offer card (Workbook v4; ONLY valid on multi-option bids with len(active bid_room_options) >= 2)",
+      "required_diversity_pdf": "No switch, switch 1 or multiple options, switch back to prior option",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "room_option_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] room_id)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "room_option_index", "value_type": "int_value", "required": true, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "room_type_key", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+      ]
+    },
+    {
+      "group_id": 5,
+      "group_name": "Detail Interest",
+      "events": ["offer_browse_click", "explore_stay_modal_view"],
+      "trigger": "offer_browse_click: user clicks Browse/card photo; explore_stay_modal_view: Confirm Winning Stay detail modal renders (Workbook v4)",
+      "required_diversity_pdf": "Never opened, opened 1 or multiple view sessions, clicked offer_browse_click without explore_stay_modal_view rendering",
+      "parameters_by_event": {
+        "offer_browse_click": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+          {"key": "trigger_element", "value_type": "string_value ('browse_button'|'card_thumbnail')", "required": false, "source_status": "source-verified ([GNS] xlsx r46)"},
+          {"key": "card_position", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "match_rate_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx r48)"},
+          {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx r49)"},
+          {"key": "elapsed_since_bid_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "remaining_ttl_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+        ],
+        "explore_stay_modal_view": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+          {"key": "trigger_element", "value_type": "string_value ('browse_button'|'card_thumbnail')", "required": false, "source_status": "source-verified ([GNS] xlsx r7)"},
+          {"key": "star_rating", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "review_score", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "review_count", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "currency", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "elapsed_since_bid_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "remaining_ttl_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+        ]
+      }
+    },
+    {
+      "group_id": 6,
+      "group_name": "Content Interest",
+      "events": ["explore_stay_description_engage"],
+      "trigger": "User reads/expands room description script or triggers AI description translation (Workbook v4)",
+      "required_diversity_pdf": "No interaction, expand/engage once, multiple engagements when valid",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "room_option_id", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] room_id + PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+        {"key": "description_dwell_ms", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx + Workbook v4)"},
+        {"key": "action_type", "value_type": "string_value ('read_script'|'ai_translate'|'expand')", "required": true, "source_status": "partially-verified ([GNS] xlsx r25 verifies 'read_script'|'ai_translate'; 'expand' added per PDF p.7 'mở rộng')"},
+        {"key": "target_lang", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+      ]
+    },
+    {
+      "group_id": 7,
+      "group_name": "Gallery Interest",
+      "events": ["explore_stay_gallery_open", "explore_stay_media_click"],
+      "trigger": "explore_stay_gallery_open: user clicks gallery mosaic; explore_stay_media_click: user clicks photo or plays video (Workbook v4)",
+      "required_diversity_pdf": "Room/hotel/facility photos, video if supported; both with and without opening gallery",
+      "parameters_by_event": {
+        "explore_stay_gallery_open": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+          {"key": "media_count", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "trigger_element", "value_type": "string_value", "required": false, "source_status": "partially-verified (param name verified in [GNS] xlsx r56; concrete gallery trigger values e.g. gallery_mosaic|view_all_photos_btn|hero_photo are mock-only / unverified)"}
+        ],
+        "explore_stay_media_click": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "room_option_id", "value_type": "string_value", "required": false, "source_status": "source-verified (PDF p.8 when room media)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+          {"key": "media_id", "value_type": "string_value", "required": true, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "media_type", "value_type": "string_value ('image'|'video')", "required": true, "source_status": "source-verified ([GNS] xlsx + Workbook v4)"},
+          {"key": "content_category", "value_type": "string_value ('rooms'|'property_views'|'facilities'|'dining'|'nearby_attractions'|'videos')", "required": true, "source_status": "source-verified ([GNS] xlsx + Workbook v4)"},
+          {"key": "action_type", "value_type": "string_value ('photo_open'|'video_play'|'video_complete')", "required": false, "source_status": "source-verified ([GNS] xlsx r70)"},
+          {"key": "view_duration_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+        ]
+      }
+    },
+    {
+      "group_id": 8,
+      "group_name": "Location Interest",
+      "events": ["explore_stay_map_interact"],
+      "trigger": "User zooms/pans inline map or clicks 'Open in Maps' (Workbook v4)",
+      "required_diversity_pdf": "No interaction, zoom/pan or supported map action",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+        {"key": "map_action", "value_type": "string_value ('zoom_in'|'zoom_out'|'pan_drag'|'open_google_maps_link')", "required": true, "source_status": "source-verified ([GNS] xlsx r76 + Workbook v4)"}
+      ]
+    },
+    {
+      "group_id": 9,
+      "group_name": "Review Interest",
+      "events": ["explore_stay_review_inspect"],
+      "trigger": "User clicks 'View guest rating details' under Recent Rating (Workbook v4)",
+      "required_diversity_pdf": "Never inspected, 1 or multiple inspections",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+        {"key": "review_id", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "review_count", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+      ]
+    },
+    {
+      "group_id": 10,
+      "group_name": "Price Interest",
+      "events": ["explore_stay_ota_compare_click"],
+      "trigger": "User clicks an external OTA row (Agoda/Booking/Trip/Expedia) under Price Compare (Workbook v4)",
+      "required_diversity_pdf": "No comparison, click 1 or multiple OTAs",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+        {"key": "ota_code", "value_type": "string_value ('agoda'|'booking'|'trip'|'expedia')", "required": true, "source_status": "partially-verified (canonicalized to Staging BE pricingCompareOTAs keys; [GNS] xlsx r47 uses short-code aliases 'A'|'B'|'T'|'E')"},
+        {"key": "ota_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "saving_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+      ]
+    },
+    {
+      "group_id": 11,
+      "group_name": "Selection",
+      "events": ["offer_card_select_click", "explore_stay_select_click"],
+      "trigger": "offer_card_select_click: direct Select on outer offer card; explore_stay_select_click: Select inside detail popup (Workbook v4)",
+      "required_diversity_pdf": "Direct select (even without impression), select from detail, valid retry, selected without award/booking",
+      "parameters_by_event": {
+        "offer_card_select_click": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "room_option_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] room_id)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "currency", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "match_rate_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "decision_duration_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "was_detail_viewed", "value_type": "int_value (0|1)", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "browse_count_before_select", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+        ],
+        "explore_stay_select_click": [
+          {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "room_option_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] room_id)"},
+          {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+          {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8 + [GNS] xlsx)"},
+          {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "currency", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "match_rate_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "decision_duration_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "total_dwell_ms", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+          {"key": "media_clicked_count", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+        ]
+      }
+    },
+    {
+      "group_id": 12,
+      "group_name": "Rejection",
+      "events": ["offer_reject_confirm"],
+      "supporting_events": ["offer_reject_attempt", "offer_rejection_feedback_submit"],
+      "trigger": "User confirms Reject in confirmation modal (Workbook v4)",
+      "required_diversity_pdf": "With/without confirm; opened confirm modal (offer_reject_attempt) without confirming; optional structured self-reported feedback (offer_rejection_feedback_submit)",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "match_rate_pct", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "unmatched_keys", "value_type": "string_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "offer_total_price", "value_type": "double_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "decision_duration_sec", "value_type": "int_value", "required": false, "source_status": "source-verified ([GNS] xlsx)"},
+        {"key": "was_detail_viewed", "value_type": "int_value (0|1)", "required": false, "source_status": "source-verified ([GNS] xlsx)"}
+      ]
+    },
+    {
+      "group_id": 13,
+      "group_name": "Engagement Time",
+      "events": ["explore_stay_active_time_summary"],
+      "trigger": "Detail modal is closed or a cumulative checkpoint flush is required (Workbook v4 r43)",
+      "required_diversity_pdf": "Short/medium/long active time, multiple sessions, multiple cumulative checkpoints (VALID cumulative data, NOT errors!), missing summary",
+      "parameters": [
+        {"key": "customer_request_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "hotel_bid_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "ga_session_id", "value_type": "int_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "view_session_id", "value_type": "string_value", "required": true, "source_status": "source-verified (PDF p.8)"},
+        {"key": "active_time_ms", "value_type": "int_value", "required": true, "source_status": "workbook-capture-verified, param-name unverified/mock-only (Workbook v4: 'Thời gian hoạt động')"},
+        {"key": "hidden_time_ms", "value_type": "int_value", "required": true, "source_status": "workbook-capture-verified, param-name unverified/mock-only (Workbook v4: 'thời gian tab ẩn')"},
+        {"key": "idle_time_ms", "value_type": "int_value", "required": true, "source_status": "workbook-capture-verified, param-name unverified/mock-only (Workbook v4: 'thời gian nhàn rỗi')"},
+        {"key": "interaction_count", "value_type": "int_value", "required": true, "source_status": "workbook-capture-verified, param-name unverified/mock-only (Workbook v4: 'số tương tác')"},
+        {"key": "max_scroll_depth_pct", "value_type": "int_value", "required": true, "source_status": "source-verified ([GNS] xlsx + Workbook v4: 'độ sâu cuộn tối đa')"},
+        {"key": "checkpoint_seq", "value_type": "int_value", "required": false, "source_status": "mock-only / unverified (supports PDF p.7,10 cumulative checkpoint recognition)"},
+        {"key": "is_cumulative", "value_type": "int_value (0|1)", "required": false, "source_status": "mock-only / unverified (flags cumulative checkpoint semantics)"},
+        {"key": "flush_reason", "value_type": "string_value ('checkpoint'|'modal_close'|'select'|'pagehide')", "required": false, "source_status": "mock-only / unverified"}
+      ]
+    }
+  ],
+  "supporting_events": [
+    {
+      "event_name": "offer_listing_view",
+      "grain": "request-level (hotel_bid_id is null/omitted)",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx + PDF p.8)",
+      "parameters": ["customer_request_id (string_value)", "ga_session_id (int_value)", "request_tab_index (int_value)", "total_offers_count (int_value)", "active_offers_count (int_value)", "avg_match_rate_pct (double_value)"]
+    },
+    {
+      "event_name": "offer_card_ota_expand",
+      "grain": "bid-level",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx)",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "action_type (string_value: 'expand_badges'|'collapse_badges')", "saving_pct (double_value)"]
+    },
+    {
+      "event_name": "offer_reject_attempt",
+      "grain": "bid-level",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx + PDF p.7 'mở confirm nhưng không xác nhận')",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "match_rate_pct (double_value)", "offer_total_price (double_value)", "was_detail_viewed (int_value)"]
+    },
+    {
+      "event_name": "offer_rejection_feedback_submit",
+      "grain": "bid-level",
+      "source_status": "source-verified (Workbook v4 r30 + PDF p.7 'feedback tự báo cáo nếu có mẫu')",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "reason_code (string_value: 'PRICE_HIGH'|'LOCATION'|'ROOM_MISMATCH'|'AMENITY_MISSING'|'FOUND_BETTER'|'PLANS_CHANGED' — mock-only enum; NO free-text PII)"]
+    },
+    {
+      "event_name": "explore_stay_room_carousel_interact",
+      "grain": "bid/room-level inside detail modal",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx)",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "room_option_id (string_value)", "ga_session_id (int_value)", "view_session_id (string_value)", "slide_index (int_value, 1-based)", "action_type (string_value: 'slide_switch'|'open_gallery_from_room')"]
+    },
+    {
+      "event_name": "explore_stay_gallery_tab_switch",
+      "grain": "bid-level inside gallery",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx)",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "view_session_id (string_value)", "content_category (string_value)", "media_count (int_value)"]
+    },
+    {
+      "event_name": "explore_stay_scroll_summary",
+      "grain": "bid/view_session-level",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx)",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "view_session_id (string_value)", "scroll_down_count (int_value)", "scroll_up_count (int_value)", "max_scroll_depth_pct (int_value)", "total_dwell_ms (int_value)"]
+    },
+    {
+      "event_name": "explore_stay_modal_close",
+      "grain": "bid/view_session-level",
+      "source_status": "source-verified (Workbook v4 + [GNS] xlsx)",
+      "parameters": ["customer_request_id (string_value)", "hotel_bid_id (string_value)", "ga_session_id (int_value)", "view_session_id (string_value)", "close_method (string_value: 'close_x_button'|'escape_key'|'backdrop_click')", "total_dwell_ms (int_value)", "max_scroll_depth_pct (int_value)", "media_clicked_count (int_value)"]
+    }
+  ]
+}

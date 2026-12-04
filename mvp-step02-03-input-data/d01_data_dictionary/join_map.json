@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "project": "goodNstay STEP 02-03 MVP Synthetic Input Data (20 Hotels, 15 Months)",
+  "baseline_reference": "DEC-AIDA-004 (calibrated C01-C10) + Workbook v4 + Staging API verification",
+  "scope_guardrail": "STEP 02 (BE logical export) & STEP 03 (GA4 raw events + observation_windows mock metadata) ONLY. No STEP 04-10 analytics, no physical join tables, no DB migrations.",
+  "global_time_contract": {
+    "window_start_utc": "2025-09-01T00:00:00Z",
+    "window_end_utc_exclusive": "2026-12-01T00:00:00Z",
+    "global_cutoff_utc": "2026-12-01T00:00:00Z",
+    "clean_event_and_outcome_cutoff_rule": "Strictly < 2026-12-01T00:00:00Z (< 1796083200000000 us) for all clean BE/GA4 timestamps (createdAt, respondAt, cancelledAt, accommodation_bookings.createdAt, ga4.event_timestamp). Class B post-cutoff faults are >= 2026-12-01T00:00:00Z.",
+    "observation_windows_asof_cutoff_rule": "Inclusive <= 2026-12-01T00:00:00Z (exact cutoff valid for open requests near cutoff). Class B observation_windows post-cutoff fault is strictly > 2026-12-01T00:00:00Z.",
+    "monthly_count_anchor": "hotel_bids.createdAt (UTC month)",
+    "hotel_timezones": {
+      "VN": "Asia/Ho_Chi_Minh",
+      "KR": "Asia/Seoul"
+    },
+    "updated_at_policy": "NEVER use updatedAt as status transition history."
+  },
+  "opaque_id_namespaces": {
+    "policy": "All entities and GA4 events share a single opaque string ID namespace across exports (matching accommodation_bookings.hotelBidId and customerRequestId string type in Strapi schema). Isolated Class B fault fixtures use reserved *_qt_* prefixes.",
+    "patterns": {
+      "accommodation_config": "acfg_1",
+      "hotel_branches": "hb_<cc>_<city>_<01..04>",
+      "hotel_room_configs": "hrc_<cc>_<city>_<01..04>_r<01..06>",
+      "customer_requests": "req_<YYYYMM>_<cc>_<00001..99999>",
+      "customer_requests_code": "CRQ-<YYYYMM><CC><00001..99999>",
+      "hotel_bids": "bid_<YYYYMM>_<cc>_<00001..99999>",
+      "bid_room_options": "bro_<YYYYMM>_<cc>_<00001..99999>_<k> (or _v1_<k> / _v2_<k> on manual resubmit)",
+      "accommodation_bookings": "bkg_<YYYYMM>_<cc>_<00001..99999>",
+      "ga4_event_uid": "evt_<YYYYMM>_<0000001..9999999>",
+      "ga4_user_pseudo_id": "usr_<000001..999999>",
+      "ga4_view_session_id": "vs_<YYYYMM>_<cc>_<00001..99999>_<n>",
+      "isolated_quality_fault_prefix": "<entity_prefix>_qt_<fault_type>_<nn>"
+    }
+  },
+  "catalog_references": {
+    "accommodation_config_hotel": {
+      "id": "acfg_1",
+      "strapi_numeric_id": 1,
+      "code": "hotel",
+      "label": "Hotel",
+      "hardRulesFilter": ["accommodation.room"],
+      "availability_status": "source-verified",
+      "note": "customer_requests.accommodationType is a relation reference to accommodation-config, NEVER a newly invented standalone enum."
+    },
+    "verified_locations": {
+      "availability_status": "source-verified",
+      "VN": {
+        "currency": "VND",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "destinations": {
+          "VN-DN": {"cityCode": "VN-DN", "label": "Da Nang", "hotel_count": 4},
+          "VN-HCM": {"cityCode": "VN-HCM", "label": "Ho Chi Minh City", "hotel_count": 3},
+          "VN-HN": {"cityCode": "VN-HN", "label": "Ha Noi", "hotel_count": 3}
+        }
+      },
+      "KR": {
+        "currency": "KRW",
+        "timezone": "Asia/Seoul",
+        "op834_note": "KR metropolitan/special cities mirror stayingCity = stayingProvince with empty district/ward.",
+        "destinations": {
+          "KR-11": {"cityCode": "KR-11", "label": "Seoul", "hotel_count": 4},
+          "KR-26": {"cityCode": "KR-26", "label": "Busan", "hotel_count": 3},
+          "KR-49": {"cityCode": "KR-49", "label": "Jeju", "hotel_count": 3}
+        }
+      }
+    },
+    "mock_only_view_types": {
+      "availability_status": "mock-only",
+      "note": "Field viewType/viewTypes is verified on Strapi/Staging, but Staging /api/system-configs omits concrete accommodation.view catalog codes. Mapped explicitly as mock-only.",
+      "mapping": {
+        "cityView": "City View (mock-only)",
+        "oceanView": "Ocean View (mock-only)",
+        "riverView": "River View (mock-only)",
+        "mountainView": "Mountain View (mock-only)",
+        "gardenView": "Garden View (mock-only)",
+        "anyView": "Any View wildcard (observed in Partner Ops bundle; request-side only)"
+      }
+    }
+  },
+  "be_entity_joins": [
+    {
+      "join_id": "J-BE-01",
+      "from_entity": "hotel_room_configs",
+      "from_field": "hotelBranch",
+      "to_entity": "hotel_branches",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (3-6 logical configs per hotel; 90 total)",
+      "physical_source_caveat": "CRITICAL (PDF p.5): ota-admin-strapi@42738a0e8f503cd870c2a1e9376fe9b59b7de044 declares hotel-room-config.hotelBranch as oneToOne. 3-6 configs/hotel is strictly a logical exercise export structure, NOT a physical Strapi cardinality claim or migration request.",
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-02",
+      "from_entity": "customer_requests",
+      "from_field": "accommodationType.id",
+      "to_entity": "catalog_reference.accommodation_config",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (always acfg_1 / hotel)",
+      "physical_source_caveat": "Relation to accommodation-config, NOT a new standalone enum.",
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-03",
+      "from_entity": "hotel_bids",
+      "from_field": "customerRequest",
+      "to_entity": "customer_requests",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (0 bids for cancelledNoMatchedHotel; 1-4 bids from same destination pool otherwise)",
+      "invariants": [
+        "Same countryCode and provinceCode between customer_requests.locationCodes and hotel_branches (zero cross-country/cross-destination bids).",
+        "Unique pair (customerRequest, hotelBranch) per request (manual resubmit updates the same hotel_bids row).",
+        "hotel_bids.createdAt >= customer_requests.createdAt and < 2026-12-01T00:00:00Z."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-04",
+      "from_entity": "hotel_bids",
+      "from_field": "hotelBranch",
+      "to_entity": "hotel_branches",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one",
+      "invariants": [
+        "Every one of the 20 hotel_branches has bids in every one of the 15 UTC months (2025-09..2026-11)."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-05",
+      "from_entity": "bid_room_options",
+      "from_field": "hotelBid",
+      "to_entity": "hotel_bids",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (0 for unsubmitted bids; 1+ active rows for submitted bids; optional superseded v1 rows for manual resubmission)",
+      "invariants": [
+        "Active bid_room_options (isSuperseded == false) IDs match hotel_bids.bidRoomOptions[].",
+        "Sum of active quantity == hotel_bids.totalRooms == customer_requests.roomCount.",
+        "Sum of active totalPrice == hotel_bids.pricingDetails.basePrice."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-06",
+      "from_entity": "bid_room_options",
+      "from_field": "roomOptions[]",
+      "to_entity": "hotel_room_configs",
+      "to_field": "id",
+      "logical_cardinality": "many-to-many (preserved as array of opaque IDs; no invented physical join table)",
+      "invariants": [
+        "Every hotel_room_configs.id in roomOptions[] MUST belong to the parent hotel_bids.hotelBranch."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-07",
+      "from_entity": "accommodation_bookings",
+      "from_field": "hotelBidId",
+      "to_entity": "hotel_bids",
+      "to_field": "id",
+      "logical_cardinality": "one-to-one (0..1 booking per winning bid)",
+      "invariants": [
+        "hotelBidId is string in Strapi schema; uses identical opaque string namespace.",
+        "In clean confirmed awards: winning hotel_bids.bidStatus == 'accepted', valid submission evidence, and booking.createdAt strictly within [bid.respondAt, min(bid.expiredAt, cutoff)) (< 2026-12-01T00:00:00Z).",
+        "Exceptions ONLY in registered missing_or_conflicting_award_evidence cases."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-BE-08",
+      "from_entity": "accommodation_bookings",
+      "from_field": "customerRequestId",
+      "to_entity": "customer_requests",
+      "to_field": "id",
+      "logical_cardinality": "one-to-one (0..1 booking per request)",
+      "invariants": [
+        "customerRequestId MUST equal the parent hotel_bids.customerRequest of hotelBidId (mismatches isolated in Class B quality_test_cases)."
+      ],
+      "nullable": false,
+      "availability_status": "source-verified"
+    }
+  ],
+  "ga4_and_metadata_joins": [
+    {
+      "join_id": "J-GA4-01",
+      "from_entity": "ga4_raw_events",
+      "from_field": "customer_request_id",
+      "legacy_alias": "request_id",
+      "to_entity": "customer_requests",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one",
+      "nullable": false,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-GA4-02",
+      "from_entity": "ga4_raw_events",
+      "from_field": "hotel_bid_id",
+      "legacy_alias": "offer_id",
+      "to_entity": "hotel_bids",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (null/omitted on request-level offer_listing_view)",
+      "invariants": [
+        "Must reference a submitted offer (NEVER an unsubmitted opportunity with respondAt == null).",
+        "customer_request_id on the same event MUST equal hotel_bids.customerRequest.",
+        "Temporal rule (normal / post-resubmit events): hotel_bids.respondAt <= event_timestamp_utc < 2026-12-01T00:00:00Z.",
+        "Temporal rule (valid historical pre-resubmit events on manual-resubmitted bids): hotel_bids.createdAt <= event_timestamp_utc < bid_room_options.supersededAt (where supersededAt == v2 hotel_bids.respondAt); explicitly VALID historical data, NOT a temporal error."
+      ],
+      "nullable": true,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-GA4-03",
+      "from_entity": "ga4_raw_events",
+      "from_field": "room_option_id",
+      "legacy_alias": "room_id",
+      "to_entity": "bid_room_options",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (required on room-context events: offer_card_photo_slide, offer_room_option_switch, offer_card_select_click, explore_stay_select_click, explore_stay_room_carousel_interact; optional on explore_stay_description_engage, explore_stay_media_click)",
+      "locked_design_decision": "LOCKED to bid_room_options.id (which links onward to hotel_room_configs.id via roomOptions[]). Supports valid historical room option verification on manual resubmission: if isSuperseded == true, hotel_bids.createdAt <= event_timestamp_utc < bid_room_options.supersededAt is VALID historical data, NOT a temporal or orphan error. offer_room_option_switch is emitted ONLY on multi-option bids (len(active bid_room_options) >= 2 or resubmitted multi-option bids).",
+      "nullable": true,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-GA4-04",
+      "from_entity": "ga4_raw_events",
+      "from_field": "hotel_branch_id",
+      "legacy_alias": "property_id",
+      "to_entity": "hotel_branches",
+      "to_field": "id",
+      "logical_cardinality": "many-to-one (optional supporting ref emitted consistently on all bid-level events; omitted on request-level offer_listing_view; conceptually server-derived, never trusted from client)",
+      "nullable": true,
+      "availability_status": "source-verified"
+    },
+    {
+      "join_id": "J-META-01",
+      "from_entity": "observation_windows_requests",
+      "from_field": "requestId",
+      "to_entity": "customer_requests",
+      "to_field": "id",
+      "logical_cardinality": "one-to-one",
+      "invariants": [
+        "Mock metadata ONLY (not a new BE/GA4 schema).",
+        "asOf <= 2026-12-01T00:00:00Z (exact cutoff valid for open requests near cutoff; Class B fault is strictly > cutoff).",
+        "sourceComplete == false iff customer_requests.requestStatus == 'open' OR any submitted bid on the request has coverage in {'UNKNOWN', 'PARTIAL'}; true otherwise."
+      ],
+      "nullable": false,
+      "availability_status": "mock-only"
+    },
+    {
+      "join_id": "J-META-02",
+      "from_entity": "observation_windows_bids",
+      "from_field": "bidId",
+      "to_entity": "hotel_bids",
+      "to_field": "id",
+      "secondary_fk": {"from_field": "requestId", "to_entity": "customer_requests", "to_field": "id"},
+      "logical_cardinality": "one-to-one",
+      "invariants": [
+        "Mock metadata ONLY (not a new BE/GA4 schema).",
+        "asOf <= 2026-12-01T00:00:00Z.",
+        "Unsubmitted opportunities MUST have coverage == 'NOT_APPLICABLE', measuredEvents == [], and 0 GA4 offer events.",
+        "UNKNOWN bids MUST have coverage == 'UNKNOWN', measuredEvents == [], and 0 GA4 offer events.",
+        "PARTIAL bids emit events ONLY for event names included in measuredEvents. Under PARTIAL coverage when explore_stay_modal_view is NOT in measuredEvents, a measured explore_stay_* event (e.g., explore_stay_select_click) MAY legitimately carry a view_session_id whose opening modal_view was unmeasured."
+      ],
+      "nullable": false,
+      "availability_status": "mock-only"
+    }
+  ],
+  "ga4_dual_representation_parity": {
+    "jsonl_file": "d03_ga4_dataset/ga4_raw_events.jsonl",
+    "csv_file": "d03_ga4_dataset/ga4_raw_events.csv",
+    "locked_csv_columns": [
+      "event_uid",
+      "event_date",
+      "event_timestamp",
+      "event_timestamp_utc",
+      "event_name",
+      "user_pseudo_id",
+      "ga_session_id",
+      "view_session_id",
+      "customer_request_id",
+      "hotel_bid_id",
+      "room_option_id",
+      "platform",
+      "device_category",
+      "device_os",
+      "parameters_json"
+    ],
+    "csv_jsonl_bijection_rule": "parameters_json in CSV contains the complete key-value JSON map of ALL JSONL event_params (preserving native string/int/float types). The 5 flat join/session columns (ga_session_id, view_session_id, customer_request_id, hotel_bid_id, room_option_id) are exact 1:1 projections of those same keys inside parameters_json (empty string when absent).",
+    "parity_rule": "Exact 1:1 representation of the identical event set (same row count, identical event_uid set, identical timestamps and typed parameter values). NEVER sum both files. Same 1:1 parity applies to isolated Class B ga4_quality_test_events.jsonl and ga4_quality_test_events.csv."
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-04T06:42:00Z",
+  "scope": "STEP 02 - Expected BE Input (DA-02) - Logical Export Format (Accommodation: Hotel Only)",
+  "global_constraints": {
+    "time_window_utc_start": "2025-09-01T00:00:00Z",
+    "time_window_utc_end_exclusive": "2026-12-01T00:00:00Z",
+    "global_cutoff_utc": "2026-12-01T00:00:00Z",
+    "anchor_field_for_monthly_counts": "hotel_bids.createdAt (UTC month)",
+    "id_namespace_rule": "Stable opaque strings across all 6 entities and GA4 joins (accommodation_bookings.hotelBidId and customerRequestId are string in Strapi schema). Do not invent physical join tables or DB migrations.",
+    "forbidden_raw_be_fields_or_enums": [
+      "segment (enum solo/couple/family/group) — express strictly via guestCount + guestComposition + roomCount",
+      "price_tier / budget/standard/premium catalog enum — distribution description only, never a catalog enum",
+      "WIN / LOSS_TO_OTHER / NO_WINNER / PENDING / UNKNOWN outcome columns baked into raw BE",
+      "price_bucket / loss_reason / win_reason / analytical KPI columns baked into raw BE",
+      "accommodationType as a brand-new standalone enum on customer_requests (in Strapi it is a relation to accommodation-config)"
+    ],
+    "hotel_room_config_cardinality_caveat": {
+      "source_ref": "Tali-Optibide/ota-admin-strapi@42738a0e8f503cd870c2a1e9376fe9b59b7de044/src/api/hotel-room-config/content-types/hotel-room-config/schema.json (cited PDF p.5)",
+      "finding": "hotel-room-config.hotelBranch is declared oneToOne in the audited Strapi schema revision.",
+      "exercise_rule": "Generating 3-6 logical room configs per hotel (60-120 total) is a logical export structure for the MVP exercise, NOT a claim of physical Strapi cardinality. Do not propose migrations or schema changes."
+    },
+    "no_pii_no_real_hotels": "All 20 hotel names, addresses, contacts, and traveler IDs must be 100% synthetic with zero real hotel names and zero PII."
+  },
+  "verified_catalogs": {
+    "locations": {
+      "source_status": "source-verified (Staging GET /api/locations/countries & /api/locations/children)",
+      "countries": {
+        "VN": {
+          "code": "VN",
+          "nameEn": "Vietnam",
+          "nameLocal": "Việt Nam",
+          "currency": "VND",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "hierarchy_levels": ["state", "city"],
+          "destinations": {
+            "da_nang": {"stateCode": "VN-DN", "nameEn": "Da Nang City", "nameLocal": "Thành phố Đà Nẵng", "hotel_count": 4},
+            "ho_chi_minh_city": {"stateCode": "VN-HCM", "nameEn": "Ho Chi Minh City", "nameLocal": "Thành phố Hồ Chí Minh", "hotel_count": 3},
+            "ha_noi": {"stateCode": "VN-HN", "nameEn": "Ha Noi City", "nameLocal": "Thành phố Hà Nội", "hotel_count": 3}
+          }
+        },
+        "KR": {
+          "code": "KR",
+          "nameEn": "Republic of Korea",
+          "nameLocal": "한국",
+          "currency": "KRW",
+          "timezone": "Asia/Seoul",
+          "hierarchy_levels": ["state", "city", "district", "ward"],
+          "op834_note": "On Staging, KR metropolitan/special cities mirror stayingCity = stayingProvince (e.g., KR-11) with empty district/ward for branch matching.",
+          "destinations": {
+            "seoul": {"stateCode": "KR-11", "nameEn": "Seoul", "nameLocal": "서울특별시", "hotel_count": 4},
+            "busan": {"stateCode": "KR-26", "nameEn": "Busan", "nameLocal": "부산광역시", "hotel_count": 3},
+            "jeju": {"stateCode": "KR-49", "nameEn": "Jeju", "nameLocal": "제주특별자치도", "hotel_count": 3}
+          }
+        }
+      },
+      "sub_area_codes_note": "L1 country and L2 state codes above are 100% Staging-verified. Any L3 district/ward codes if added must be explicitly marked mock-only with a mapping table and never claimed as production codes."
+    },
+    "accommodation_config_hotel": {
+      "source_status": "source-verified (Staging GET /api/system-configs?locale=en-US)",
+      "id": 1,
+      "accommodationType": "hotel",
+      "accommodationLabel": "Hotel",
+      "hardRulesFilter": ["accommodation.room"],
+      "roomTypes": ["standard", "deluxe", "executive", "suite", "superior", "anyRoom"],
+      "bedTypes": ["single", "doubleSingle", "double", "queen", "anyBed"],
+      "serviceTypes": [
+        "breakfast",
+        "swimmingPool",
+        "wifi",
+        "parkingLot",
+        "petAllow",
+        "lateCheckout",
+        "amenities",
+        "OTT",
+        "laundry",
+        "wheelChair",
+        "elevator"
+      ],
+      "amenityTypes": ["minibar", "tv", "wifi", "airConditioner"],
+      "systemParameter": {
+        "BID_TTL_HOURS": 1,
+        "MAX_GUESTS_FOR_AUTOBID": 8,
+        "MAX_ROOMS_FOR_AUTOBID": 4,
+        "VAT_PERCENT": 10,
+        "FEE_PERCENT_STAG": 10,
+        "FEE_PERCENT_PROD": 15
+      }
+    },
+    "unverified_or_mock_only_catalogs": {
+      "viewTypes": {
+        "source_status": "mock-only / unverified",
+        "evidence": "Field viewType / viewTypes exists on hotel_room_configs and customer_requests (and 'anyView' wildcard exists in Partner Ops bundle), but Staging /api/system-configs omits an accommodation.view filter group for hotel. Any concrete codes (e.g., cityView, oceanView, riverView, mountainView, gardenView, anyView) must be flagged mock-only with explicit mapping."
+      },
+      "segmentType": {
+        "source_status": "mock-only / unverified",
+        "evidence": "Listed in PDF p.4 under customer_requests, not exposed in Staging traveler GET /api/traveler/request-bids and Strapi schema.json inaccessible. Keep nullable or documented mock-only code; NEVER populate with invented solo/couple/family/group enum."
+      }
+    }
+  },
+  "raw_status_enums": {
+    "customer_requests.requestStatus": {
+      "verified_values": ["open", "completed", "cancelled", "cancelledNoMatchedHotel"],
+      "unverified_candidate_values": ["expired", "closed"],
+      "source_status": "partially source-verified (4 values live on Staging; 'expired'/'closed' appear in local business state machine & Staging query filter, awaiting Confluence STEP 01 / Strapi schema verification)",
+      "guidance": "Prefer the 4 Staging-verified values plus document 'expired' clearly if used for time-expired no-winner requests (marking 'expired' as state-machine-referenced / unverified-in-Strapi-schema)."
+    },
+    "hotel_bids.bidStatus": {
+      "verified_values": ["pending", "waiting", "accepted", "rejected", "expired", "cancelledByHotel"],
+      "count": 6,
+      "source_status": "source-verified (all 6 confirmed across Staging Traveler API, Partner Ops Staging API GET /api/cms-partner/accommodation-bids, and PDF p.4 'Đủ sáu raw status theo STEP 01')"
+    },
+    "accommodation_bookings.bookingStatus": {
+      "verified_values": ["CONFIRMED", "CANCELLED", "REFUNDED"],
+      "productType_fixed_value": "accommodation",
+      "source_status": "source-verified (PDF p.5)"
+    }
+  },
+  "entities": {
+    "hotel_branches": {
+      "strapi_model": "hotel-branch",
+      "target_count": 20,
+      "grain": "1 row per synthetic hotel branch (10 VN, 10 KR)",
+      "primary_key": "id",
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.4-5)", "notes": "Stable opaque string ID (e.g. hb_vn_dn_01); Current Hotel dashboard anchor"},
+        {"name": "hotelName", "type": "string", "nullable": false, "source_status": "source-verified (Staging API)", "notes": "100% synthetic non-real hotel name; zero PII"},
+        {"name": "countryCode", "type": "string", "nullable": false, "source_status": "source-verified (Staging locations)", "allowed_values": ["VN", "KR"]},
+        {"name": "provinceCode", "type": "string", "nullable": false, "source_status": "source-verified (Staging locations)", "allowed_values": ["VN-DN", "VN-HCM", "VN-HN", "KR-11", "KR-26", "KR-49"]},
+        {"name": "cityCode", "type": "string", "nullable": false, "source_status": "source-verified (Staging OP-834)", "notes": "Mirrors provinceCode for VN centrally governed cities & KR metro/special cities"},
+        {"name": "destinationLabel", "type": "string", "nullable": false, "source_status": "mock-only helper", "allowed_values": ["Da Nang", "Ho Chi Minh City", "Ha Noi", "Seoul", "Busan", "Jeju"]},
+        {"name": "timezone", "type": "string (IANA)", "nullable": false, "source_status": "source-verified (PDF p.3 + Workbook v4 EC-15)", "allowed_values": ["Asia/Ho_Chi_Minh", "Asia/Seoul"]},
+        {"name": "currency", "type": "string (ISO-4217)", "nullable": false, "source_status": "source-verified (Staging API + PDF p.5)", "allowed_values": ["VND", "KRW"]},
+        {"name": "accommodationType", "type": "string / relation ref", "nullable": false, "source_status": "source-verified (Staging system-configs + PDF p.4)", "allowed_values": ["hotel"], "notes": "Hotel only; references accommodation-config id=1"},
+        {"name": "starRating", "type": "integer (2..5)", "nullable": false, "source_status": "partially-verified (PDF p.4 2-5 stars; Staging traveler DTO aliases as hotelRatingStar)", "notes": "Property star classification 2-5 stars (distinct from guest review rating)"},
+        {"name": "roomTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging system-configs + PDF p.4)", "allowed_items": ["standard", "deluxe", "executive", "suite", "superior"]},
+        {"name": "bedTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging system-configs + PDF p.4)", "allowed_items": ["single", "doubleSingle", "double", "queen"]},
+        {"name": "viewTypes", "type": "array<string>", "nullable": true, "source_status": "mock-only / unverified catalog (field PDF-verified)", "notes": "Flag concrete view keys as mock-only"},
+        {"name": "serviceTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging system-configs + PDF p.4)", "allowed_items": ["breakfast", "swimmingPool", "wifi", "parkingLot", "petAllow", "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"]},
+        {"name": "enableAutoBid", "type": "boolean", "nullable": false, "source_status": "source-verified (PDF p.4 + Partner Ops)", "notes": "Branch-level Auto-Bid toggle"},
+        {"name": "rating", "type": "number | null", "nullable": true, "source_status": "source-verified (Staging API + PDF p.4)", "notes": "Guest review average (null for unrated hotels); NEVER use current rating as historical evidence"},
+        {"name": "reviewCount", "type": "integer", "nullable": false, "source_status": "source-verified (Staging API + Partner Ops)", "notes": "0 for unrated hotels"},
+        {"name": "eloScore", "type": "number | null", "nullable": true, "source_status": "mock-only (Partner Ops UI renders ELO card; Strapi column name unverified — tag mock-only if populated or keep null)", "notes": "Populated mock-only helper (or null for unrated/unscored hotels); explicitly tagged mock-only in D01 per PDF p.4"},
+        {"name": "mediaCount", "type": "integer | null", "nullable": true, "source_status": "mock-only (Staging exposes photos[]/hotelBannerImage; exact Strapi count column unverified — tag mock-only if populated)", "notes": "Summary count of synthetic media references only; no real image URLs or PII"},
+        {"name": "createdAt", "type": "string (ISO-8601 UTC)", "nullable": false, "source_status": "source-verified (Strapi standard)", "notes": "Prior to 2025-09-01T00:00:00Z so all 20 hotels cover full 15 months"}
+      ]
+    },
+    "hotel_room_configs": {
+      "strapi_model": "hotel-room-config",
+      "target_count": "60-120 logical configs (3-6 per hotel)",
+      "grain": "1 row per logical room configuration export (see hotelBranch oneToOne source caveat)",
+      "primary_key": "id",
+      "relations": [
+        {"field": "hotelBranch", "target": "hotel_branches.id", "logical_cardinality": "many-to-one (3-6 per hotel)", "strapi_source_cardinality_caveat": "oneToOne at ota-admin-strapi@42738a0e8f503cd870c2a1e9376fe9b59b7de044"}
+      ],
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "hotelBranch", "type": "string (FK -> hotel_branches.id)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "roomName", "type": "string", "nullable": false, "source_status": "source-verified (Staging roomOptions.roomName)", "notes": "Synthetic room label"},
+        {"name": "roomType", "type": "string", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "allowed_values": ["standard", "deluxe", "executive", "suite", "superior"]},
+        {"name": "bedType", "type": "string", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "allowed_values": ["single", "doubleSingle", "double", "queen"]},
+        {"name": "viewType", "type": "string | null", "nullable": true, "source_status": "mock-only catalog (field Staging/PDF-verified)"},
+        {"name": "maxGuestPerRoom", "type": "integer", "nullable": false, "source_status": "source-verified (Staging + Partner Ops + PDF p.4)"},
+        {"name": "pricePerNight", "type": "number", "nullable": false, "source_status": "source-verified (Staging + Partner Ops + PDF p.4)", "notes": "Current catalog base rate in branch currency; NOT historical offer evidence"},
+        {"name": "currency", "type": "string (ISO-4217)", "nullable": false, "source_status": "mock-only explicit currency tag (Staging room DTO omits currency, causing OP-2136; include explicitly for export clarity)", "allowed_values": ["VND", "KRW"]},
+        {"name": "minNights", "type": "integer", "nullable": false, "source_status": "source-verified (PDF p.4; Strapi schema unverified)"},
+        {"name": "stockCount", "type": "integer", "nullable": false, "source_status": "source-verified (Partner Ops + PDF p.4)"},
+        {"name": "isVisible", "type": "boolean", "nullable": false, "source_status": "source-verified (PDF p.4; Strapi schema unverified)"},
+        {"name": "isAutoBidEnabled", "type": "boolean", "nullable": false, "source_status": "source-verified (Partner Ops + PDF p.4)"},
+        {"name": "comparePriceAgoda", "type": "number | null", "nullable": true, "source_status": "source-verified (Staging roomOptions + Partner Ops)"},
+        {"name": "comparePriceBooking", "type": "number | null", "nullable": true, "source_status": "source-verified (Staging roomOptions + Partner Ops)"},
+        {"name": "pricingCompareOTAs", "type": "object | null", "nullable": true, "source_status": "partially-verified (Partner Ops POST /properties + PDF p.4; optional basis/comparable/currency comparability tags are mock-only)", "notes": "Optional OTA reference object supporting PDF p.4 'OTA có/thiếu/không tương đương' (full/partial/missing/non-comparable)"},
+        {"name": "mediaCount", "type": "integer | null", "nullable": true, "source_status": "mock-only (Staging exposes photos[]; exact count column unverified — tag mock-only if populated)"}
+      ]
+    },
+    "customer_requests": {
+      "strapi_model": "customer-request",
+      "target_count": "~12,000 (estimate; driven by eligible hotels per request, never forced 3 bids/request)",
+      "grain": "1 row per traveler accommodation bid request (Hotel only)",
+      "primary_key": "id",
+      "relations": [
+        {"field": "accommodationType", "target": "accommodation-config (id=1, code='hotel')", "cardinality": "many-to-one relation (NOT a new enum!)"}
+      ],
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "code", "type": "string", "nullable": true, "source_status": "source-verified (Staging API CRQ-...)", "notes": "Synthetic display request code e.g. CRQ-..."},
+        {"name": "createdAt", "type": "string (ISO-8601 UTC)", "nullable": false, "source_status": "source-verified (PDF p.3-4; Staging traveler DTO aliases as createAt)", "notes": "UTC timestamp strictly < 2026-12-01T00:00:00Z in clean main data"},
+        {"name": "requestStatus", "type": "string (enum)", "nullable": false, "source_status": "source-verified (Staging 4 values; 'expired' unverified-in-Strapi)", "allowed_values": ["open", "completed", "cancelled", "cancelledNoMatchedHotel", "expired"]},
+        {"name": "checkInDate", "type": "string (YYYY-MM-DD)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "May be in a later month or after cutoff 2026-12-01"},
+        {"name": "checkOutDate", "type": "string (YYYY-MM-DD)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Strictly > checkInDate in clean data"},
+        {"name": "roomCount", "type": "integer (>=1)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Diversity: 1, 2, 3, 4+"},
+        {"name": "guestCount", "type": "integer (>=1)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Equals adults + children + infants in clean data"},
+        {"name": "guestComposition", "type": "object {adults, children, infants, pets}", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Solo/couple/family/group expressed strictly via guestCount + guestComposition + roomCount; NO segment enum"},
+        {"name": "roomTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "allowed_items": ["standard", "deluxe", "executive", "suite", "superior", "anyRoom"]},
+        {"name": "bedTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "allowed_items": ["single", "doubleSingle", "double", "queen", "anyBed"]},
+        {"name": "viewTypes", "type": "array<string>", "nullable": false, "source_status": "mock-only catalog items (field Staging/PDF-verified)"},
+        {"name": "serviceTypes", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "allowed_items": ["breakfast", "swimmingPool", "wifi", "parkingLot", "petAllow", "lateCheckout", "amenities", "OTT", "laundry", "wheelChair", "elevator"]},
+        {"name": "filterOptions", "type": "object", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "JSON object of active preference filters (default {})"},
+        {"name": "others", "type": "array<string>", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Other catalog/preference tags (default [])"},
+        {"name": "segmentType", "type": "string | null", "nullable": true, "source_status": "unverified / mock-only (named in PDF p.4; not in Staging traveler DTO)", "notes": "Keep null or documented mock-only code; NEVER populate with solo/couple/family/group"},
+        {"name": "accommodationType", "type": "object | string (relation ref)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4-5)", "notes": "Relation to accommodation-config id=1 ('hotel'), NOT a new enum"},
+        {"name": "locationCodes", "type": "object {stayingCountry, stayingProvince, stayingCity, stayingDistrict, stayingWard}", "nullable": false, "source_status": "source-verified (Staging codes + PDF p.4 permitted projection)", "notes": "Permitted analytical projection of verified location codes"},
+        {"name": "locationSnapshot", "type": "object {countryCode, provinceCode, cityCode, destinationName, timezone}", "nullable": false, "source_status": "source-verified (PDF p.4 permitted projection; exact keys mock-convention)", "notes": "Permitted snapshot projection without PII"},
+        {"name": "currency", "type": "string (ISO-4217)", "nullable": false, "source_status": "source-verified (Staging + PDF p.4-5)", "allowed_values": ["VND", "KRW"]},
+        {"name": "expiredAt", "type": "string (ISO-8601 UTC) | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4)"},
+        {"name": "isNoMatchedHotel", "type": "boolean", "nullable": false, "source_status": "source-verified (Staging API)", "notes": "True iff requestStatus == 'cancelledNoMatchedHotel' and 0 hotel_bids exist"}
+      ]
+    },
+    "hotel_bids": {
+      "strapi_model": "hotel-bid",
+      "target_count": "34,800 mock target (17,100 VN + 17,700 KR across 15 months)",
+      "grain": "1 row per eligible hotel opportunity / bid for a customer_request (manual resubmission updates same bid row, never creates a 2nd bid row)",
+      "primary_key": "id",
+      "relations": [
+        {"field": "customerRequest", "target": "customer_requests.id", "cardinality": "many-to-one"},
+        {"field": "hotelBranch", "target": "hotel_branches.id", "cardinality": "many-to-one"},
+        {"field": "bidRoomOptions", "target": "bid_room_options.id[]", "cardinality": "one-to-many"}
+      ],
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "customerRequest", "type": "string (FK -> customer_requests.id)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "hotelBranch", "type": "string (FK -> hotel_branches.id)", "nullable": false, "source_status": "source-verified (PDF p.4-5)"},
+        {"name": "bidStatus", "type": "string (enum)", "nullable": false, "source_status": "source-verified (Staging + Partner Ops + PDF p.4)", "allowed_values": ["pending", "waiting", "accepted", "rejected", "expired", "cancelledByHotel"]},
+        {"name": "createdAt", "type": "string (ISO-8601 UTC)", "nullable": false, "source_status": "source-verified (PDF p.3-4)", "notes": "Monthly target anchor: [2025-09-01T00:00:00Z, 2026-12-01T00:00:00Z); >= customer_requests.createdAt"},
+        {"name": "respondAt", "type": "string (ISO-8601 UTC) | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4,6)", "notes": "Null for unsubmitted opportunities; updated on manual bid resubmit; strictly < 2026-12-01T00:00:00Z in clean main data"},
+        {"name": "responseTime", "type": "integer (seconds) | null", "nullable": true, "source_status": "source-verified field (PDF p.4,6; unit seconds unverified against Strapi — explicitly documented)", "notes": "responseTime=0 alone NEVER proves fast response or submitted offer"},
+        {"name": "expiredAt", "type": "string (ISO-8601 UTC) | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Typically respondAt + 1 hour (BID_TTL_HOURS=1) for submitted bids; may extend past cutoff for open/waiting bids near cutoff"},
+        {"name": "cancelledAt", "type": "string (ISO-8601 UTC) | null", "nullable": true, "source_status": "source-verified (PDF p.4; Strapi schema unverified)", "notes": "Populated when bidStatus == 'cancelledByHotel' (strictly < 2026-12-01T00:00:00Z in clean main data)"},
+        {"name": "isAutoBid", "type": "boolean", "nullable": false, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Requires branch.enableAutoBid=true, room.isAutoBidEnabled=true, guestCount<=8, roomCount<=4 in clean Auto-Bid cases"},
+        {"name": "isDeleted", "type": "boolean", "nullable": false, "source_status": "source-verified (PDF p.4; Strapi schema unverified)", "notes": "Default false in clean records"},
+        {"name": "totalPrice", "type": "number | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4,6)", "notes": "Null for unsubmitted opportunities (except explicit quality test cases); totalPrice alone never proves submission"},
+        {"name": "currency", "type": "string (ISO-4217) | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.5)", "allowed_values": ["VND", "KRW"]},
+        {"name": "totalRooms", "type": "integer | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Matches sum of active bid_room_options.quantity for submitted offers"},
+        {"name": "matchScore", "type": "number (0..100) | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4)"},
+        {"name": "unmatchedItems", "type": "object | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.4)", "notes": "Unmet soft preferences e.g. {'serviceTypes': ['petAllow'], 'bedTypes': ['queen']} or {}"},
+        {"name": "bidRoomOptions", "type": "array<string> (FK[] -> bid_room_options.id)", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)", "notes": "Empty [] for unsubmitted opportunities"},
+        {"name": "pricingDetails", "type": "object | null", "nullable": true, "source_status": "partially-verified (Staging verifies {vat, currency, vatPrice, subTotalPrice, totalPrice}; Prod report verifies basePrice/feePercent/feePrice; priceBasis is mock-only)", "notes": "Keys: {basePrice, feePercent, feePrice, subTotalPrice, vat, vatPrice, totalPrice, currency, priceBasis (mock-only comparability tag)}"},
+        {"name": "pricingCompareOTAs", "type": "object | null", "nullable": true, "source_status": "source-verified (Staging + PDF p.5)", "notes": "Verified keys: {agoda, booking, trip, expedia} (all/subset/null/non-comparable)"},
+        {"name": "resubmissionCount", "type": "integer", "nullable": true, "source_status": "mock-only helper metadata (PDF p.6 permits mock historical evidence without building production versioning)", "notes": "0 for normal bids; >=1 for the few manual resubmission cases"}
+      ]
+    },
+    "bid_room_options": {
+      "strapi_model": "bid-room-option",
+      "target_count": "per submitted offer (1 or more per submitted bid, plus historical options for manual resubmit cases)",
+      "grain": "1 row per room-option line in a submitted hotel_bid",
+      "primary_key": "id",
+      "relations": [
+        {"field": "hotelBid", "target": "hotel_bids.id", "cardinality": "many-to-one"},
+        {"field": "roomOptions", "target": "hotel_room_configs.id[]", "cardinality": "many-to-many (keep list of IDs per PDF p.5)"}
+      ],
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "hotelBid", "type": "string (FK -> hotel_bids.id)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "roomOptions", "type": "array<string> (M:N -> hotel_room_configs.id)", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)", "notes": "List of hotel_room_configs.id values belonging to the parent bid's hotelBranch"},
+        {"name": "quantity", "type": "integer (>=1)", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)"},
+        {"name": "nights", "type": "integer (>=1)", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)", "notes": "Matches checkOutDate - checkInDate"},
+        {"name": "unitPrice", "type": "number", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)", "notes": "Per-room per-night price on declared basis"},
+        {"name": "totalPrice", "type": "number", "nullable": false, "source_status": "source-verified (Staging + PDF p.5)", "notes": "Reconciles with quantity * nights * unitPrice (or sum of nightlyBreakdown) and parent hotel_bid"},
+        {"name": "nightlyBreakdown", "type": "array<object> | null", "nullable": true, "source_status": "source-verified field name (PDF p.5); internal item shape mock-convention [{date, unitPrice, quantity, lineTotal}]"},
+        {"name": "optionVersion", "type": "integer", "nullable": true, "source_status": "mock-only historical evidence helper (PDF p.5-6)", "notes": "1 = initial; 2 = current after manual resubmit; allows preserving superseded option as valid historical evidence without counting as a 2nd bid"},
+        {"name": "isSuperseded", "type": "boolean", "nullable": true, "source_status": "mock-only historical evidence helper (PDF p.5-6)", "notes": "True only on prior option replaced by manual bid resubmission; excluded from parent active totalPrice/totalRooms reconciliation"},
+        {"name": "supersededAt", "type": "string (ISO-8601 UTC) | null", "nullable": true, "source_status": "mock-only historical evidence helper (PDF p.5-6)", "notes": "Populated on superseded v1 options (= manual resubmit timestamp = updated bid.respondAt); validates pre-resubmit historical GA4 events where bid.createdAt <= event_ts < supersededAt"}
+      ]
+    },
+    "accommodation_bookings": {
+      "strapi_model": "booking (filtered productType='accommodation')",
+      "target_count": "per valid award (~65% of eligible requests minus a few intentional missing-award-evidence cases)",
+      "grain": "1 row per confirmed/cancelled/refunded accommodation award",
+      "primary_key": "id",
+      "relations": [
+        {"field": "hotelBidId", "target": "hotel_bids.id", "cardinality": "one-to-one (string join key in Strapi schema)"},
+        {"field": "customerRequestId", "target": "customer_requests.id", "cardinality": "one-to-one (string join key in Strapi schema)"}
+      ],
+      "fields": [
+        {"name": "id", "type": "string (opaque ID)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "hotelBidId", "type": "string (FK -> hotel_bids.id)", "nullable": false, "source_status": "source-verified (PDF p.5 — string in schema)"},
+        {"name": "customerRequestId", "type": "string (FK -> customer_requests.id)", "nullable": false, "source_status": "source-verified (PDF p.5 — string in schema)"},
+        {"name": "productType", "type": "string", "nullable": false, "source_status": "source-verified (PDF p.5)", "allowed_values": ["accommodation"]},
+        {"name": "bookingStatus", "type": "string (enum)", "nullable": false, "source_status": "source-verified (PDF p.5)", "allowed_values": ["CONFIRMED", "CANCELLED", "REFUNDED"]},
+        {"name": "createdAt", "type": "string (ISO-8601 UTC)", "nullable": false, "source_status": "source-verified (Strapi standard + PDF p.3 lifecycle)", "notes": "Award confirmation timestamp: respondAt <= createdAt <= expiredAt and strictly < 2026-12-01T00:00:00Z in clean main data"},
+        {"name": "checkInDate", "type": "string (YYYY-MM-DD)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "checkOutDate", "type": "string (YYYY-MM-DD)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "nights", "type": "integer (>=1)", "nullable": false, "source_status": "source-verified (PDF p.5)"},
+        {"name": "totalPrice", "type": "number", "nullable": false, "source_status": "source-verified (PDF p.5)", "notes": "Matches winning hotel_bids.totalPrice in clean awards"},
+        {"name": "currency", "type": "string (ISO-4217)", "nullable": false, "source_status": "source-verified (PDF p.5)", "allowed_values": ["VND", "KRW"]},
+        {"name": "fulfillmentSnapshot", "type": "object | null", "nullable": true, "source_status": "source-verified field name (PDF p.5 'chỉ projection phân tích được phép'); exact sub-keys mock-convention", "notes": "Permitted non-PII analytical projection only (e.g. {hotelBranchId, roomCount, guestCount, isAutoBid, confirmedAt, cancelledAt, refundedAt}) — NO guest PII, NO payment card/gateway token data"}
+      ]
+    }
+  }
+}

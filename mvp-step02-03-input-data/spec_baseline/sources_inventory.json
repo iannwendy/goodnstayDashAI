@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-04T06:42:00Z",
+  "project": "goodNstay STEP 02-03 MVP Synthetic Input Data (20 Hotels, 15 Months, D01-D04)",
+  "decision_reference": "DEC-AIDA-004 (calibrated C01-C10)",
+  "accessible_sources": [
+    {
+      "source_id": "SRC-PDF-001",
+      "name": "[VI] STEP 02–03 — Yêu cầu dữ liệu đầu vào MVP (20 Hotel, 15 tháng)",
+      "type": "primary_requirements_pdf",
+      "location": "/Users/iannwendy/Downloads/O-[VI] STEP 02–03 — Yêu cầu dữ liệu đầu vào MVP (20 Hotel, 15 tháng)-041226-055016.pdf",
+      "pages": 12,
+      "access_status": "accessible_full",
+      "authority_level": "authoritative_task_spec",
+      "embedded_links": [
+        "https://optibide-org.atlassian.net/wiki/spaces/O/pages/198967340",
+        "https://docs.google.com/spreadsheets/d/1JGZfZdZbo1OTmqtkxutl0d5um9KiArtB/edit?gid=673080683#gid=673080683",
+        "https://github.com/Tali-Optibide/ota-admin-strapi/blob/42738a0e8f503cd870c2a1e9376fe9b59b7de044/src/api/hotel-room-config/content-types/hotel-room-config/schema.json"
+      ],
+      "key_contents": [
+        "Scope: Accommodation - Hotel only; STEP 02 & STEP 03 only (D01-D04); STEP 04-10 explicitly out of scope",
+        "Scale: 20 synthetic hotels (10 VN: 4 Da Nang, 3 HCMC, 3 Ha Noi; 10 KR: 4 Seoul, 3 Busan, 3 Jeju), 15 months [2025-09-01T00:00:00Z, 2026-12-01T00:00:00Z), cutoff 2026-12-01T00:00:00Z",
+        "Monthly bid target matrix totaling 34,800 hotel_bids (17,100 VN + 17,700 KR); ~12,000 customer_requests; 60-120 logical hotel_room_configs; ~100k-250k GA4 raw events",
+        "DEC-AIDA-004 C01-C10 rules, 6 BE entities, 13 GA4 tracking groups, observation_windows metadata fields, Section 4 counter-example & intentional quality cases, D01-D04 acceptance criteria, Section 6 Mentor Fixture A/B summary"
+      ]
+    },
+    {
+      "source_id": "SRC-IMG-001",
+      "name": "Input Data Architecture Diagram (2. Bộ Input Data cần chuẩn bị)",
+      "type": "reference_diagram",
+      "location": "/Users/iannwendy/.gemini/antigravity/brain/652198f8-9767-4ad3-bce3-4b22079faad6/.user_uploaded/media_1796364202268_ffdce2ed.jpg",
+      "access_status": "accessible_full",
+      "authority_level": "supporting_visual",
+      "key_contents": [
+        "Confirms 6 BE groups + 13 GA4 tracking groups linked by Customer Request ID + Hotel Bid ID -> Ready for STEP 04 Data Preprocessing"
+      ]
+    },
+    {
+      "source_id": "SRC-DRIVE-WB4",
+      "name": "GoodNStay_Partner_Dashboard_MVP_Analytics_Schema_v4.xlsx (Workbook v4)",
+      "type": "google_drive_xlsx",
+      "drive_file_id": "1JGZfZdZbo1OTmqtkxutl0d5um9KiArtB",
+      "url": "https://docs.google.com/spreadsheets/d/1JGZfZdZbo1OTmqtkxutl0d5um9KiArtB/edit?gid=673080683#gid=673080683",
+      "access_status": "accessible_full",
+      "authority_level": "authoritative_baseline_workbook",
+      "sheets_parsed": [
+        "README (11 rows)",
+        "Event_Tracking (62 rows; 59 events including offer_*, explore_stay_*, explore_stay_active_time_summary, offer_outcome_finalized, offer_rejection_feedback_submit)",
+        "KPI_Catalog (20 rows; KPI-01..KPI-17)",
+        "Table_Inventory (17 rows; 14 logical entities)",
+        "Access_Scope (8 rows)",
+        "Accommodation_Rules (122 rows)",
+        "Dashboard_Questions (15 rows)",
+        "AI_Analysis (10 rows)",
+        "Edge_Cases_MVP (21 rows; EC-01..EC-18)",
+        "Dev_Notes (15 rows; 12 developer guardrails)"
+      ]
+    },
+    {
+      "source_id": "SRC-STAG-API",
+      "name": "goodNstay Staging Read-Only APIs (services.stag.goodnstay.com & partners.stag.goodnstay.com)",
+      "type": "live_staging_api_readonly",
+      "endpoints_verified": [
+        "GET https://services.stag.goodnstay.com/api/system-configs?locale=en-US",
+        "GET https://services.stag.goodnstay.com/api/locations/countries?locale=en-US",
+        "GET https://services.stag.goodnstay.com/api/locations/children?countryCode=VN&locale=en-US",
+        "GET https://services.stag.goodnstay.com/api/locations/children?countryCode=KR&locale=en-US",
+        "GET https://partners.stag.goodnstay.com/api/registration/locations/children?countryCode=VN&locale=en-US",
+        "GET https://partners.stag.goodnstay.com/api/registration/locations/children?countryCode=KR&locale=en-US",
+        "GET https://services.stag.goodnstay.com/api/traveler/request-bids?locale=en-US",
+        "GET https://services.stag.goodnstay.com/api/customer-requests?locale=en-US&pagination[pageSize]=5"
+      ],
+      "access_status": "accessible_readonly",
+      "authority_level": "runtime_staging_verification",
+      "key_contents": [
+        "Verified VN/KR L1-L2 location codes (VN-DN, VN-HCM, VN-HN, KR-11, KR-26, KR-49) and country admin hierarchies",
+        "Verified Hotel accommodationConfigs (id=1, accommodationType='hotel', hardRulesFilter=['accommodation.room']) and exact option keys for roomTypes, bedTypes, serviceTypes, amenityTypes",
+        "Verified systemParameter (BID_TTL_HOURS=1, MAX_GUESTS_FOR_AUTOBID=8, MAX_ROOMS_FOR_AUTOBID=4, VAT_PERCENT=10, FEE_PERCENT=10 on Stag / 15 on Prod)",
+        "Verified live Strapi DTO structures for customer-request, hotel-bid, bid-room-option, roomOptions, pricingDetails, pricingCompareOTAs, guestComposition, unmatchedItems"
+      ]
+    },
+    {
+      "source_id": "SRC-LOCAL-XLSX",
+      "name": "[GNS] Database Schema.xlsx",
+      "type": "local_xlsx",
+      "location": "/Users/iannwendy/Desktop/goodNstay/[GNS] Database Schema.xlsx",
+      "drive_file_id": "1y8z02l_JBR5_qP41CV6Ex4HARZkA_SDpP64iRDma8QI",
+      "access_status": "accessible_full",
+      "authority_level": "supporting_event_parameter_reference",
+      "sheets_parsed": [
+        "booking_form (82 rows)",
+        "offer_listing (88 rows)",
+        "explore_stays (104 rows)",
+        "payment_form (111 rows)",
+        "dashboard_overview (67 rows)"
+      ],
+      "key_contents": [
+        "Granular parameter-level breakdown for offer_listing (10 events) and explore_stays (12 events); uses legacy key names request_id/offer_id/property_id/room_id mapped 1:1 to DEC-AIDA-004 customer_request_id/hotel_bid_id/hotel_branch_id/room_option_id"
+      ]
+    },
+    {
+      "source_id": "SRC-LOCAL-ACCOPS",
+      "name": "Partner Ops Staging QA Audit (bug_report_acc_ops_27-11-2026)",
+      "type": "local_qa_evidence",
+      "location": "/Users/iannwendy/Desktop/goodNstay/bug_report_acc_ops_27-11-2026/BUG_REPORT_ACC_OPS_STAG_27-11-2026.md",
+      "access_status": "accessible_full",
+      "authority_level": "runtime_staging_verification",
+      "key_contents": [
+        "Verifies all 6 raw bidStatus values (pending, waiting, accepted, rejected, expired, cancelledByHotel) from GET /api/cms-partner/accommodation-bids",
+        "Verifies hotel-room-config fields (pricePerNight, maxGuestPerRoom, stockCount/autoBidStockCount, isAutoBidEnabled, roomType, bedType, viewType, comparePriceAgoda, comparePriceBooking, pricingCompareOTAs)"
+      ]
+    },
+    {
+      "source_id": "SRC-LOCAL-BIZ",
+      "name": "goodNstay_Bao_Cao_Chi_Tiet_Nghiep_Vu_Va_He_Thong.md",
+      "type": "local_markdown",
+      "location": "/Users/iannwendy/Desktop/goodNstay/docs/business-and-system/goodNstay_Bao_Cao_Chi_Tiet_Nghiep_Vu_Va_He_Thong.md",
+      "access_status": "accessible_full",
+      "authority_level": "supporting_domain_reference",
+      "key_contents": [
+        "Reverse-auction lifecycle state machine, Hard vs Soft Rules matching, pricing formula (15% fee + 10% VAT = 1.265x basePrice on Prod; 10% fee + 10% VAT = 1.21x on Stag), 1-hour TTL, Auto-Bid guardrails"
+      ]
+    },
+    {
+      "source_id": "SRC-LOCAL-GA4BQ",
+      "name": "GA4 + BigQuery Architecture Docs & SQL Templates",
+      "type": "local_markdown_and_sql",
+      "locations": [
+        "/Users/iannwendy/Desktop/goodNstay/docs/ga4-bigquery/goodNstay_GA4_BigQuery_Research_Va_Trien_Khai_Dashboard.md",
+        "/Users/iannwendy/Desktop/goodNstay/docs/analytics-and-schema/goodNstay_Dashboard_Event_Metadata_Mapping.md",
+        "/Users/iannwendy/Desktop/goodNstay/dashboard/dashboard/goodNstay_AI_Analytics_Tables_Va_ERD_Chi_Tiet.md",
+        "/Users/iannwendy/Desktop/goodNstay/ga4-bigquery-company-connect/sql/build_analytics_marts.template.sql"
+      ],
+      "access_status": "accessible_full",
+      "authority_level": "supporting_ga4_bigquery_format_reference",
+      "key_contents": [
+        "Standard GA4 BigQuery Export raw JSONL schema (event_date, event_timestamp micros, event_name, user_pseudo_id, platform, device, event_params ARRAY<STRUCT<key, value{string_value, int_value, float_value, double_value}>>)"
+      ]
+    },
+    {
+      "source_id": "SRC-LOCAL-AUTOBID",
+      "name": "stag-autobid-seeder SKILL.md & scripts",
+      "type": "local_skill",
+      "location": "/Users/iannwendy/Desktop/goodNstay/.agents/skills/stag-autobid-seeder/SKILL.md",
+      "access_status": "accessible_full",
+      "authority_level": "runtime_staging_verification",
+      "key_contents": [
+        "Confirms KR-11 Seoul location matching invariant (OP-834 mirrored stayingCity=stayingProvince, empty district/ward)"
+      ]
+    }
+  ],
+  "inaccessible_or_missing_sources": [
+    {
+      "source_id": "MISSING-CONF-198967340",
+      "name": "Confluence Page 198967340 — Tài liệu Hotel Partner Analytics — Tiếng Việt (STEP 01, STEP 02, STEP 03, STEP 03.1–3.3)",
+      "url": "https://optibide-org.atlassian.net/wiki/spaces/O/pages/198967340",
+      "attempted_channels": [
+        "Atlassian REST API via .env.jira -> HTTP 403 FORBIDDEN ('Request rejected because caller cannot access Confluence')",
+        "Atlassian MCP (https://mcp.atlassian.com/v2/mcp) via worker and coordinator -> HTTP 401 / 'Cloud id: f990f95c-9632-486c-9911-5c11055a8c7d isn't explicitly granted by the user'",
+        "Main logged-in Chrome via agent-chrome (user-authorized read-only) -> Atlassian account check showed intern account has no Confluence permission"
+      ],
+      "access_status": "inaccessible_no_permission",
+      "impact": [
+        "Exact Confluence STEP 01 decision table wording for ambiguous/edge combinations (e.g. post-CANCELLED/REFUNDED booking handling, expired vs closed requestStatus) cannot be quoted verbatim; conservative DEC-AIDA-004 + Staging verified rules are used and edge items explicitly flagged.",
+        "Exact Confluence STEP 03.1-3.3 event parameter list for explore_stay_active_time_summary and exact CSV/JSONL column naming from STEP 03.3 could not be verified directly; reconciled from PDF DEC-AIDA-004 + Workbook v4 + [GNS] Database Schema.xlsx + GA4 BigQuery standard, with unverified parameter names explicitly marked mock-only/unverified."
+      ]
+    },
+    {
+      "source_id": "MISSING-DECAIDA003-PACK",
+      "name": "GoodNStay_Hotel_Analytics_DEC-AIDA-003_Input_Pack.zip (BE_data_dictionary.csv, GA4_tracking_dictionary.csv, join_map, REAL_EXPORT_REQUIREMENTS, observation_windows example, Fixtures A & B)",
+      "location": "Referenced in PDF Section 2, 3, 6 (Mentor-only example pack; PDF p.11 notes attachment was not uploaded to Confluence due to host resolution error in upload env)",
+      "attempted_channels": [
+        "Google Drive full search (shared drives, sharedWithMe, zip/csv/AIDA/Input_Pack queries, personal internship folder) -> 0 matching files",
+        "Jira JQL search across project OP -> 0 matching issues/attachments",
+        "Local filesystem & Downloads search -> 0 matching files"
+      ],
+      "access_status": "unavailable_mentor_only_not_attached",
+      "impact": [
+        "Opaque string ID prefix conventions, exact observation_windows coverage enum labels (e.g. FULL/PARTIAL/UNKNOWN/NOT_APPLICABLE), and exact DEC-AIDA-003 CSV header order cannot be inspected verbatim; deterministic clean conventions aligned with PDF p.8 & p.5 are defined and explicitly documented as mock-contract conventions."
+      ]
+    },
+    {
+      "source_id": "MISSING-GH-STRAPI",
+      "name": "GitHub Repository Tali-Optibide/ota-admin-strapi @ revision 42738a0e8f503cd870c2a1e9376fe9b59b7de044",
+      "url": "https://github.com/Tali-Optibide/ota-admin-strapi/blob/42738a0e8f503cd870c2a1e9376fe9b59b7de044/src/api/hotel-room-config/content-types/hotel-room-config/schema.json",
+      "attempted_channels": [
+        "gh CLI (authenticated as iannwendy) -> HTTP 404 Not Found",
+        "GitHub Copilot MCP -> HTTP 404 Not Found"
+      ],
+      "access_status": "inaccessible_private_repo_404",
+      "impact": [
+        "Raw Strapi schema.json files for the 6 content-types cannot be inspected directly; mitigated via live Staging API responses, Partner Ops QA evidence, and PDF p.4-5 field lists, with every unverified column (e.g., segmentType enum, viewTypes catalog, hotel_branches ELO/media exact column names, nightlyBreakdown internal structure, fulfillmentSnapshot allowed projection keys) explicitly tagged unverified/mock-only."
+      ]
+    }
+  ]
+}
