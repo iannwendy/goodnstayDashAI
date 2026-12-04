@@ -1,0 +1,182 @@
+{
+  "accommodation_config": {
+    "availability_status": "source-verified",
+    "id": "acfg_1",
+    "strapi_numeric_id": 1,
+    "code": "hotel",
+    "label": "Hotel",
+    "hardRulesFilter": [
+      "accommodation.room"
+    ]
+  },
+  "locations": {
+    "availability_status": "source-verified",
+    "VN": {
+      "countryCode": "VN",
+      "countryNameEn": "Vietnam",
+      "currency": "VND",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "destinations": {
+        "VN-DN": {
+          "provinceCode": "VN-DN",
+          "cityCode": "VN-DN",
+          "label": "Da Nang",
+          "hotel_count": 4
+        },
+        "VN-HCM": {
+          "provinceCode": "VN-HCM",
+          "cityCode": "VN-HCM",
+          "label": "Ho Chi Minh City",
+          "hotel_count": 3
+        },
+        "VN-HN": {
+          "provinceCode": "VN-HN",
+          "cityCode": "VN-HN",
+          "label": "Ha Noi",
+          "hotel_count": 3
+        }
+      }
+    },
+    "KR": {
+      "countryCode": "KR",
+      "countryNameEn": "Republic of Korea",
+      "currency": "KRW",
+      "timezone": "Asia/Seoul",
+      "op834_note": "KR metropolitan/special cities mirror stayingCity = stayingProvince with empty stayingDistrict/stayingWard.",
+      "destinations": {
+        "KR-11": {
+          "provinceCode": "KR-11",
+          "cityCode": "KR-11",
+          "label": "Seoul",
+          "hotel_count": 4
+        },
+        "KR-26": {
+          "provinceCode": "KR-26",
+          "cityCode": "KR-26",
+          "label": "Busan",
+          "hotel_count": 3
+        },
+        "KR-49": {
+          "provinceCode": "KR-49",
+          "cityCode": "KR-49",
+          "label": "Jeju",
+          "hotel_count": 3
+        }
+      }
+    }
+  },
+  "roomTypes_concrete": [
+    "standard",
+    "deluxe",
+    "executive",
+    "suite",
+    "superior"
+  ],
+  "roomTypes_request_allowed": [
+    "standard",
+    "deluxe",
+    "executive",
+    "suite",
+    "superior",
+    "anyRoom"
+  ],
+  "bedTypes_concrete": [
+    "single",
+    "doubleSingle",
+    "double",
+    "queen"
+  ],
+  "bedTypes_request_allowed": [
+    "single",
+    "doubleSingle",
+    "double",
+    "queen",
+    "anyBed"
+  ],
+  "serviceTypes_verified": [
+    "breakfast",
+    "swimmingPool",
+    "wifi",
+    "parkingLot",
+    "petAllow",
+    "lateCheckout",
+    "amenities",
+    "OTT",
+    "laundry",
+    "wheelChair",
+    "elevator"
+  ],
+  "amenityTypes_verified": [
+    "minibar",
+    "tv",
+    "wifi",
+    "airConditioner"
+  ],
+  "otaCodes_verified": [
+    "agoda",
+    "booking",
+    "trip",
+    "expedia"
+  ],
+  "viewTypes_mock_only": {
+    "availability_status": "mock-only",
+    "concrete": [
+      "cityView",
+      "oceanView",
+      "riverView",
+      "mountainView",
+      "gardenView"
+    ],
+    "request_allowed": [
+      "cityView",
+      "oceanView",
+      "riverView",
+      "mountainView",
+      "gardenView",
+      "anyView"
+    ]
+  },
+  "rejection_feedback_reason_codes_mock_only": {
+    "availability_status": "mock-only",
+    "allowed_values": [
+      "PRICE_HIGH",
+      "LOCATION",
+      "ROOM_MISMATCH",
+      "AMENITY_MISSING",
+      "FOUND_BETTER",
+      "PLANS_CHANGED"
+    ]
+  },
+  "system_parameters": {
+    "BID_TTL_HOURS": 1,
+    "MAX_GUESTS_FOR_AUTOBID": 8,
+    "MAX_ROOMS_FOR_AUTOBID": 4,
+    "VAT_PERCENT": 10,
+    "FEE_PERCENT": 15,
+    "CLEAN_PRICE_BASIS": "TAX_AND_FEE_INCLUDED",
+    "OPTION_PRICE_BASIS": "HOTEL_BASE_RATE"
+  },
+  "raw_status_enums": {
+    "customer_requests_requestStatus": [
+      "open",
+      "completed",
+      "cancelled",
+      "cancelledNoMatchedHotel",
+      "expired"
+    ],
+    "hotel_bids_bidStatus": [
+      "pending",
+      "waiting",
+      "accepted",
+      "rejected",
+      "expired",
+      "cancelledByHotel"
+    ],
+    "accommodation_bookings_bookingStatus": [
+      "CONFIRMED",
+      "CANCELLED",
+      "REFUNDED"
+    ],
+    "accommodation_bookings_productType": "accommodation"
+  }
+}

@@ -1,0 +1,2419 @@
+{
+  "schema_version": "1.0.0",
+  "deliverable": "D02_BE_Synthetic_Dataset",
+  "scope_guardrail": "STEP 02 raw BE logical export only (no STEP 04-10 derived analytics).",
+  "seeds": {
+    "be_seed": 20250902,
+    "quality_test_seed": 20250904
+  },
+  "time_contract": {
+    "window_start_utc": "2025-09-01T00:00:00Z",
+    "global_cutoff_utc": "2026-12-01T00:00:00Z",
+    "monthly_count_anchor": "hotel_bids.createdAt"
+  },
+  "entity_counts": {
+    "hotel_branches": 20,
+    "hotel_room_configs": 90,
+    "customer_requests": 13948,
+    "hotel_bids": 34800,
+    "bid_room_options": 32254,
+    "accommodation_bookings": 9123,
+    "qt_customer_requests": 3,
+    "qt_hotel_bids": 16,
+    "qt_accommodation_bookings": 5
+  },
+  "file_sha256": {
+    "mvp-step02-03-input-data/d02_be_dataset/accommodation_bookings.jsonl": "fa5d75c8e73a97793f3a13a3e897418b702b0254771317a6d00fe3a01250e48b",
+    "mvp-step02-03-input-data/d02_be_dataset/bid_room_options.jsonl": "e274861e1ce95791273f65ea1e1c35fad85a803f1269a8eb7af0f0d07a725461",
+    "mvp-step02-03-input-data/d02_be_dataset/catalog_reference.json": "cf7b375efcfb9dd56f5291b127331fcba50d46c5fd1714d8f96aaa1e0830d9a5",
+    "mvp-step02-03-input-data/d02_be_dataset/customer_requests.jsonl": "329253561c13063c9661a9218fbc0536648f65e5e6b33b7dab7b2f3d3c66fc62",
+    "mvp-step02-03-input-data/d02_be_dataset/hotel_bids.jsonl": "82d26b2b93b3cc15805e06e7aa22d7cdf44a6c1921273fed40eb7fa0f6bef8f7",
+    "mvp-step02-03-input-data/d02_be_dataset/hotel_branches.jsonl": "839bbe721134b3f5240f30127cf84059d12da3a20d54e1c62ce3e03c11e50b73",
+    "mvp-step02-03-input-data/d02_be_dataset/hotel_room_configs.jsonl": "ac0b402379ddf011f3502ac79d30d1e1c114224d2e3665d1b8708fc728b6f4fa",
+    "mvp-step02-03-input-data/quality_test_cases/qt_accommodation_bookings.jsonl": "b4240afb13264d8a3e475ee8c381c787ad7bd6e519cf72a4be28ffd1c0beb52c",
+    "mvp-step02-03-input-data/quality_test_cases/qt_customer_requests.jsonl": "b6d58ccbc83a79e99f8a2c8900bb985adf6f6f532fe973e2a1419ced81a1a310",
+    "mvp-step02-03-input-data/quality_test_cases/qt_hotel_bids.jsonl": "cb554f864d006bfaf2508a50558d92f117ae9f3466dc871c1abbf1de5b45768f"
+  },
+  "monthly_country_bid_counts": {
+    "2025-09": {
+      "VN": 900,
+      "KR": 1000,
+      "total": 1900
+    },
+    "2025-10": {
+      "VN": 800,
+      "KR": 1600,
+      "total": 2400
+    },
+    "2025-11": {
+      "VN": 800,
+      "KR": 800,
+      "total": 1600
+    },
+    "2025-12": {
+      "VN": 1400,
+      "KR": 1400,
+      "total": 2800
+    },
+    "2026-01": {
+      "VN": 1000,
+      "KR": 1000,
+      "total": 2000
+    },
+    "2026-02": {
+      "VN": 1600,
+      "KR": 1600,
+      "total": 3200
+    },
+    "2026-03": {
+      "VN": 800,
+      "KR": 800,
+      "total": 1600
+    },
+    "2026-04": {
+      "VN": 1200,
+      "KR": 1100,
+      "total": 2300
+    },
+    "2026-05": {
+      "VN": 1200,
+      "KR": 1200,
+      "total": 2400
+    },
+    "2026-06": {
+      "VN": 1400,
+      "KR": 1000,
+      "total": 2400
+    },
+    "2026-07": {
+      "VN": 1600,
+      "KR": 1200,
+      "total": 2800
+    },
+    "2026-08": {
+      "VN": 1600,
+      "KR": 1400,
+      "total": 3000
+    },
+    "2026-09": {
+      "VN": 1100,
+      "KR": 1600,
+      "total": 2700
+    },
+    "2026-10": {
+      "VN": 900,
+      "KR": 1200,
+      "total": 2100
+    },
+    "2026-11": {
+      "VN": 800,
+      "KR": 800,
+      "total": 1600
+    }
+  },
+  "hotel_month_bid_counts": {
+    "hb_kr_cju_01": {
+      "2025-09": 95,
+      "2025-10": 155,
+      "2025-11": 81,
+      "2025-12": 145,
+      "2026-01": 108,
+      "2026-02": 178,
+      "2026-03": 92,
+      "2026-04": 129,
+      "2026-05": 146,
+      "2026-06": 125,
+      "2026-07": 154,
+      "2026-08": 184,
+      "2026-09": 218,
+      "2026-10": 165,
+      "2026-11": 113
+    },
+    "hb_kr_cju_02": {
+      "2025-09": 125,
+      "2025-10": 192,
+      "2025-11": 95,
+      "2025-12": 157,
+      "2026-01": 110,
+      "2026-02": 169,
+      "2026-03": 82,
+      "2026-04": 108,
+      "2026-05": 114,
+      "2026-06": 91,
+      "2026-07": 105,
+      "2026-08": 117,
+      "2026-09": 129,
+      "2026-10": 92,
+      "2026-11": 59
+    },
+    "hb_kr_cju_03": {
+      "2025-09": 77,
+      "2025-10": 127,
+      "2025-11": 61,
+      "2025-12": 111,
+      "2026-01": 77,
+      "2026-02": 124,
+      "2026-03": 61,
+      "2026-04": 85,
+      "2026-05": 92,
+      "2026-06": 76,
+      "2026-07": 92,
+      "2026-08": 106,
+      "2026-09": 119,
+      "2026-10": 91,
+      "2026-11": 60
+    },
+    "hb_kr_pus_01": {
+      "2025-09": 114,
+      "2025-10": 187,
+      "2025-11": 91,
+      "2025-12": 164,
+      "2026-01": 114,
+      "2026-02": 183,
+      "2026-03": 90,
+      "2026-04": 126,
+      "2026-05": 136,
+      "2026-06": 112,
+      "2026-07": 135,
+      "2026-08": 157,
+      "2026-09": 176,
+      "2026-10": 135,
+      "2026-11": 88
+    },
+    "hb_kr_pus_02": {
+      "2025-09": 130,
+      "2025-10": 199,
+      "2025-11": 98,
+      "2025-12": 163,
+      "2026-01": 114,
+      "2026-02": 175,
+      "2026-03": 85,
+      "2026-04": 112,
+      "2026-05": 118,
+      "2026-06": 95,
+      "2026-07": 109,
+      "2026-08": 122,
+      "2026-09": 134,
+      "2026-10": 96,
+      "2026-11": 62
+    },
+    "hb_kr_pus_03": {
+      "2025-09": 73,
+      "2025-10": 119,
+      "2025-11": 62,
+      "2025-12": 111,
+      "2026-01": 83,
+      "2026-02": 136,
+      "2026-03": 71,
+      "2026-04": 99,
+      "2026-05": 111,
+      "2026-06": 96,
+      "2026-07": 117,
+      "2026-08": 141,
+      "2026-09": 166,
+      "2026-10": 126,
+      "2026-11": 86
+    },
+    "hb_kr_sel_01": {
+      "2025-09": 100,
+      "2025-10": 163,
+      "2025-11": 85,
+      "2025-12": 152,
+      "2026-01": 113,
+      "2026-02": 187,
+      "2026-03": 97,
+      "2026-04": 136,
+      "2026-05": 153,
+      "2026-06": 132,
+      "2026-07": 161,
+      "2026-08": 194,
+      "2026-09": 228,
+      "2026-10": 173,
+      "2026-11": 119
+    },
+    "hb_kr_sel_02": {
+      "2025-09": 109,
+      "2025-10": 179,
+      "2025-11": 87,
+      "2025-12": 157,
+      "2026-01": 109,
+      "2026-02": 176,
+      "2026-03": 86,
+      "2026-04": 121,
+      "2026-05": 130,
+      "2026-06": 107,
+      "2026-07": 130,
+      "2026-08": 150,
+      "2026-09": 169,
+      "2026-10": 129,
+      "2026-11": 85
+    },
+    "hb_kr_sel_03": {
+      "2025-09": 116,
+      "2025-10": 179,
+      "2025-11": 88,
+      "2025-12": 147,
+      "2026-01": 102,
+      "2026-02": 158,
+      "2026-03": 77,
+      "2026-04": 101,
+      "2026-05": 106,
+      "2026-06": 85,
+      "2026-07": 98,
+      "2026-08": 110,
+      "2026-09": 121,
+      "2026-10": 86,
+      "2026-11": 55
+    },
+    "hb_kr_sel_04": {
+      "2025-09": 61,
+      "2025-10": 100,
+      "2025-11": 52,
+      "2025-12": 93,
+      "2026-01": 70,
+      "2026-02": 114,
+      "2026-03": 59,
+      "2026-04": 83,
+      "2026-05": 94,
+      "2026-06": 81,
+      "2026-07": 99,
+      "2026-08": 119,
+      "2026-09": 140,
+      "2026-10": 107,
+      "2026-11": 73
+    },
+    "hb_vn_dn_01": {
+      "2025-09": 86,
+      "2025-10": 78,
+      "2025-11": 82,
+      "2025-12": 146,
+      "2026-01": 109,
+      "2026-02": 180,
+      "2026-03": 94,
+      "2026-04": 142,
+      "2026-05": 147,
+      "2026-06": 177,
+      "2026-07": 207,
+      "2026-08": 213,
+      "2026-09": 151,
+      "2026-10": 125,
+      "2026-11": 114
+    },
+    "hb_vn_dn_02": {
+      "2025-09": 98,
+      "2025-10": 89,
+      "2025-11": 86,
+      "2025-12": 156,
+      "2026-01": 108,
+      "2026-02": 175,
+      "2026-03": 85,
+      "2026-04": 131,
+      "2026-05": 129,
+      "2026-06": 149,
+      "2026-07": 172,
+      "2026-08": 171,
+      "2026-09": 116,
+      "2026-10": 96,
+      "2026-11": 84
+    },
+    "hb_vn_dn_03": {
+      "2025-09": 106,
+      "2025-10": 91,
+      "2025-11": 90,
+      "2025-12": 149,
+      "2026-01": 104,
+      "2026-02": 160,
+      "2026-03": 78,
+      "2026-04": 112,
+      "2026-05": 108,
+      "2026-06": 121,
+      "2026-07": 132,
+      "2026-08": 127,
+      "2026-09": 84,
+      "2026-10": 66,
+      "2026-11": 57
+    },
+    "hb_vn_dn_04": {
+      "2025-09": 56,
+      "2025-10": 51,
+      "2025-11": 53,
+      "2025-12": 95,
+      "2026-01": 71,
+      "2026-02": 117,
+      "2026-03": 61,
+      "2026-04": 92,
+      "2026-05": 96,
+      "2026-06": 115,
+      "2026-07": 135,
+      "2026-08": 138,
+      "2026-09": 98,
+      "2026-10": 81,
+      "2026-11": 74
+    },
+    "hb_vn_hcm_01": {
+      "2025-09": 110,
+      "2025-10": 100,
+      "2025-11": 97,
+      "2025-12": 176,
+      "2026-01": 122,
+      "2026-02": 196,
+      "2026-03": 96,
+      "2026-04": 148,
+      "2026-05": 146,
+      "2026-06": 168,
+      "2026-07": 194,
+      "2026-08": 192,
+      "2026-09": 130,
+      "2026-10": 108,
+      "2026-11": 95
+    },
+    "hb_vn_hcm_02": {
+      "2025-09": 76,
+      "2025-10": 69,
+      "2025-11": 72,
+      "2025-12": 128,
+      "2026-01": 96,
+      "2026-02": 158,
+      "2026-03": 82,
+      "2026-04": 125,
+      "2026-05": 129,
+      "2026-06": 156,
+      "2026-07": 182,
+      "2026-08": 187,
+      "2026-09": 133,
+      "2026-10": 110,
+      "2026-11": 100
+    },
+    "hb_vn_hcm_03": {
+      "2025-09": 100,
+      "2025-10": 86,
+      "2025-11": 84,
+      "2025-12": 141,
+      "2026-01": 98,
+      "2026-02": 151,
+      "2026-03": 73,
+      "2026-04": 105,
+      "2026-05": 102,
+      "2026-06": 115,
+      "2026-07": 125,
+      "2026-08": 120,
+      "2026-09": 79,
+      "2026-10": 62,
+      "2026-11": 53
+    },
+    "hb_vn_hn_01": {
+      "2025-09": 125,
+      "2025-10": 107,
+      "2025-11": 105,
+      "2025-12": 175,
+      "2026-01": 123,
+      "2026-02": 188,
+      "2026-03": 91,
+      "2026-04": 131,
+      "2026-05": 127,
+      "2026-06": 143,
+      "2026-07": 156,
+      "2026-08": 150,
+      "2026-09": 99,
+      "2026-10": 77,
+      "2026-11": 66
+    },
+    "hb_vn_hn_02": {
+      "2025-09": 75,
+      "2025-10": 68,
+      "2025-11": 71,
+      "2025-12": 126,
+      "2026-01": 94,
+      "2026-02": 155,
+      "2026-03": 81,
+      "2026-04": 123,
+      "2026-05": 127,
+      "2026-06": 153,
+      "2026-07": 178,
+      "2026-08": 184,
+      "2026-09": 130,
+      "2026-10": 108,
+      "2026-11": 99
+    },
+    "hb_vn_hn_03": {
+      "2025-09": 68,
+      "2025-10": 61,
+      "2025-11": 60,
+      "2025-12": 108,
+      "2026-01": 75,
+      "2026-02": 120,
+      "2026-03": 59,
+      "2026-04": 91,
+      "2026-05": 89,
+      "2026-06": 103,
+      "2026-07": 119,
+      "2026-08": 118,
+      "2026-09": 80,
+      "2026-10": 67,
+      "2026-11": 58
+    }
+  },
+  "distributions": {
+    "submitted_offers": 27315,
+    "unsubmitted_opportunities": 7485,
+    "submitted_offer_share": 0.7849,
+    "auto_submitted_offers": 13972,
+    "manual_submitted_offers": 13343,
+    "request_status_counts": {
+      "cancelled": 1736,
+      "cancelledNoMatchedHotel": 472,
+      "completed": 9133,
+      "expired": 2468,
+      "open": 139
+    },
+    "request_status_shares": {
+      "cancelled": 0.1245,
+      "cancelledNoMatchedHotel": 0.0338,
+      "completed": 0.6548,
+      "expired": 0.1769,
+      "open": 0.01
+    },
+    "bid_status_counts": {
+      "accepted": 9143,
+      "cancelledByHotel": 978,
+      "expired": 6947,
+      "pending": 114,
+      "rejected": 17406,
+      "waiting": 212
+    },
+    "booking_status_counts": {
+      "CANCELLED": 832,
+      "CONFIRMED": 7836,
+      "REFUNDED": 455
+    },
+    "bids_per_matched_request": {
+      "1": 2365,
+      "2": 2985,
+      "3": 6039,
+      "4": 2087
+    },
+    "room_count_distribution": {
+      "1": 7525,
+      "2": 3398,
+      "3": 1742,
+      "4": 683,
+      "5": 600
+    }
+  },
+  "valid_subsecond_autobid_zero_rt": {
+    "count": 219,
+    "sample_ids": [
+      "bid_202509_kr_00044",
+      "bid_202509_kr_00163",
+      "bid_202509_kr_00192",
+      "bid_202509_kr_00292",
+      "bid_202509_kr_00417",
+      "bid_202509_kr_00450",
+      "bid_202509_kr_00499",
+      "bid_202509_kr_00719",
+      "bid_202509_kr_00833",
+      "bid_202509_vn_00194",
+      "bid_202509_vn_00329",
+      "bid_202509_vn_00368",
+      "bid_202509_vn_00414",
+      "bid_202509_vn_00489",
+      "bid_202510_kr_00007",
+      "bid_202510_kr_00013",
+      "bid_202510_kr_00132",
+      "bid_202510_kr_00261",
+      "bid_202510_kr_00420",
+      "bid_202510_kr_00655"
+    ]
+  },
+  "class_a_registry": {
+    "historical_room_option": [
+      {
+        "request_id": "req_202510_vn_00219",
+        "bid_id": "bid_202510_vn_00515",
+        "hotel_branch_id": "hb_vn_hn_01",
+        "bid_created_at": "2025-10-19T13:58:51Z",
+        "initial_respond_at_v1": "2025-10-19T14:01:13Z",
+        "superseded_at_v2": "2025-10-19T14:16:13Z",
+        "expired_at_v2": "2025-10-19T15:16:13Z",
+        "v1_option_ids": [
+          "bro_202510_vn_00515_v1_1",
+          "bro_202510_vn_00515_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202510_vn_00515_v2_1",
+          "bro_202510_vn_00515_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202602_vn_00442",
+        "bid_id": "bid_202602_vn_01117",
+        "hotel_branch_id": "hb_vn_hcm_02",
+        "bid_created_at": "2026-02-20T11:29:03Z",
+        "initial_respond_at_v1": "2026-02-20T11:32:51Z",
+        "superseded_at_v2": "2026-02-20T11:42:55Z",
+        "expired_at_v2": "2026-02-20T12:42:55Z",
+        "v1_option_ids": [
+          "bro_202602_vn_01117_v1_1",
+          "bro_202602_vn_01117_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202602_vn_01117_v2_1",
+          "bro_202602_vn_01117_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "expired"
+      },
+      {
+        "request_id": "req_202608_vn_00398",
+        "bid_id": "bid_202608_vn_00983",
+        "hotel_branch_id": "hb_vn_dn_03",
+        "bid_created_at": "2026-08-19T15:33:36Z",
+        "initial_respond_at_v1": "2026-08-19T15:36:12Z",
+        "superseded_at_v2": "2026-08-19T15:49:52Z",
+        "expired_at_v2": "2026-08-19T16:49:52Z",
+        "v1_option_ids": [
+          "bro_202608_vn_00983_v1_1",
+          "bro_202608_vn_00983_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202608_vn_00983_v2_1",
+          "bro_202608_vn_00983_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202602_vn_00368",
+        "bid_id": "bid_202602_vn_00943",
+        "hotel_branch_id": "hb_vn_dn_03",
+        "bid_created_at": "2026-02-18T06:59:32Z",
+        "initial_respond_at_v1": "2026-02-18T07:03:14Z",
+        "superseded_at_v2": "2026-02-18T07:13:26Z",
+        "expired_at_v2": "2026-02-18T08:13:26Z",
+        "v1_option_ids": [
+          "bro_202602_vn_00943_v1_1",
+          "bro_202602_vn_00943_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202602_vn_00943_v2_1",
+          "bro_202602_vn_00943_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "expired"
+      },
+      {
+        "request_id": "req_202603_vn_00128",
+        "bid_id": "bid_202603_vn_00329",
+        "hotel_branch_id": "hb_vn_dn_01",
+        "bid_created_at": "2026-03-12T04:51:06Z",
+        "initial_respond_at_v1": "2026-03-12T04:51:58Z",
+        "superseded_at_v2": "2026-03-12T05:02:01Z",
+        "expired_at_v2": "2026-03-12T06:02:01Z",
+        "v1_option_ids": [
+          "bro_202603_vn_00329_v1_1",
+          "bro_202603_vn_00329_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202603_vn_00329_v2_1",
+          "bro_202603_vn_00329_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202611_vn_00259",
+        "bid_id": "bid_202611_vn_00595",
+        "hotel_branch_id": "hb_vn_hcm_01",
+        "bid_created_at": "2026-11-28T08:15:06Z",
+        "initial_respond_at_v1": "2026-11-28T08:16:18Z",
+        "superseded_at_v2": "2026-11-28T08:30:16Z",
+        "expired_at_v2": "2026-11-28T09:30:16Z",
+        "v1_option_ids": [
+          "bro_202611_vn_00595_v1_1",
+          "bro_202611_vn_00595_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202611_vn_00595_v2_1",
+          "bro_202611_vn_00595_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202606_vn_00121",
+        "bid_id": "bid_202606_vn_00296",
+        "hotel_branch_id": "hb_vn_dn_04",
+        "bid_created_at": "2026-06-08T04:16:50Z",
+        "initial_respond_at_v1": "2026-06-08T04:19:47Z",
+        "superseded_at_v2": "2026-06-08T04:31:04Z",
+        "expired_at_v2": "2026-06-08T05:31:04Z",
+        "v1_option_ids": [
+          "bro_202606_vn_00296_v1_1",
+          "bro_202606_vn_00296_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202606_vn_00296_v2_1",
+          "bro_202606_vn_00296_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202604_vn_00219",
+        "bid_id": "bid_202604_vn_00554",
+        "hotel_branch_id": "hb_vn_hn_03",
+        "bid_created_at": "2026-04-16T02:12:46Z",
+        "initial_respond_at_v1": "2026-04-16T02:13:40Z",
+        "superseded_at_v2": "2026-04-16T02:27:31Z",
+        "expired_at_v2": "2026-04-16T03:27:31Z",
+        "v1_option_ids": [
+          "bro_202604_vn_00554_v1_1",
+          "bro_202604_vn_00554_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202604_vn_00554_v2_1",
+          "bro_202604_vn_00554_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "expired"
+      },
+      {
+        "request_id": "req_202602_kr_00347",
+        "bid_id": "bid_202602_kr_00937",
+        "hotel_branch_id": "hb_kr_sel_03",
+        "bid_created_at": "2026-02-18T00:56:26Z",
+        "initial_respond_at_v1": "2026-02-18T00:58:21Z",
+        "superseded_at_v2": "2026-02-18T01:07:51Z",
+        "expired_at_v2": "2026-02-18T02:07:51Z",
+        "v1_option_ids": [
+          "bro_202602_kr_00937_v1_1",
+          "bro_202602_kr_00937_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202602_kr_00937_v2_1",
+          "bro_202602_kr_00937_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202608_kr_00170",
+        "bid_id": "bid_202608_kr_00393",
+        "hotel_branch_id": "hb_kr_pus_01",
+        "bid_created_at": "2026-08-09T11:47:36Z",
+        "initial_respond_at_v1": "2026-08-09T11:49:32Z",
+        "superseded_at_v2": "2026-08-09T12:02:29Z",
+        "expired_at_v2": "2026-08-09T13:02:29Z",
+        "v1_option_ids": [
+          "bro_202608_kr_00393_v1_1",
+          "bro_202608_kr_00393_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202608_kr_00393_v2_1",
+          "bro_202608_kr_00393_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202512_kr_00382",
+        "bid_id": "bid_202512_kr_00992",
+        "hotel_branch_id": "hb_kr_pus_03",
+        "bid_created_at": "2025-12-25T04:38:04Z",
+        "initial_respond_at_v1": "2025-12-25T04:39:11Z",
+        "superseded_at_v2": "2025-12-25T04:52:33Z",
+        "expired_at_v2": "2025-12-25T05:52:33Z",
+        "v1_option_ids": [
+          "bro_202512_kr_00992_v1_1",
+          "bro_202512_kr_00992_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202512_kr_00992_v2_1",
+          "bro_202512_kr_00992_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202602_kr_00308",
+        "bid_id": "bid_202602_kr_00821",
+        "hotel_branch_id": "hb_kr_sel_02",
+        "bid_created_at": "2026-02-16T07:31:16Z",
+        "initial_respond_at_v1": "2026-02-16T07:32:50Z",
+        "superseded_at_v2": "2026-02-16T07:39:07Z",
+        "expired_at_v2": "2026-02-16T08:39:07Z",
+        "v1_option_ids": [
+          "bro_202602_kr_00821_v1_1",
+          "bro_202602_kr_00821_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202602_kr_00821_v2_1",
+          "bro_202602_kr_00821_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202511_kr_00175",
+        "bid_id": "bid_202511_kr_00436",
+        "hotel_branch_id": "hb_kr_cju_03",
+        "bid_created_at": "2025-11-16T13:05:56Z",
+        "initial_respond_at_v1": "2025-11-16T13:07:33Z",
+        "superseded_at_v2": "2025-11-16T13:20:12Z",
+        "expired_at_v2": "2025-11-16T14:20:12Z",
+        "v1_option_ids": [
+          "bro_202511_kr_00436_v1_1",
+          "bro_202511_kr_00436_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202511_kr_00436_v2_1",
+          "bro_202511_kr_00436_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202601_kr_00039",
+        "bid_id": "bid_202601_kr_00104",
+        "hotel_branch_id": "hb_kr_cju_01",
+        "bid_created_at": "2026-01-03T00:15:49Z",
+        "initial_respond_at_v1": "2026-01-03T00:19:29Z",
+        "superseded_at_v2": "2026-01-03T00:33:43Z",
+        "expired_at_v2": "2026-01-03T01:33:43Z",
+        "v1_option_ids": [
+          "bro_202601_kr_00104_v1_1",
+          "bro_202601_kr_00104_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202601_kr_00104_v2_1",
+          "bro_202601_kr_00104_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202607_kr_00112",
+        "bid_id": "bid_202607_kr_00275",
+        "hotel_branch_id": "hb_kr_sel_02",
+        "bid_created_at": "2026-07-09T11:21:57Z",
+        "initial_respond_at_v1": "2026-07-09T11:25:57Z",
+        "superseded_at_v2": "2026-07-09T11:38:52Z",
+        "expired_at_v2": "2026-07-09T12:38:52Z",
+        "v1_option_ids": [
+          "bro_202607_kr_00275_v1_1",
+          "bro_202607_kr_00275_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202607_kr_00275_v2_1",
+          "bro_202607_kr_00275_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202610_kr_00362",
+        "bid_id": "bid_202610_kr_00855",
+        "hotel_branch_id": "hb_kr_cju_03",
+        "bid_created_at": "2026-10-22T02:34:28Z",
+        "initial_respond_at_v1": "2026-10-22T02:37:50Z",
+        "superseded_at_v2": "2026-10-22T02:45:13Z",
+        "expired_at_v2": "2026-10-22T03:45:13Z",
+        "v1_option_ids": [
+          "bro_202610_kr_00855_v1_1",
+          "bro_202610_kr_00855_v1_2"
+        ],
+        "v2_option_ids": [
+          "bro_202610_kr_00855_v2_1",
+          "bro_202610_kr_00855_v2_2"
+        ],
+        "is_multi_option": true,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202604_vn_00094",
+        "bid_id": "bid_202604_vn_00241",
+        "hotel_branch_id": "hb_vn_hn_02",
+        "bid_created_at": "2026-04-07T09:46:35Z",
+        "initial_respond_at_v1": "2026-04-07T09:50:25Z",
+        "superseded_at_v2": "2026-04-07T09:57:08Z",
+        "expired_at_v2": "2026-04-07T10:57:08Z",
+        "v1_option_ids": [
+          "bro_202604_vn_00241_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202604_vn_00241_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "expired"
+      },
+      {
+        "request_id": "req_202610_vn_00243",
+        "bid_id": "bid_202610_vn_00579",
+        "hotel_branch_id": "hb_vn_dn_03",
+        "bid_created_at": "2026-10-21T14:02:43Z",
+        "initial_respond_at_v1": "2026-10-21T14:05:37Z",
+        "superseded_at_v2": "2026-10-21T14:12:39Z",
+        "expired_at_v2": "2026-10-21T15:12:39Z",
+        "v1_option_ids": [
+          "bro_202610_vn_00579_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202610_vn_00579_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202608_vn_00641",
+        "bid_id": "bid_202608_vn_01569",
+        "hotel_branch_id": "hb_vn_hcm_03",
+        "bid_created_at": "2026-08-30T16:50:35Z",
+        "initial_respond_at_v1": "2026-08-30T16:54:00Z",
+        "superseded_at_v2": "2026-08-30T17:08:39Z",
+        "expired_at_v2": "2026-08-30T18:08:39Z",
+        "v1_option_ids": [
+          "bro_202608_vn_01569_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202608_vn_01569_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "rejected"
+      },
+      {
+        "request_id": "req_202607_vn_00373",
+        "bid_id": "bid_202607_vn_00941",
+        "hotel_branch_id": "hb_vn_dn_04",
+        "bid_created_at": "2026-07-20T01:04:16Z",
+        "initial_respond_at_v1": "2026-07-20T01:07:48Z",
+        "superseded_at_v2": "2026-07-20T01:19:13Z",
+        "expired_at_v2": "2026-07-20T02:19:13Z",
+        "v1_option_ids": [
+          "bro_202607_vn_00941_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202607_vn_00941_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202602_kr_00166",
+        "bid_id": "bid_202602_kr_00432",
+        "hotel_branch_id": "hb_kr_cju_02",
+        "bid_created_at": "2026-02-10T14:46:10Z",
+        "initial_respond_at_v1": "2026-02-10T14:47:07Z",
+        "superseded_at_v2": "2026-02-10T14:56:29Z",
+        "expired_at_v2": "2026-02-10T15:56:29Z",
+        "v1_option_ids": [
+          "bro_202602_kr_00432_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202602_kr_00432_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202603_kr_00068",
+        "bid_id": "bid_202603_kr_00188",
+        "hotel_branch_id": "hb_kr_sel_02",
+        "bid_created_at": "2026-03-06T12:36:16Z",
+        "initial_respond_at_v1": "2026-03-06T12:39:55Z",
+        "superseded_at_v2": "2026-03-06T12:46:46Z",
+        "expired_at_v2": "2026-03-06T13:46:46Z",
+        "v1_option_ids": [
+          "bro_202603_kr_00188_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202603_kr_00188_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202509_kr_00274",
+        "bid_id": "bid_202509_kr_00650",
+        "hotel_branch_id": "hb_kr_sel_02",
+        "bid_created_at": "2025-09-20T20:18:44Z",
+        "initial_respond_at_v1": "2025-09-20T20:22:30Z",
+        "superseded_at_v2": "2025-09-20T20:35:38Z",
+        "expired_at_v2": "2025-09-20T21:35:38Z",
+        "v1_option_ids": [
+          "bro_202509_kr_00650_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202509_kr_00650_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "accepted"
+      },
+      {
+        "request_id": "req_202601_kr_00331",
+        "bid_id": "bid_202601_kr_00872",
+        "hotel_branch_id": "hb_kr_sel_03",
+        "bid_created_at": "2026-01-26T10:27:38Z",
+        "initial_respond_at_v1": "2026-01-26T10:30:52Z",
+        "superseded_at_v2": "2026-01-26T10:37:36Z",
+        "expired_at_v2": "2026-01-26T11:37:36Z",
+        "v1_option_ids": [
+          "bro_202601_kr_00872_v1_1"
+        ],
+        "v2_option_ids": [
+          "bro_202601_kr_00872_v2_1"
+        ],
+        "is_multi_option": false,
+        "bid_status": "rejected"
+      }
+    ],
+    "non_comparable_price_or_currency": {
+      "bid_currency_mismatch_usd_in_local_request_non_winning": [
+        {
+          "request_id": "req_202602_vn_00416",
+          "bid_id": "bid_202602_vn_01063",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202603_vn_00115",
+          "bid_id": "bid_202603_vn_00301",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202512_vn_00116",
+          "bid_id": "bid_202512_vn_00285",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202509_vn_00115",
+          "bid_id": "bid_202509_vn_00273",
+          "hotel_branch_id": "hb_vn_hcm_01",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202604_vn_00456",
+          "bid_id": "bid_202604_vn_01165",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202604_vn_00070",
+          "bid_id": "bid_202604_vn_00180",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "request_currency": "VND",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202512_kr_00416",
+          "bid_id": "bid_202512_kr_01077",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202601_kr_00176",
+          "bid_id": "bid_202601_kr_00468",
+          "hotel_branch_id": "hb_kr_cju_03",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202510_kr_00268",
+          "bid_id": "bid_202510_kr_00668",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202609_kr_00283",
+          "bid_id": "bid_202609_kr_00679",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202609_kr_00399",
+          "bid_id": "bid_202609_kr_00945",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        },
+        {
+          "request_id": "req_202511_kr_00257",
+          "bid_id": "bid_202511_kr_00645",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "request_currency": "KRW",
+          "bid_currency": "USD",
+          "subtype": "bid_currency_mismatch_usd_in_local_request_non_winning"
+        }
+      ],
+      "bid_tax_basis_mismatch_tax_excluded_non_winning": [
+        {
+          "request_id": "req_202602_vn_00459",
+          "bid_id": "bid_202602_vn_01163",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202604_vn_00426",
+          "bid_id": "bid_202604_vn_01080",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202606_vn_00043",
+          "bid_id": "bid_202606_vn_00112",
+          "hotel_branch_id": "hb_vn_hcm_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202602_vn_00152",
+          "bid_id": "bid_202602_vn_00374",
+          "hotel_branch_id": "hb_vn_dn_03",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202610_vn_00133",
+          "bid_id": "bid_202610_vn_00325",
+          "hotel_branch_id": "hb_vn_hn_03",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202601_vn_00144",
+          "bid_id": "bid_202601_vn_00367",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202601_kr_00257",
+          "bid_id": "bid_202601_kr_00677",
+          "hotel_branch_id": "hb_kr_pus_02",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202601_kr_00267",
+          "bid_id": "bid_202601_kr_00704",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202610_kr_00088",
+          "bid_id": "bid_202610_kr_00203",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202604_kr_00195",
+          "bid_id": "bid_202604_kr_00506",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202607_kr_00316",
+          "bid_id": "bid_202607_kr_00797",
+          "hotel_branch_id": "hb_kr_sel_02",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        },
+        {
+          "request_id": "req_202602_kr_00127",
+          "bid_id": "bid_202602_kr_00330",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "priceBasis": "TAX_EXCLUDED",
+          "subtype": "bid_tax_basis_mismatch_tax_excluded_non_winning"
+        }
+      ],
+      "bid_room_night_scope_mismatch_non_winning": [
+        {
+          "request_id": "req_202510_vn_00298",
+          "bid_id": "bid_202510_vn_00719",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 3,
+          "quoted_nights": 2,
+          "request_rooms": 1,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202607_vn_00116",
+          "bid_id": "bid_202607_vn_00288",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 6,
+          "quoted_nights": 5,
+          "request_rooms": 1,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202609_vn_00309",
+          "bid_id": "bid_202609_vn_00723",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 9,
+          "quoted_nights": 8,
+          "request_rooms": 1,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202610_kr_00050",
+          "bid_id": "bid_202610_kr_00108",
+          "hotel_branch_id": "hb_kr_pus_02",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 6,
+          "quoted_nights": 5,
+          "request_rooms": 4,
+          "quoted_rooms": 4,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202511_kr_00196",
+          "bid_id": "bid_202511_kr_00488",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 11,
+          "quoted_nights": 10,
+          "request_rooms": 1,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202601_kr_00180",
+          "bid_id": "bid_202601_kr_00481",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "scope_mismatch_axis": "partial_nights",
+          "request_nights": 7,
+          "quoted_nights": 6,
+          "request_rooms": 2,
+          "quoted_rooms": 2,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202602_vn_00213",
+          "bid_id": "bid_202602_vn_00543",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 6,
+          "quoted_nights": 6,
+          "request_rooms": 2,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202610_vn_00091",
+          "bid_id": "bid_202610_vn_00223",
+          "hotel_branch_id": "hb_vn_dn_01",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 3,
+          "quoted_nights": 3,
+          "request_rooms": 2,
+          "quoted_rooms": 1,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202609_vn_00363",
+          "bid_id": "bid_202609_vn_00857",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 3,
+          "quoted_nights": 3,
+          "request_rooms": 5,
+          "quoted_rooms": 4,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202509_kr_00106",
+          "bid_id": "bid_202509_kr_00257",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 3,
+          "quoted_nights": 3,
+          "request_rooms": 3,
+          "quoted_rooms": 2,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202610_kr_00367",
+          "bid_id": "bid_202610_kr_00865",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 3,
+          "quoted_nights": 3,
+          "request_rooms": 3,
+          "quoted_rooms": 2,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        },
+        {
+          "request_id": "req_202602_kr_00073",
+          "bid_id": "bid_202602_kr_00195",
+          "hotel_branch_id": "hb_kr_cju_02",
+          "scope_mismatch_axis": "partial_rooms",
+          "request_nights": 1,
+          "quoted_nights": 1,
+          "request_rooms": 3,
+          "quoted_rooms": 2,
+          "subtype": "bid_room_night_scope_mismatch_non_winning"
+        }
+      ],
+      "ota_compare_non_comparable_basis": [
+        {
+          "request_id": "req_202608_vn_00649",
+          "bid_id": "bid_202608_vn_01590",
+          "hotel_branch_id": "hb_vn_dn_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202605_vn_00149",
+          "bid_id": "bid_202605_vn_00374",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202610_vn_00221",
+          "bid_id": "bid_202610_vn_00527",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202608_vn_00252",
+          "bid_id": "bid_202608_vn_00616",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202605_vn_00167",
+          "bid_id": "bid_202605_vn_00424",
+          "hotel_branch_id": "hb_vn_dn_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202605_vn_00361",
+          "bid_id": "bid_202605_vn_00931",
+          "hotel_branch_id": "hb_vn_hcm_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202608_vn_00290",
+          "bid_id": "bid_202608_vn_00716",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202606_vn_00431",
+          "bid_id": "bid_202606_vn_01090",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202606_vn_00274",
+          "bid_id": "bid_202606_vn_00693",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202610_vn_00028",
+          "bid_id": "bid_202610_vn_00068",
+          "hotel_branch_id": "hb_vn_dn_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202603_vn_00280",
+          "bid_id": "bid_202603_vn_00718",
+          "hotel_branch_id": "hb_vn_hn_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202609_vn_00430",
+          "bid_id": "bid_202609_vn_01020",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202509_kr_00314",
+          "bid_id": "bid_202509_kr_00758",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202608_kr_00295",
+          "bid_id": "bid_202608_kr_00711",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202512_kr_00427",
+          "bid_id": "bid_202512_kr_01104",
+          "hotel_branch_id": "hb_kr_cju_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202512_kr_00343",
+          "bid_id": "bid_202512_kr_00889",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202604_kr_00117",
+          "bid_id": "bid_202604_kr_00310",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202602_kr_00235",
+          "bid_id": "bid_202602_kr_00611",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202607_kr_00105",
+          "bid_id": "bid_202607_kr_00259",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202609_kr_00213",
+          "bid_id": "bid_202609_kr_00518",
+          "hotel_branch_id": "hb_kr_pus_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202512_kr_00201",
+          "bid_id": "bid_202512_kr_00524",
+          "hotel_branch_id": "hb_kr_cju_02",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202601_kr_00162",
+          "bid_id": "bid_202601_kr_00427",
+          "hotel_branch_id": "hb_kr_sel_04",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202609_kr_00583",
+          "bid_id": "bid_202609_kr_01380",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        },
+        {
+          "request_id": "req_202512_kr_00225",
+          "bid_id": "bid_202512_kr_00587",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "basis": "PER_NIGHT_VS_TOTAL_STAY_MISMATCH",
+          "subtype": "ota_compare_non_comparable_basis"
+        }
+      ]
+    },
+    "missing_or_conflicting_award_evidence": {
+      "completed_request_accepted_bid_missing_booking_row": [
+        {
+          "request_id": "req_202509_vn_00154",
+          "bid_id": "bid_202509_vn_00364",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_03",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202605_vn_00387",
+          "bid_id": "bid_202605_vn_00988",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_hcm_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202512_vn_00170",
+          "bid_id": "bid_202512_vn_00401",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202605_vn_00138",
+          "bid_id": "bid_202605_vn_00343",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_hn_02",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202604_vn_00286",
+          "bid_id": "bid_202604_vn_00720",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_hcm_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202607_vn_00430",
+          "bid_id": "bid_202607_vn_01090",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202605_vn_00165",
+          "bid_id": "bid_202605_vn_00418",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202603_vn_00198",
+          "bid_id": "bid_202603_vn_00499",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_03",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202611_kr_00023",
+          "bid_id": "bid_202611_kr_00053",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_sel_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202605_kr_00171",
+          "bid_id": "bid_202605_kr_00429",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_pus_03",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202601_kr_00350",
+          "bid_id": "bid_202601_kr_00921",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_sel_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202604_kr_00193",
+          "bid_id": "bid_202604_kr_00501",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_cju_02",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202608_kr_00271",
+          "bid_id": "bid_202608_kr_00663",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202509_kr_00350",
+          "bid_id": "bid_202509_kr_00843",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        },
+        {
+          "request_id": "req_202605_kr_00295",
+          "bid_id": "bid_202605_kr_00745",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_cju_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "completed_request_accepted_bid_missing_booking_row"
+        }
+      ],
+      "booking_missing_fulfillment_snapshot": [
+        {
+          "request_id": "req_202511_vn_00142",
+          "bid_id": "bid_202511_vn_00336",
+          "booking_id": "bkg_202511_vn_00085",
+          "hotel_branch_id": "hb_vn_dn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202511_vn_00156",
+          "bid_id": "bid_202511_vn_00368",
+          "booking_id": "bkg_202511_vn_00097",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202509_vn_00357",
+          "bid_id": "bid_202509_vn_00843",
+          "booking_id": "bkg_202509_vn_00233",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202610_vn_00066",
+          "bid_id": "bid_202610_vn_00167",
+          "booking_id": "bkg_202610_vn_00045",
+          "hotel_branch_id": "hb_vn_hn_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202606_vn_00498",
+          "bid_id": "bid_202606_vn_01257",
+          "booking_id": "bkg_202606_vn_00314",
+          "hotel_branch_id": "hb_vn_hcm_02",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202604_kr_00008",
+          "bid_id": "bid_202604_kr_00020",
+          "booking_id": "bkg_202604_kr_00007",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202604_kr_00046",
+          "bid_id": "bid_202604_kr_00119",
+          "booking_id": "bkg_202604_kr_00040",
+          "hotel_branch_id": "hb_kr_sel_02",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202602_kr_00368",
+          "bid_id": "bid_202602_kr_00991",
+          "booking_id": "bkg_202602_kr_00245",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202606_kr_00213",
+          "bid_id": "bid_202606_kr_00543",
+          "booking_id": "bkg_202606_kr_00144",
+          "hotel_branch_id": "hb_kr_cju_02",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        },
+        {
+          "request_id": "req_202604_kr_00135",
+          "bid_id": "bid_202604_kr_00350",
+          "booking_id": "bkg_202604_kr_00104",
+          "hotel_branch_id": "hb_kr_cju_01",
+          "requestStatus": "completed",
+          "bidStatus": "accepted",
+          "subtype": "booking_missing_fulfillment_snapshot"
+        }
+      ],
+      "conflicting_cancelled_request_with_booking": [
+        {
+          "request_id": "req_202610_vn_00293",
+          "bid_id": "bid_202610_vn_00702",
+          "booking_id": "bkg_202610_vn_00204",
+          "hotel_branch_id": "hb_vn_hn_02",
+          "requestStatus": "cancelled",
+          "bidStatus": "accepted",
+          "bookingStatus": "CONFIRMED",
+          "subtype": "conflicting_cancelled_request_with_booking"
+        },
+        {
+          "request_id": "req_202512_vn_00025",
+          "bid_id": "bid_202512_vn_00065",
+          "booking_id": "bkg_202512_vn_00018",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "requestStatus": "cancelled",
+          "bidStatus": "accepted",
+          "bookingStatus": "CONFIRMED",
+          "subtype": "conflicting_cancelled_request_with_booking"
+        },
+        {
+          "request_id": "req_202601_vn_00206",
+          "bid_id": "bid_202601_vn_00525",
+          "booking_id": "bkg_202601_vn_00135",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "requestStatus": "cancelled",
+          "bidStatus": "accepted",
+          "bookingStatus": "CONFIRMED",
+          "subtype": "conflicting_cancelled_request_with_booking"
+        },
+        {
+          "request_id": "req_202606_kr_00374",
+          "bid_id": "bid_202606_kr_00948",
+          "booking_id": "bkg_202606_kr_00251",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "cancelled",
+          "bidStatus": "accepted",
+          "bookingStatus": "CONFIRMED",
+          "subtype": "conflicting_cancelled_request_with_booking"
+        },
+        {
+          "request_id": "req_202602_kr_00089",
+          "bid_id": "bid_202602_kr_00237",
+          "booking_id": "bkg_202602_kr_00054",
+          "hotel_branch_id": "hb_kr_pus_02",
+          "requestStatus": "cancelled",
+          "bidStatus": "accepted",
+          "bookingStatus": "CONFIRMED",
+          "subtype": "conflicting_cancelled_request_with_booking"
+        }
+      ],
+      "conflicting_expired_request_with_accepted_bid_no_booking": [
+        {
+          "request_id": "req_202512_vn_00445",
+          "bid_id": "bid_202512_vn_01090",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_01",
+          "requestStatus": "expired",
+          "bidStatus": "accepted",
+          "subtype": "conflicting_expired_request_with_accepted_bid_no_booking"
+        },
+        {
+          "request_id": "req_202603_vn_00223",
+          "bid_id": "bid_202603_vn_00571",
+          "booking_id": null,
+          "hotel_branch_id": "hb_vn_dn_03",
+          "requestStatus": "expired",
+          "bidStatus": "accepted",
+          "subtype": "conflicting_expired_request_with_accepted_bid_no_booking"
+        },
+        {
+          "request_id": "req_202604_kr_00222",
+          "bid_id": "bid_202604_kr_00572",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_sel_02",
+          "requestStatus": "expired",
+          "bidStatus": "accepted",
+          "subtype": "conflicting_expired_request_with_accepted_bid_no_booking"
+        },
+        {
+          "request_id": "req_202611_kr_00021",
+          "bid_id": "bid_202611_kr_00048",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_pus_03",
+          "requestStatus": "expired",
+          "bidStatus": "accepted",
+          "subtype": "conflicting_expired_request_with_accepted_bid_no_booking"
+        },
+        {
+          "request_id": "req_202602_kr_00471",
+          "bid_id": "bid_202602_kr_01267",
+          "booking_id": null,
+          "hotel_branch_id": "hb_kr_pus_01",
+          "requestStatus": "expired",
+          "bidStatus": "accepted",
+          "subtype": "conflicting_expired_request_with_accepted_bid_no_booking"
+        }
+      ]
+    },
+    "ambiguous_submission_trap": {
+      "unsubmitted_bid_with_response_time_zero": [
+        {
+          "request_id": "req_202609_vn_00011",
+          "bid_id": "bid_202609_vn_00025",
+          "hotel_branch_id": "hb_vn_dn_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202603_vn_00179",
+          "bid_id": "bid_202603_vn_00454",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202605_vn_00030",
+          "bid_id": "bid_202605_vn_00070",
+          "hotel_branch_id": "hb_vn_hn_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202605_vn_00036",
+          "bid_id": "bid_202605_vn_00082",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202601_vn_00073",
+          "bid_id": "bid_202601_vn_00188",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202512_vn_00140",
+          "bid_id": "bid_202512_vn_00339",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202602_vn_00412",
+          "bid_id": "bid_202602_vn_01054",
+          "hotel_branch_id": "hb_vn_dn_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202510_vn_00321",
+          "bid_id": "bid_202510_vn_00765",
+          "hotel_branch_id": "hb_vn_dn_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202603_kr_00060",
+          "bid_id": "bid_202603_kr_00167",
+          "hotel_branch_id": "hb_kr_cju_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202511_kr_00223",
+          "bid_id": "bid_202511_kr_00563",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202607_kr_00100",
+          "bid_id": "bid_202607_kr_00244",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202605_kr_00123",
+          "bid_id": "bid_202605_kr_00316",
+          "hotel_branch_id": "hb_kr_pus_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202603_kr_00031",
+          "bid_id": "bid_202603_kr_00078",
+          "hotel_branch_id": "hb_kr_sel_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202509_kr_00153",
+          "bid_id": "bid_202509_kr_00369",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        },
+        {
+          "request_id": "req_202608_kr_00026",
+          "bid_id": "bid_202608_kr_00056",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "responseTime": 0,
+          "subtype": "unsubmitted_bid_with_response_time_zero"
+        }
+      ],
+      "unsubmitted_rejected_bid_with_stale_total_price": [
+        {
+          "request_id": "req_202609_vn_00160",
+          "bid_id": "bid_202609_vn_00382",
+          "hotel_branch_id": "hb_vn_hn_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 1470000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202512_vn_00245",
+          "bid_id": "bid_202512_vn_00597",
+          "hotel_branch_id": "hb_vn_dn_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 3420000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202601_vn_00139",
+          "bid_id": "bid_202601_vn_00355",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 4930000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202509_vn_00073",
+          "bid_id": "bid_202509_vn_00173",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 4930000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202602_vn_00108",
+          "bid_id": "bid_202602_vn_00273",
+          "hotel_branch_id": "hb_vn_hcm_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 990000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202601_vn_00091",
+          "bid_id": "bid_202601_vn_00231",
+          "hotel_branch_id": "hb_vn_dn_04",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 2350000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202605_vn_00348",
+          "bid_id": "bid_202605_vn_00894",
+          "hotel_branch_id": "hb_vn_dn_01",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 14040000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202605_kr_00152",
+          "bid_id": "bid_202605_kr_00388",
+          "hotel_branch_id": "hb_kr_sel_04",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 1032000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202611_kr_00014",
+          "bid_id": "bid_202611_kr_00028",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 1113000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202607_kr_00040",
+          "bid_id": "bid_202607_kr_00100",
+          "hotel_branch_id": "hb_kr_cju_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 83000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202604_kr_00364",
+          "bid_id": "bid_202604_kr_00952",
+          "hotel_branch_id": "hb_kr_pus_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 299000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202603_kr_00213",
+          "bid_id": "bid_202603_kr_00576",
+          "hotel_branch_id": "hb_kr_sel_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 342000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202608_kr_00083",
+          "bid_id": "bid_202608_kr_00189",
+          "hotel_branch_id": "hb_kr_sel_02",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 1537000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202510_kr_00110",
+          "bid_id": "bid_202510_kr_00292",
+          "hotel_branch_id": "hb_kr_sel_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 334000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        },
+        {
+          "request_id": "req_202610_kr_00091",
+          "bid_id": "bid_202610_kr_00214",
+          "hotel_branch_id": "hb_kr_pus_03",
+          "bidStatus": "rejected",
+          "respondAt": null,
+          "stale_totalPrice": 200000,
+          "subtype": "unsubmitted_rejected_bid_with_stale_total_price"
+        }
+      ]
+    }
+  },
+  "class_a_counts": {
+    "historical_room_option": 24,
+    "non_comparable_price_or_currency": 60,
+    "non_comparable_breakdown": {
+      "bid_currency_mismatch_usd_in_local_request_non_winning": 12,
+      "bid_tax_basis_mismatch_tax_excluded_non_winning": 12,
+      "bid_room_night_scope_mismatch_non_winning": 12,
+      "ota_compare_non_comparable_basis": 24
+    },
+    "missing_or_conflicting_award_evidence": 35,
+    "missing_or_conflicting_breakdown": {
+      "completed_request_accepted_bid_missing_booking_row": 15,
+      "booking_missing_fulfillment_snapshot": 10,
+      "conflicting_cancelled_request_with_booking": 5,
+      "conflicting_expired_request_with_accepted_bid_no_booking": 5
+    },
+    "ambiguous_submission_trap": 30,
+    "ambiguous_submission_breakdown": {
+      "unsubmitted_bid_with_response_time_zero": 15,
+      "unsubmitted_rejected_bid_with_stale_total_price": 15
+    }
+  },
+  "class_b_registry": [
+    {
+      "reserved_id": "req_qt_miss_01",
+      "case_type": "missing_required_field_be",
+      "file": "quality_test_cases/qt_customer_requests.jsonl",
+      "fault": "checkInDate is null"
+    },
+    {
+      "reserved_id": "req_qt_miss_02",
+      "case_type": "missing_required_field_be",
+      "file": "quality_test_cases/qt_customer_requests.jsonl",
+      "fault": "currency is null"
+    },
+    {
+      "reserved_id": "req_qt_postcut_01",
+      "case_type": "post_cutoff_event_be",
+      "file": "quality_test_cases/qt_customer_requests.jsonl",
+      "fault": "createdAt=2026-12-01T01:15:00Z >= cutoff"
+    },
+    {
+      "reserved_id": "bid_qt_dup_01",
+      "case_type": "duplicate_bid_id",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "duplicate primary key id appears twice"
+    },
+    {
+      "reserved_id": "bid_qt_dup_02",
+      "case_type": "duplicate_bid_id",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "duplicate primary key id appears twice"
+    },
+    {
+      "reserved_id": "bid_qt_dup_03",
+      "case_type": "duplicate_bid_id",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "duplicate primary key id appears twice"
+    },
+    {
+      "reserved_id": "bid_qt_miss_01",
+      "case_type": "missing_required_field_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "hotelBranch is null"
+    },
+    {
+      "reserved_id": "bid_qt_miss_02",
+      "case_type": "missing_required_field_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "bidStatus is null"
+    },
+    {
+      "reserved_id": "bid_qt_orphan_01",
+      "case_type": "orphan_bid_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "customerRequest=req_qt_nonexistent_01 does not exist"
+    },
+    {
+      "reserved_id": "bid_qt_orphan_02",
+      "case_type": "orphan_bid_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "customerRequest=req_qt_nonexistent_02 does not exist"
+    },
+    {
+      "reserved_id": "bid_qt_orphan_03",
+      "case_type": "orphan_bid_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "customerRequest=req_qt_nonexistent_03 does not exist"
+    },
+    {
+      "reserved_id": "bid_qt_orphan_04",
+      "case_type": "orphan_bid_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "hotelBranch=hb_qt_nonexistent_01 does not exist"
+    },
+    {
+      "reserved_id": "bid_qt_orphan_05",
+      "case_type": "orphan_bid_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "hotelBranch=hb_qt_nonexistent_02 does not exist"
+    },
+    {
+      "reserved_id": "bid_qt_postcut_01",
+      "case_type": "post_cutoff_event_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "createdAt == exact cutoff 2026-12-01T00:00:00Z (violates strict <)"
+    },
+    {
+      "reserved_id": "bid_qt_postcut_02",
+      "case_type": "post_cutoff_event_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "createdAt & respondAt after cutoff"
+    },
+    {
+      "reserved_id": "bid_qt_postcut_03",
+      "case_type": "post_cutoff_event_be",
+      "file": "quality_test_cases/qt_hotel_bids.jsonl",
+      "fault": "respondAt=2026-12-01T00:04:30Z after cutoff"
+    },
+    {
+      "reserved_id": "bkg_qt_miss_01",
+      "case_type": "missing_required_field_be",
+      "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+      "fault": "bookingStatus is null"
+    },
+    {
+      "reserved_id": "bkg_qt_mismatch_01",
+      "case_type": "request_mismatch_be",
+      "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+      "fault": "customerRequestId=req_202509_kr_00007 disagrees with hotelBidId=bid_202509_kr_00005 parent=req_202509_kr_00002"
+    },
+    {
+      "reserved_id": "bkg_qt_mismatch_02",
+      "case_type": "request_mismatch_be",
+      "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+      "fault": "customerRequestId=req_202509_kr_00008 disagrees with hotelBidId=bid_202509_kr_00006 parent=req_202509_kr_00003"
+    },
+    {
+      "reserved_id": "bkg_qt_mismatch_03",
+      "case_type": "request_mismatch_be",
+      "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+      "fault": "customerRequestId=req_202509_kr_00009 disagrees with hotelBidId=bid_202509_kr_00012 parent=req_202509_kr_00005"
+    },
+    {
+      "reserved_id": "bkg_qt_postcut_01",
+      "case_type": "post_cutoff_event_be",
+      "file": "quality_test_cases/qt_accommodation_bookings.jsonl",
+      "fault": "booking.createdAt=2026-12-01T02:45:00Z >= cutoff"
+    }
+  ],
+  "class_b_counts": {
+    "unique_reserved_ids": 21,
+    "qt_customer_requests_rows": 3,
+    "qt_hotel_bids_rows": 16,
+    "qt_accommodation_bookings_rows": 5,
+    "total_rows": 24
+  },
+  "section4_be_counter_examples": {
+    "low_price_wins": 2525,
+    "low_price_loses": 4107,
+    "high_price_wins": 2900,
+    "high_match_wins": 2570,
+    "high_match_loses": 2462,
+    "current_above_winner_below_peer_median_excl_self": 537,
+    "current_above_winner_below_all_median": 235,
+    "fast_response_wins": 5598,
+    "fast_response_loses": 5451,
+    "slow_response_wins": 907,
+    "unsubmitted_raw_rejected": 5659,
+    "expired_before_award_strict": 1373,
+    "expired_submitted_total": 5365,
+    "cancelled_by_hotel_before_award_strict": 479,
+    "cancelled_by_hotel_total": 978,
+    "manual_bid_resubmit_option_replaced": 24,
+    "single_offer_wins": 2483,
+    "single_offer_no_winner": 981,
+    "ended_request_zero_submitted_offers": 791,
+    "no_match_requests": 472,
+    "winner_not_cheapest_in_multi_offer": 4105,
+    "requests_room_count_gt_4": 600,
+    "requests_guest_count_gt_8": 538,
+    "stay_dates_past_cutoff": 510
+  },
+  "holiday_and_trajectory_summary": {
+    "holiday_win_up_verified": "10/10",
+    "holiday_win_down_verified": "10/10",
+    "per_hotel": {
+      "hb_vn_dn_01": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.323,
+        "holiday_accept_share": 0.5074,
+        "first3_country_share": 0.0985,
+        "last3_country_share": 0.1396
+      },
+      "hb_vn_dn_02": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.3161,
+        "holiday_accept_share": 0.0807,
+        "first3_country_share": 0.1092,
+        "last3_country_share": 0.1057
+      },
+      "hb_vn_dn_03": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.2028,
+        "holiday_accept_share": 0.0883,
+        "first3_country_share": 0.1147,
+        "last3_country_share": 0.0736
+      },
+      "hb_vn_dn_04": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.2684,
+        "holiday_accept_share": 0.4115,
+        "first3_country_share": 0.0641,
+        "last3_country_share": 0.0905
+      },
+      "hb_vn_hcm_01": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.3782,
+        "holiday_accept_share": 0.6502,
+        "first3_country_share": 0.1228,
+        "last3_country_share": 0.119
+      },
+      "hb_vn_hcm_02": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.2825,
+        "holiday_accept_share": 0.1358,
+        "first3_country_share": 0.0869,
+        "last3_country_share": 0.1227
+      },
+      "hb_vn_hcm_03": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.328,
+        "holiday_accept_share": 0.0861,
+        "first3_country_share": 0.1079,
+        "last3_country_share": 0.069
+      },
+      "hb_vn_hn_01": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.6098,
+        "holiday_accept_share": 0.487,
+        "first3_country_share": 0.1346,
+        "last3_country_share": 0.086
+      },
+      "hb_vn_hn_02": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.2853,
+        "holiday_accept_share": 0.4056,
+        "first3_country_share": 0.0857,
+        "last3_country_share": 0.1206
+      },
+      "hb_vn_hn_03": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.1759,
+        "holiday_accept_share": 0.2096,
+        "first3_country_share": 0.0756,
+        "last3_country_share": 0.0732
+      },
+      "hb_kr_sel_01": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.3415,
+        "holiday_accept_share": 0.5051,
+        "first3_country_share": 0.1027,
+        "last3_country_share": 0.1451
+      },
+      "hb_kr_sel_02": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.2851,
+        "holiday_accept_share": 0.093,
+        "first3_country_share": 0.1099,
+        "last3_country_share": 0.1065
+      },
+      "hb_kr_sel_03": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.1773,
+        "holiday_accept_share": 0.0629,
+        "first3_country_share": 0.1126,
+        "last3_country_share": 0.072
+      },
+      "hb_kr_sel_04": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.3157,
+        "holiday_accept_share": 0.4447,
+        "first3_country_share": 0.0628,
+        "last3_country_share": 0.0893
+      },
+      "hb_kr_pus_01": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.3712,
+        "holiday_accept_share": 0.6612,
+        "first3_country_share": 0.1149,
+        "last3_country_share": 0.1108
+      },
+      "hb_kr_pus_02": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.379,
+        "holiday_accept_share": 0.148,
+        "first3_country_share": 0.1256,
+        "last3_country_share": 0.0804
+      },
+      "hb_kr_pus_03": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.3307,
+        "holiday_accept_share": 0.1295,
+        "first3_country_share": 0.075,
+        "last3_country_share": 0.1054
+      },
+      "hb_kr_cju_01": {
+        "trajectory": "growing",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.4457,
+        "holiday_accept_share": 0.5461,
+        "first3_country_share": 0.0977,
+        "last3_country_share": 0.1383
+      },
+      "hb_kr_cju_02": {
+        "trajectory": "declining",
+        "holiday_win_behavior": "holiday_win_down",
+        "normal_accept_share": 0.3249,
+        "holiday_accept_share": 0.1631,
+        "first3_country_share": 0.1213,
+        "last3_country_share": 0.077
+      },
+      "hb_kr_cju_03": {
+        "trajectory": "stable",
+        "holiday_win_behavior": "holiday_win_up",
+        "normal_accept_share": 0.3154,
+        "holiday_accept_share": 0.3745,
+        "first3_country_share": 0.0775,
+        "last3_country_share": 0.0751
+      }
+    }
+  },
+  "self_audit_passed": true,
+  "self_audit_errors": []
+}
