@@ -1,0 +1,6173 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "scripts/generate_ga4_data.py",
+  "scope": "STEP 03 ONLY (GA4 Raw Events + observation_windows Mock Metadata + Class B GA4 Fault Fixtures)",
+  "seeds": {
+    "ga4_seed": 20250903,
+    "quality_test_seed": 20250904
+  },
+  "runtime_seconds": 12.17,
+  "output_files": {
+    "ga4_raw_events_jsonl": {
+      "path": "mvp-step02-03-input-data/d03_ga4_dataset/ga4_raw_events.jsonl",
+      "bytes": 157845459,
+      "rows": 181922,
+      "sha256": "68d7d479c2043ec8cc1bdd14db100006a7ee2d2f93baa977c12a2abf69a5260a"
+    },
+    "ga4_raw_events_csv": {
+      "path": "mvp-step02-03-input-data/d03_ga4_dataset/ga4_raw_events.csv",
+      "bytes": 94460264,
+      "rows": 181922,
+      "sha256": "022179b9d5499c9e0f636194592cf4d3d359c07a1e9cb6bc45810cb89f9e59ff"
+    },
+    "observation_windows_requests": {
+      "path": "mvp-step02-03-input-data/d03_ga4_dataset/observation_windows_requests.jsonl",
+      "bytes": 1230502,
+      "rows": 13948,
+      "sha256": "3dee66a684a50085aff6531ae464f0715af58baa37f3b91379668c460e553f3c"
+    },
+    "observation_windows_bids": {
+      "path": "mvp-step02-03-input-data/d03_ga4_dataset/observation_windows_bids.jsonl",
+      "bytes": 5046452,
+      "rows": 34800,
+      "sha256": "96a054c7816ae3e9901e1d628805a5e59018ab34f241259b47fa39d663738e6c"
+    },
+    "ga4_quality_test_events_jsonl": {
+      "path": "mvp-step02-03-input-data/quality_test_cases/ga4_quality_test_events.jsonl",
+      "bytes": 33112,
+      "rows": 33,
+      "sha256": "6dd3688298f239c8550f610afe14c02e8f312d1b30212fb8ee0e6e3fdfb3740d"
+    },
+    "ga4_quality_test_events_csv": {
+      "path": "mvp-step02-03-input-data/quality_test_cases/ga4_quality_test_events.csv",
+      "bytes": 18244,
+      "rows": 33,
+      "sha256": "632936f77dc72865cb2a98606d401bf7471553e870b2c69025b21d550f71baf2"
+    },
+    "observation_windows_quality_test": {
+      "path": "mvp-step02-03-input-data/quality_test_cases/observation_windows_quality_test.jsonl",
+      "bytes": 114,
+      "rows": 1,
+      "sha256": "9cf781e2d07852ff24a079a238eb6c7c8b9cd341baa4904468d9ea7f3ee707be"
+    }
+  },
+  "audit_summary": {
+    "clean_event_count": 181922,
+    "jsonl_csv_parity_verified": true,
+    "ga4_causal_01_post_award_violations": 0,
+    "ga4_pos_01_causal_count_or_pos_violations": 0,
+    "class_b_ga4_row_count": 33,
+    "class_b_obs_window_row_count": 1,
+    "class_b_jsonl_csv_parity_verified": true,
+    "tracking_group_counts": {
+      "G01": 31990,
+      "G02": 31990,
+      "G03": 10912,
+      "G04": 2711,
+      "G05": 25861,
+      "G06": 8626,
+      "G07": 17742,
+      "G08": 4732,
+      "G09": 4271,
+      "G10": 4468,
+      "G11": 9178,
+      "G12": 1384,
+      "G13": 12047,
+      "SUP": 48000
+    },
+    "event_name_counts": {
+      "explore_stay_active_time_summary": 12047,
+      "explore_stay_description_engage": 8626,
+      "explore_stay_gallery_open": 5479,
+      "explore_stay_gallery_tab_switch": 2843,
+      "explore_stay_map_interact": 4732,
+      "explore_stay_media_click": 12263,
+      "explore_stay_modal_close": 7227,
+      "explore_stay_modal_view": 12672,
+      "explore_stay_ota_compare_click": 4468,
+      "explore_stay_review_inspect": 4271,
+      "explore_stay_room_carousel_interact": 7697,
+      "explore_stay_scroll_summary": 10932,
+      "explore_stay_select_click": 5467,
+      "offer_browse_click": 13189,
+      "offer_card_impression": 31990,
+      "offer_card_ota_expand": 4065,
+      "offer_card_photo_slide": 10912,
+      "offer_card_select_click": 3711,
+      "offer_listing_view": 12055,
+      "offer_reject_attempt": 2472,
+      "offer_reject_confirm": 1384,
+      "offer_rejection_feedback_submit": 709,
+      "offer_room_option_switch": 2711
+    },
+    "month_counts_utc": {
+      "202509": 10384,
+      "202510": 12489,
+      "202511": 8163,
+      "202512": 14427,
+      "202601": 10423,
+      "202602": 16737,
+      "202603": 8048,
+      "202604": 11611,
+      "202605": 12654,
+      "202606": 12835,
+      "202607": 14562,
+      "202608": 16254,
+      "202609": 14518,
+      "202610": 11179,
+      "202611": 7638
+    },
+    "platform_counts": {
+      "ANDROID": 10516,
+      "IOS": 14580,
+      "WEB": 156826
+    },
+    "observation_windows_summary": {
+      "request_windows_total": 13948,
+      "request_source_complete_true": 10870,
+      "request_source_complete_false": 3078,
+      "bid_windows_total": 34800,
+      "bid_coverage_counts": {
+        "FULL": 24025,
+        "NOT_APPLICABLE": 7485,
+        "PARTIAL": 1527,
+        "UNKNOWN": 1763
+      },
+      "submitted_bids_total": 27315,
+      "unknown_plus_partial_share_of_submitted": 0.1204,
+      "full_coverage_zero_event_bids": 2634,
+      "full_coverage_zero_event_share": 0.1096
+    },
+    "class_a_ga4_counts": {
+      "historical_room_option_v1_bids": 24,
+      "historical_room_option_v2_bids": 24,
+      "historical_room_option_v1_events": 64,
+      "cumulative_checkpoint_sessions": 320
+    },
+    "diversity_floors_audit": {
+      "unqualified_impressions_min": {
+        "actual": 1472,
+        "min": 500,
+        "pass": true
+      },
+      "position_shift_across_impressions_min": {
+        "actual": 4862,
+        "min": 800,
+        "pass": true
+      },
+      "photo_slide_return_to_previous_min": {
+        "actual": 1635,
+        "min": 400,
+        "pass": true
+      },
+      "room_switch_return_to_prior_min": {
+        "actual": 632,
+        "min": 300,
+        "pass": true
+      },
+      "browse_click_without_modal_view_min": {
+        "actual": 517,
+        "min": 250,
+        "pass": true
+      },
+      "direct_select_without_impression_min": {
+        "actual": 518,
+        "min": 250,
+        "pass": true
+      },
+      "media_click_without_gallery_open_min": {
+        "actual": 1596,
+        "min": 400,
+        "pass": true
+      },
+      "video_media_clicks_min": {
+        "actual": 2048,
+        "min": 300,
+        "pass": true
+      },
+      "select_retry_valid_min": {
+        "actual": 273,
+        "min": 150,
+        "pass": true
+      },
+      "selected_without_award_min": {
+        "actual": 766,
+        "min": 350,
+        "pass": true
+      },
+      "reject_attempt_without_confirm_min": {
+        "actual": 1088,
+        "min": 300,
+        "pass": true
+      },
+      "reject_confirm_with_feedback_min": {
+        "actual": 709,
+        "min": 250,
+        "pass": true
+      },
+      "multi_session_revisit_bids_min": {
+        "actual": 1345,
+        "min": 600,
+        "pass": true
+      },
+      "missing_active_time_summary_sessions_min": {
+        "actual": 971,
+        "min": 400,
+        "pass": true
+      },
+      "cumulative_checkpoint_sessions_min": {
+        "actual": 320,
+        "min": 60,
+        "pass": true
+      }
+    },
+    "section4_behavior_audit": {
+      "high_impression_loses_min": {
+        "actual": 2604,
+        "min": 200,
+        "pass": true
+      },
+      "long_dwell_loses_min": {
+        "actual": 1989,
+        "min": 200,
+        "pass": true
+      },
+      "low_interaction_wins_min": {
+        "actual": 1538,
+        "min": 200,
+        "pass": true
+      },
+      "direct_select_wins_min": {
+        "actual": 2349,
+        "min": 150,
+        "pass": true
+      },
+      "ota_compare_click_on_winners_min": {
+        "actual": 1995,
+        "min": 300,
+        "pass": true
+      },
+      "ota_compare_click_on_losers_min": {
+        "actual": 1918,
+        "min": 300,
+        "pass": true
+      },
+      "map_interact_on_winners_min": {
+        "actual": 2136,
+        "min": 300,
+        "pass": true
+      },
+      "map_interact_on_losers_min": {
+        "actual": 1914,
+        "min": 300,
+        "pass": true
+      },
+      "review_inspect_on_winners_min": {
+        "actual": 2037,
+        "min": 300,
+        "pass": true
+      },
+      "review_inspect_on_losers_min": {
+        "actual": 1704,
+        "min": 300,
+        "pass": true
+      },
+      "selected_without_award_min": {
+        "actual": 766,
+        "min": 350,
+        "pass": true
+      },
+      "multi_offer_no_winner_high_interaction_min": {
+        "actual": 914,
+        "min": 200,
+        "pass": true
+      },
+      "multi_offer_no_winner_zero_or_low_interaction_min": {
+        "actual": 1031,
+        "min": 200,
+        "pass": true
+      }
+    },
+    "section4_loss_to_other_strict_subset": {
+      "high_impression_loses_lto": 1768,
+      "long_dwell_loses_lto": 1411,
+      "ota_compare_click_on_losers_lto": 1332,
+      "map_interact_on_losers_lto": 1329,
+      "review_inspect_on_losers_lto": 1178
+    }
+  },
+  "class_a_ga4_registry": {
+    "historical_room_option": [
+      {
+        "bid_id": "bid_202509_kr_00650",
+        "request_id": "req_202509_kr_00274",
+        "superseded_at": "2025-09-20T20:35:38Z",
+        "v1_room_option_ids": [
+          "bro_202509_kr_00650_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202509_kr_00650_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202509_0007154",
+          "evt_202509_0007155"
+        ],
+        "v2_event_uids": [
+          "evt_202509_0007158",
+          "evt_202509_0007160",
+          "evt_202509_0007162",
+          "evt_202509_0007163",
+          "evt_202509_0007167"
+        ]
+      },
+      {
+        "bid_id": "bid_202510_vn_00515",
+        "request_id": "req_202510_vn_00219",
+        "superseded_at": "2025-10-19T14:16:13Z",
+        "v1_room_option_ids": [
+          "bro_202510_vn_00515_v1_1",
+          "bro_202510_vn_00515_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202510_vn_00515_v2_1",
+          "bro_202510_vn_00515_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202510_0008111",
+          "evt_202510_0008112",
+          "evt_202510_0008113"
+        ],
+        "v2_event_uids": [
+          "evt_202510_0008126",
+          "evt_202510_0008127",
+          "evt_202510_0008128",
+          "evt_202510_0008129",
+          "evt_202510_0008130",
+          "evt_202510_0008131"
+        ]
+      },
+      {
+        "bid_id": "bid_202511_kr_00436",
+        "request_id": "req_202511_kr_00175",
+        "superseded_at": "2025-11-16T13:20:12Z",
+        "v1_room_option_ids": [
+          "bro_202511_kr_00436_v1_1",
+          "bro_202511_kr_00436_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202511_kr_00436_v2_1",
+          "bro_202511_kr_00436_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202511_0004390",
+          "evt_202511_0004391",
+          "evt_202511_0004392"
+        ],
+        "v2_event_uids": [
+          "evt_202511_0004405",
+          "evt_202511_0004406",
+          "evt_202511_0004407",
+          "evt_202511_0004408",
+          "evt_202511_0004409"
+        ]
+      },
+      {
+        "bid_id": "bid_202512_kr_00992",
+        "request_id": "req_202512_kr_00382",
+        "superseded_at": "2025-12-25T04:52:33Z",
+        "v1_room_option_ids": [
+          "bro_202512_kr_00992_v1_1",
+          "bro_202512_kr_00992_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202512_kr_00992_v2_1",
+          "bro_202512_kr_00992_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202512_0010283",
+          "evt_202512_0010284",
+          "evt_202512_0010285"
+        ],
+        "v2_event_uids": [
+          "evt_202512_0010289",
+          "evt_202512_0010290",
+          "evt_202512_0010291",
+          "evt_202512_0010292",
+          "evt_202512_0010293"
+        ]
+      },
+      {
+        "bid_id": "bid_202601_kr_00104",
+        "request_id": "req_202601_kr_00039",
+        "superseded_at": "2026-01-03T00:33:43Z",
+        "v1_room_option_ids": [
+          "bro_202601_kr_00104_v1_1",
+          "bro_202601_kr_00104_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202601_kr_00104_v2_1",
+          "bro_202601_kr_00104_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202601_0001057",
+          "evt_202601_0001060",
+          "evt_202601_0001061"
+        ],
+        "v2_event_uids": [
+          "evt_202601_0001067",
+          "evt_202601_0001069",
+          "evt_202601_0001070",
+          "evt_202601_0001071",
+          "evt_202601_0001073",
+          "evt_202601_0001074",
+          "evt_202601_0001076"
+        ]
+      },
+      {
+        "bid_id": "bid_202601_kr_00872",
+        "request_id": "req_202601_kr_00331",
+        "superseded_at": "2026-01-26T10:37:36Z",
+        "v1_room_option_ids": [
+          "bro_202601_kr_00872_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202601_kr_00872_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202601_0008833",
+          "evt_202601_0008834"
+        ],
+        "v2_event_uids": [
+          "evt_202601_0008839",
+          "evt_202601_0008840",
+          "evt_202601_0008841",
+          "evt_202601_0008842"
+        ]
+      },
+      {
+        "bid_id": "bid_202602_kr_00432",
+        "request_id": "req_202602_kr_00166",
+        "superseded_at": "2026-02-10T14:56:29Z",
+        "v1_room_option_ids": [
+          "bro_202602_kr_00432_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202602_kr_00432_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202602_0004274",
+          "evt_202602_0004275"
+        ],
+        "v2_event_uids": [
+          "evt_202602_0004278",
+          "evt_202602_0004279",
+          "evt_202602_0004280",
+          "evt_202602_0004281",
+          "evt_202602_0004282"
+        ]
+      },
+      {
+        "bid_id": "bid_202602_kr_00821",
+        "request_id": "req_202602_kr_00308",
+        "superseded_at": "2026-02-16T07:39:07Z",
+        "v1_room_option_ids": [
+          "bro_202602_kr_00821_v1_1",
+          "bro_202602_kr_00821_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202602_kr_00821_v2_1",
+          "bro_202602_kr_00821_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202602_0008564",
+          "evt_202602_0008565",
+          "evt_202602_0008566"
+        ],
+        "v2_event_uids": [
+          "evt_202602_0008580",
+          "evt_202602_0008584",
+          "evt_202602_0008586",
+          "evt_202602_0008589",
+          "evt_202602_0008592"
+        ]
+      },
+      {
+        "bid_id": "bid_202602_kr_00937",
+        "request_id": "req_202602_kr_00347",
+        "superseded_at": "2026-02-18T01:07:51Z",
+        "v1_room_option_ids": [
+          "bro_202602_kr_00937_v1_1",
+          "bro_202602_kr_00937_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202602_kr_00937_v2_1",
+          "bro_202602_kr_00937_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202602_0009649",
+          "evt_202602_0009650",
+          "evt_202602_0009651"
+        ],
+        "v2_event_uids": [
+          "evt_202602_0009665",
+          "evt_202602_0009667",
+          "evt_202602_0009668",
+          "evt_202602_0009669",
+          "evt_202602_0009670"
+        ]
+      },
+      {
+        "bid_id": "bid_202602_vn_00943",
+        "request_id": "req_202602_vn_00368",
+        "superseded_at": "2026-02-18T07:13:26Z",
+        "v1_room_option_ids": [
+          "bro_202602_vn_00943_v1_1",
+          "bro_202602_vn_00943_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202602_vn_00943_v2_1",
+          "bro_202602_vn_00943_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202602_0009967",
+          "evt_202602_0009968",
+          "evt_202602_0009969"
+        ],
+        "v2_event_uids": [
+          "evt_202602_0009991",
+          "evt_202602_0009992",
+          "evt_202602_0009993",
+          "evt_202602_0009994"
+        ]
+      },
+      {
+        "bid_id": "bid_202602_vn_01117",
+        "request_id": "req_202602_vn_00442",
+        "superseded_at": "2026-02-20T11:42:55Z",
+        "v1_room_option_ids": [
+          "bro_202602_vn_01117_v1_1",
+          "bro_202602_vn_01117_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202602_vn_01117_v2_1",
+          "bro_202602_vn_01117_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202602_0011901",
+          "evt_202602_0011902",
+          "evt_202602_0011903"
+        ],
+        "v2_event_uids": [
+          "evt_202602_0011924",
+          "evt_202602_0011925",
+          "evt_202602_0011927",
+          "evt_202602_0011932",
+          "evt_202602_0011938",
+          "evt_202602_0011942",
+          "evt_202602_0011943"
+        ]
+      },
+      {
+        "bid_id": "bid_202603_kr_00188",
+        "request_id": "req_202603_kr_00068",
+        "superseded_at": "2026-03-06T12:46:46Z",
+        "v1_room_option_ids": [
+          "bro_202603_kr_00188_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202603_kr_00188_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202603_0001357",
+          "evt_202603_0001358"
+        ],
+        "v2_event_uids": [
+          "evt_202603_0001371",
+          "evt_202603_0001375",
+          "evt_202603_0001378",
+          "evt_202603_0001382",
+          "evt_202603_0001386"
+        ]
+      },
+      {
+        "bid_id": "bid_202603_vn_00329",
+        "request_id": "req_202603_vn_00128",
+        "superseded_at": "2026-03-12T05:02:01Z",
+        "v1_room_option_ids": [
+          "bro_202603_vn_00329_v1_1",
+          "bro_202603_vn_00329_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202603_vn_00329_v2_1",
+          "bro_202603_vn_00329_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202603_0003031",
+          "evt_202603_0003032",
+          "evt_202603_0003033"
+        ],
+        "v2_event_uids": [
+          "evt_202603_0003038",
+          "evt_202603_0003039",
+          "evt_202603_0003040",
+          "evt_202603_0003041",
+          "evt_202603_0003042"
+        ]
+      },
+      {
+        "bid_id": "bid_202604_vn_00241",
+        "request_id": "req_202604_vn_00094",
+        "superseded_at": "2026-04-07T09:57:08Z",
+        "v1_room_option_ids": [
+          "bro_202604_vn_00241_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202604_vn_00241_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202604_0002464",
+          "evt_202604_0002465"
+        ],
+        "v2_event_uids": [
+          "evt_202604_0002470",
+          "evt_202604_0002471",
+          "evt_202604_0002472",
+          "evt_202604_0002473"
+        ]
+      },
+      {
+        "bid_id": "bid_202604_vn_00554",
+        "request_id": "req_202604_vn_00219",
+        "superseded_at": "2026-04-16T02:27:31Z",
+        "v1_room_option_ids": [
+          "bro_202604_vn_00554_v1_1",
+          "bro_202604_vn_00554_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202604_vn_00554_v2_1",
+          "bro_202604_vn_00554_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202604_0005740",
+          "evt_202604_0005741",
+          "evt_202604_0005742"
+        ],
+        "v2_event_uids": [
+          "evt_202604_0005763",
+          "evt_202604_0005764",
+          "evt_202604_0005765",
+          "evt_202604_0005766",
+          "evt_202604_0005767",
+          "evt_202604_0005771",
+          "evt_202604_0005776"
+        ]
+      },
+      {
+        "bid_id": "bid_202606_vn_00296",
+        "request_id": "req_202606_vn_00121",
+        "superseded_at": "2026-06-08T04:31:04Z",
+        "v1_room_option_ids": [
+          "bro_202606_vn_00296_v1_1",
+          "bro_202606_vn_00296_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202606_vn_00296_v2_1",
+          "bro_202606_vn_00296_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202606_0002917",
+          "evt_202606_0002918",
+          "evt_202606_0002919"
+        ],
+        "v2_event_uids": [
+          "evt_202606_0002934",
+          "evt_202606_0002935",
+          "evt_202606_0002936"
+        ]
+      },
+      {
+        "bid_id": "bid_202607_kr_00275",
+        "request_id": "req_202607_kr_00112",
+        "superseded_at": "2026-07-09T11:38:52Z",
+        "v1_room_option_ids": [
+          "bro_202607_kr_00275_v1_1",
+          "bro_202607_kr_00275_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202607_kr_00275_v2_1",
+          "bro_202607_kr_00275_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202607_0003121",
+          "evt_202607_0003122",
+          "evt_202607_0003123"
+        ],
+        "v2_event_uids": [
+          "evt_202607_0003129",
+          "evt_202607_0003130",
+          "evt_202607_0003132",
+          "evt_202607_0003134",
+          "evt_202607_0003135"
+        ]
+      },
+      {
+        "bid_id": "bid_202607_vn_00941",
+        "request_id": "req_202607_vn_00373",
+        "superseded_at": "2026-07-20T01:19:13Z",
+        "v1_room_option_ids": [
+          "bro_202607_vn_00941_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202607_vn_00941_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202607_0008399",
+          "evt_202607_0008400"
+        ],
+        "v2_event_uids": [
+          "evt_202607_0008405",
+          "evt_202607_0008406",
+          "evt_202607_0008407",
+          "evt_202607_0008408",
+          "evt_202607_0008409"
+        ]
+      },
+      {
+        "bid_id": "bid_202608_kr_00393",
+        "request_id": "req_202608_kr_00170",
+        "superseded_at": "2026-08-09T12:02:29Z",
+        "v1_room_option_ids": [
+          "bro_202608_kr_00393_v1_1",
+          "bro_202608_kr_00393_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202608_kr_00393_v2_1",
+          "bro_202608_kr_00393_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202608_0004747",
+          "evt_202608_0004748",
+          "evt_202608_0004749"
+        ],
+        "v2_event_uids": [
+          "evt_202608_0004765",
+          "evt_202608_0004767",
+          "evt_202608_0004768",
+          "evt_202608_0004769",
+          "evt_202608_0004770",
+          "evt_202608_0004771",
+          "evt_202608_0004772",
+          "evt_202608_0004773"
+        ]
+      },
+      {
+        "bid_id": "bid_202608_vn_00983",
+        "request_id": "req_202608_vn_00398",
+        "superseded_at": "2026-08-19T15:49:52Z",
+        "v1_room_option_ids": [
+          "bro_202608_vn_00983_v1_1",
+          "bro_202608_vn_00983_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202608_vn_00983_v2_1",
+          "bro_202608_vn_00983_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202608_0009936",
+          "evt_202608_0009937",
+          "evt_202608_0009938"
+        ],
+        "v2_event_uids": [
+          "evt_202608_0009958",
+          "evt_202608_0009959",
+          "evt_202608_0009967"
+        ]
+      },
+      {
+        "bid_id": "bid_202608_vn_01569",
+        "request_id": "req_202608_vn_00641",
+        "superseded_at": "2026-08-30T17:08:39Z",
+        "v1_room_option_ids": [
+          "bro_202608_vn_01569_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202608_vn_01569_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202608_0015835",
+          "evt_202608_0015836"
+        ],
+        "v2_event_uids": [
+          "evt_202608_0015850",
+          "evt_202608_0015853"
+        ]
+      },
+      {
+        "bid_id": "bid_202610_vn_00579",
+        "request_id": "req_202610_vn_00243",
+        "superseded_at": "2026-10-21T14:12:39Z",
+        "v1_room_option_ids": [
+          "bro_202610_vn_00579_v1_1"
+        ],
+        "v2_room_option_ids": [
+          "bro_202610_vn_00579_v2_1"
+        ],
+        "v1_event_count": 2,
+        "v1_event_uids": [
+          "evt_202610_0007616",
+          "evt_202610_0007617"
+        ],
+        "v2_event_uids": [
+          "evt_202610_0007642",
+          "evt_202610_0007643"
+        ]
+      },
+      {
+        "bid_id": "bid_202610_kr_00855",
+        "request_id": "req_202610_kr_00362",
+        "superseded_at": "2026-10-22T02:45:13Z",
+        "v1_room_option_ids": [
+          "bro_202610_kr_00855_v1_1",
+          "bro_202610_kr_00855_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202610_kr_00855_v2_1",
+          "bro_202610_kr_00855_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202610_0007707",
+          "evt_202610_0007708",
+          "evt_202610_0007709"
+        ],
+        "v2_event_uids": [
+          "evt_202610_0007712",
+          "evt_202610_0007713",
+          "evt_202610_0007714",
+          "evt_202610_0007715",
+          "evt_202610_0007717"
+        ]
+      },
+      {
+        "bid_id": "bid_202611_vn_00595",
+        "request_id": "req_202611_vn_00259",
+        "superseded_at": "2026-11-28T08:30:16Z",
+        "v1_room_option_ids": [
+          "bro_202611_vn_00595_v1_1",
+          "bro_202611_vn_00595_v1_2"
+        ],
+        "v2_room_option_ids": [
+          "bro_202611_vn_00595_v2_1",
+          "bro_202611_vn_00595_v2_2"
+        ],
+        "v1_event_count": 3,
+        "v1_event_uids": [
+          "evt_202611_0006439",
+          "evt_202611_0006440",
+          "evt_202611_0006441"
+        ],
+        "v2_event_uids": [
+          "evt_202611_0006464",
+          "evt_202611_0006465",
+          "evt_202611_0006466"
+        ]
+      }
+    ],
+    "cumulative_checkpoint": [
+      {
+        "view_session_id": "vs_202509_kr_00009_2",
+        "bid_id": "bid_202509_kr_00009",
+        "request_id": "req_202509_kr_00004",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          41153,
+          82306,
+          123459,
+          164612
+        ],
+        "event_uids": [
+          "evt_202509_0000317",
+          "evt_202509_0000318",
+          "evt_202509_0000319",
+          "evt_202509_0000320"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00241_1",
+        "bid_id": "bid_202509_kr_00241",
+        "request_id": "req_202509_kr_00097",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          48317,
+          96634,
+          144952
+        ],
+        "event_uids": [
+          "evt_202509_0003224",
+          "evt_202509_0003225",
+          "evt_202509_0003226"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00294_1",
+        "bid_id": "bid_202509_kr_00294",
+        "request_id": "req_202509_kr_00119",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22862,
+          45724,
+          68586,
+          91449
+        ],
+        "event_uids": [
+          "evt_202509_0003708",
+          "evt_202509_0003709",
+          "evt_202509_0003710",
+          "evt_202509_0003711"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00357_2",
+        "bid_id": "bid_202509_kr_00357",
+        "request_id": "req_202509_kr_00148",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24371,
+          48742,
+          73113
+        ],
+        "event_uids": [
+          "evt_202509_0004338",
+          "evt_202509_0004339",
+          "evt_202509_0004340"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00409_2",
+        "bid_id": "bid_202509_kr_00409",
+        "request_id": "req_202509_kr_00171",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          23987,
+          47975,
+          71963
+        ],
+        "event_uids": [
+          "evt_202509_0004762",
+          "evt_202509_0004763",
+          "evt_202509_0004764"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00435_2",
+        "bid_id": "bid_202509_kr_00435",
+        "request_id": "req_202509_kr_00180",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30689,
+          61379,
+          92069
+        ],
+        "event_uids": [
+          "evt_202509_0004964",
+          "evt_202509_0004965",
+          "evt_202509_0004966"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00456_2",
+        "bid_id": "bid_202509_kr_00456",
+        "request_id": "req_202509_kr_00191",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          29770,
+          59541
+        ],
+        "event_uids": [
+          "evt_202509_0005277",
+          "evt_202509_0005278"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00494_1",
+        "bid_id": "bid_202509_kr_00494",
+        "request_id": "req_202509_kr_00204",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          59295,
+          118591
+        ],
+        "event_uids": [
+          "evt_202509_0005591",
+          "evt_202509_0005592"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00560_1",
+        "bid_id": "bid_202509_kr_00560",
+        "request_id": "req_202509_kr_00233",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          72034,
+          144068
+        ],
+        "event_uids": [
+          "evt_202509_0006245",
+          "evt_202509_0006246"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00681_1",
+        "bid_id": "bid_202509_kr_00681",
+        "request_id": "req_202509_kr_00284",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          29280,
+          58560
+        ],
+        "event_uids": [
+          "evt_202509_0007381",
+          "evt_202509_0007382"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00713_2",
+        "bid_id": "bid_202509_kr_00713",
+        "request_id": "req_202509_kr_00295",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          28397,
+          56795,
+          85192,
+          113590
+        ],
+        "event_uids": [
+          "evt_202509_0007645",
+          "evt_202509_0007646",
+          "evt_202509_0007647",
+          "evt_202509_0007648"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00737_1",
+        "bid_id": "bid_202509_kr_00737",
+        "request_id": "req_202509_kr_00305",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39226,
+          78453
+        ],
+        "event_uids": [
+          "evt_202509_0007770",
+          "evt_202509_0007771"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00757_1",
+        "bid_id": "bid_202509_kr_00757",
+        "request_id": "req_202509_kr_00313",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24397,
+          48794,
+          73191,
+          97589
+        ],
+        "event_uids": [
+          "evt_202509_0007988",
+          "evt_202509_0007989",
+          "evt_202509_0007990",
+          "evt_202509_0007991"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00766_2",
+        "bid_id": "bid_202509_kr_00766",
+        "request_id": "req_202509_kr_00317",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24187,
+          48374,
+          72561,
+          96749
+        ],
+        "event_uids": [
+          "evt_202509_0008116",
+          "evt_202509_0008117",
+          "evt_202509_0008118",
+          "evt_202509_0008119"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00771_2",
+        "bid_id": "bid_202509_kr_00771",
+        "request_id": "req_202509_kr_00320",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          36354,
+          72709
+        ],
+        "event_uids": [
+          "evt_202509_0008207",
+          "evt_202509_0008208"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00822_2",
+        "bid_id": "bid_202509_kr_00822",
+        "request_id": "req_202509_kr_00342",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          36009,
+          72018,
+          108028
+        ],
+        "event_uids": [
+          "evt_202509_0008646",
+          "evt_202509_0008647",
+          "evt_202509_0008648"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00845_1",
+        "bid_id": "bid_202509_kr_00845",
+        "request_id": "req_202509_kr_00351",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          46237,
+          92475
+        ],
+        "event_uids": [
+          "evt_202509_0008849",
+          "evt_202509_0008850"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00909_1",
+        "bid_id": "bid_202509_kr_00909",
+        "request_id": "req_202509_kr_00374",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          14490,
+          28980,
+          43470,
+          57960
+        ],
+        "event_uids": [
+          "evt_202509_0009571",
+          "evt_202509_0009572",
+          "evt_202509_0009573",
+          "evt_202509_0009574"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00915_2",
+        "bid_id": "bid_202509_kr_00915",
+        "request_id": "req_202509_kr_00376",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21447,
+          42895,
+          64343,
+          85791
+        ],
+        "event_uids": [
+          "evt_202509_0009652",
+          "evt_202509_0009654",
+          "evt_202509_0009655",
+          "evt_202509_0009656"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00916_2",
+        "bid_id": "bid_202509_kr_00916",
+        "request_id": "req_202509_kr_00376",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          22867,
+          45734
+        ],
+        "event_uids": [
+          "evt_202509_0009650",
+          "evt_202509_0009651"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_kr_00919_2",
+        "bid_id": "bid_202509_kr_00919",
+        "request_id": "req_202509_kr_00378",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          68440,
+          136881
+        ],
+        "event_uids": [
+          "evt_202509_0009750",
+          "evt_202509_0009751"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00050_1",
+        "bid_id": "bid_202509_vn_00050",
+        "request_id": "req_202509_vn_00021",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36994,
+          73989,
+          110983,
+          147978
+        ],
+        "event_uids": [
+          "evt_202509_0000398",
+          "evt_202509_0000399",
+          "evt_202509_0000400",
+          "evt_202509_0000401"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00051_2",
+        "bid_id": "bid_202509_vn_00051",
+        "request_id": "req_202509_vn_00021",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          51774,
+          103549
+        ],
+        "event_uids": [
+          "evt_202509_0000413",
+          "evt_202509_0000415"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00086_2",
+        "bid_id": "bid_202509_vn_00086",
+        "request_id": "req_202509_vn_00035",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23220,
+          46441,
+          69661,
+          92882
+        ],
+        "event_uids": [
+          "evt_202509_0000692",
+          "evt_202509_0000693",
+          "evt_202509_0000694",
+          "evt_202509_0000695"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00096_1",
+        "bid_id": "bid_202509_vn_00096",
+        "request_id": "req_202509_vn_00039",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30788,
+          61576,
+          92364
+        ],
+        "event_uids": [
+          "evt_202509_0000857",
+          "evt_202509_0000858",
+          "evt_202509_0000859"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00127_1",
+        "bid_id": "bid_202509_vn_00127",
+        "request_id": "req_202509_vn_00053",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21015,
+          42031,
+          63047,
+          84063
+        ],
+        "event_uids": [
+          "evt_202509_0001244",
+          "evt_202509_0001245",
+          "evt_202509_0001246",
+          "evt_202509_0001247"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00150_1",
+        "bid_id": "bid_202509_vn_00150",
+        "request_id": "req_202509_vn_00063",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          84349,
+          168698
+        ],
+        "event_uids": [
+          "evt_202509_0001524",
+          "evt_202509_0001525"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00171_1",
+        "bid_id": "bid_202509_vn_00171",
+        "request_id": "req_202509_vn_00073",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23906,
+          47813,
+          71719,
+          95626
+        ],
+        "event_uids": [
+          "evt_202509_0001786",
+          "evt_202509_0001787",
+          "evt_202509_0001789",
+          "evt_202509_0001791"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00178_1",
+        "bid_id": "bid_202509_vn_00178",
+        "request_id": "req_202509_vn_00076",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          32614,
+          65229
+        ],
+        "event_uids": [
+          "evt_202509_0001866",
+          "evt_202509_0001867"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00197_2",
+        "bid_id": "bid_202509_vn_00197",
+        "request_id": "req_202509_vn_00085",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          38189,
+          76379,
+          114569
+        ],
+        "event_uids": [
+          "evt_202509_0002017",
+          "evt_202509_0002018",
+          "evt_202509_0002019"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00252_1",
+        "bid_id": "bid_202509_vn_00252",
+        "request_id": "req_202509_vn_00107",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          58131,
+          116263,
+          174395
+        ],
+        "event_uids": [
+          "evt_202509_0002584",
+          "evt_202509_0002585",
+          "evt_202509_0002586"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00341_1",
+        "bid_id": "bid_202509_vn_00341",
+        "request_id": "req_202509_vn_00144",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          24503,
+          49006
+        ],
+        "event_uids": [
+          "evt_202509_0003453",
+          "evt_202509_0003454"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00364_1",
+        "bid_id": "bid_202509_vn_00364",
+        "request_id": "req_202509_vn_00154",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          23766,
+          47533
+        ],
+        "event_uids": [
+          "evt_202509_0003653",
+          "evt_202509_0003654"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00381_1",
+        "bid_id": "bid_202509_vn_00381",
+        "request_id": "req_202509_vn_00160",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          37255,
+          74511,
+          111767
+        ],
+        "event_uids": [
+          "evt_202509_0003848",
+          "evt_202509_0003849",
+          "evt_202509_0003850"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00392_1",
+        "bid_id": "bid_202509_vn_00392",
+        "request_id": "req_202509_vn_00165",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          25054,
+          50108,
+          75162,
+          100216
+        ],
+        "event_uids": [
+          "evt_202509_0003965",
+          "evt_202509_0003966",
+          "evt_202509_0003967",
+          "evt_202509_0003968"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00399_1",
+        "bid_id": "bid_202509_vn_00399",
+        "request_id": "req_202509_vn_00168",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          22651,
+          45303
+        ],
+        "event_uids": [
+          "evt_202509_0004016",
+          "evt_202509_0004017"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00446_2",
+        "bid_id": "bid_202509_vn_00446",
+        "request_id": "req_202509_vn_00186",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          37050,
+          74101
+        ],
+        "event_uids": [
+          "evt_202509_0004809",
+          "evt_202509_0004810"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00473_1",
+        "bid_id": "bid_202509_vn_00473",
+        "request_id": "req_202509_vn_00198",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22615,
+          45230,
+          67845,
+          90460
+        ],
+        "event_uids": [
+          "evt_202509_0005012",
+          "evt_202509_0005013",
+          "evt_202509_0005014",
+          "evt_202509_0005015"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00491_1",
+        "bid_id": "bid_202509_vn_00491",
+        "request_id": "req_202509_vn_00205",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          54291,
+          108583,
+          162875
+        ],
+        "event_uids": [
+          "evt_202509_0005179",
+          "evt_202509_0005180",
+          "evt_202509_0005181"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00513_2",
+        "bid_id": "bid_202509_vn_00513",
+        "request_id": "req_202509_vn_00213",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35532,
+          71065
+        ],
+        "event_uids": [
+          "evt_202509_0005379",
+          "evt_202509_0005380"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00592_1",
+        "bid_id": "bid_202509_vn_00592",
+        "request_id": "req_202509_vn_00245",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          39570,
+          79141,
+          118711,
+          158282
+        ],
+        "event_uids": [
+          "evt_202509_0006329",
+          "evt_202509_0006330",
+          "evt_202509_0006331",
+          "evt_202509_0006332"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00643_2",
+        "bid_id": "bid_202509_vn_00643",
+        "request_id": "req_202509_vn_00266",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30749,
+          61499
+        ],
+        "event_uids": [
+          "evt_202509_0006771",
+          "evt_202509_0006772"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00762_1",
+        "bid_id": "bid_202509_vn_00762",
+        "request_id": "req_202509_vn_00321",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          15312,
+          30625,
+          45938,
+          61251
+        ],
+        "event_uids": [
+          "evt_202509_0008546",
+          "evt_202509_0008547",
+          "evt_202509_0008548",
+          "evt_202509_0008549"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00765_2",
+        "bid_id": "bid_202509_vn_00765",
+        "request_id": "req_202509_vn_00322",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          26275,
+          52551
+        ],
+        "event_uids": [
+          "evt_202509_0008582",
+          "evt_202509_0008583"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00772_1",
+        "bid_id": "bid_202509_vn_00772",
+        "request_id": "req_202509_vn_00325",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          17126,
+          34252,
+          51378
+        ],
+        "event_uids": [
+          "evt_202509_0008772",
+          "evt_202509_0008773",
+          "evt_202509_0008774"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00797_2",
+        "bid_id": "bid_202509_vn_00797",
+        "request_id": "req_202509_vn_00335",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          33348,
+          66696
+        ],
+        "event_uids": [
+          "evt_202509_0008998",
+          "evt_202509_0008999"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00811_1",
+        "bid_id": "bid_202509_vn_00811",
+        "request_id": "req_202509_vn_00343",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39777,
+          79555
+        ],
+        "event_uids": [
+          "evt_202509_0009257",
+          "evt_202509_0009258"
+        ]
+      },
+      {
+        "view_session_id": "vs_202509_vn_00862_2",
+        "bid_id": "bid_202509_vn_00862",
+        "request_id": "req_202509_vn_00370",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30401,
+          60802,
+          91204
+        ],
+        "event_uids": [
+          "evt_202509_0010053",
+          "evt_202509_0010054",
+          "evt_202509_0010055"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00059_1",
+        "bid_id": "bid_202510_kr_00059",
+        "request_id": "req_202510_kr_00022",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17363,
+          34726,
+          52089,
+          69453
+        ],
+        "event_uids": [
+          "evt_202510_0000521",
+          "evt_202510_0000522",
+          "evt_202510_0000523",
+          "evt_202510_0000524"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00148_1",
+        "bid_id": "bid_202510_kr_00148",
+        "request_id": "req_202510_kr_00057",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          74932,
+          149865
+        ],
+        "event_uids": [
+          "evt_202510_0001204",
+          "evt_202510_0001205"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00167_2",
+        "bid_id": "bid_202510_kr_00167",
+        "request_id": "req_202510_kr_00064",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17888,
+          35776,
+          53664,
+          71553
+        ],
+        "event_uids": [
+          "evt_202510_0001320",
+          "evt_202510_0001321",
+          "evt_202510_0001322",
+          "evt_202510_0001323"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00181_1",
+        "bid_id": "bid_202510_kr_00181",
+        "request_id": "req_202510_kr_00069",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24367,
+          48735,
+          73103,
+          97471
+        ],
+        "event_uids": [
+          "evt_202510_0001395",
+          "evt_202510_0001396",
+          "evt_202510_0001397",
+          "evt_202510_0001398"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00210_2",
+        "bid_id": "bid_202510_kr_00210",
+        "request_id": "req_202510_kr_00080",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24435,
+          48870,
+          73305
+        ],
+        "event_uids": [
+          "evt_202510_0001615",
+          "evt_202510_0001617",
+          "evt_202510_0001619"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00234_1",
+        "bid_id": "bid_202510_kr_00234",
+        "request_id": "req_202510_kr_00088",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          64502,
+          129004
+        ],
+        "event_uids": [
+          "evt_202510_0001770",
+          "evt_202510_0001771"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00276_2",
+        "bid_id": "bid_202510_kr_00276",
+        "request_id": "req_202510_kr_00105",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          57889,
+          115779
+        ],
+        "event_uids": [
+          "evt_202510_0002070",
+          "evt_202510_0002071"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00305_2",
+        "bid_id": "bid_202510_kr_00305",
+        "request_id": "req_202510_kr_00116",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          45310,
+          90620,
+          135931
+        ],
+        "event_uids": [
+          "evt_202510_0002277",
+          "evt_202510_0002278",
+          "evt_202510_0002279"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00405_1",
+        "bid_id": "bid_202510_kr_00405",
+        "request_id": "req_202510_kr_00159",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21885,
+          43770,
+          65655
+        ],
+        "event_uids": [
+          "evt_202510_0002921",
+          "evt_202510_0002922",
+          "evt_202510_0002923"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00424_1",
+        "bid_id": "bid_202510_kr_00424",
+        "request_id": "req_202510_kr_00168",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30475,
+          60951,
+          91427
+        ],
+        "event_uids": [
+          "evt_202510_0003112",
+          "evt_202510_0003113",
+          "evt_202510_0003114"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00485_1",
+        "bid_id": "bid_202510_kr_00485",
+        "request_id": "req_202510_kr_00190",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          19525,
+          39050,
+          58575
+        ],
+        "event_uids": [
+          "evt_202510_0003434",
+          "evt_202510_0003435",
+          "evt_202510_0003436"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00495_1",
+        "bid_id": "bid_202510_kr_00495",
+        "request_id": "req_202510_kr_00195",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21099,
+          42199,
+          63298,
+          84398
+        ],
+        "event_uids": [
+          "evt_202510_0003545",
+          "evt_202510_0003546",
+          "evt_202510_0003547",
+          "evt_202510_0003548"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00518_1",
+        "bid_id": "bid_202510_kr_00518",
+        "request_id": "req_202510_kr_00205",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          83167,
+          166334
+        ],
+        "event_uids": [
+          "evt_202510_0003738",
+          "evt_202510_0003739"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00644_1",
+        "bid_id": "bid_202510_kr_00644",
+        "request_id": "req_202510_kr_00258",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          38971,
+          77942,
+          116913
+        ],
+        "event_uids": [
+          "evt_202510_0004673",
+          "evt_202510_0004674",
+          "evt_202510_0004675"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00654_1",
+        "bid_id": "bid_202510_kr_00654",
+        "request_id": "req_202510_kr_00261",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19462,
+          38924,
+          58386,
+          77849
+        ],
+        "event_uids": [
+          "evt_202510_0004691",
+          "evt_202510_0004692",
+          "evt_202510_0004693",
+          "evt_202510_0004694"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00665_2",
+        "bid_id": "bid_202510_kr_00665",
+        "request_id": "req_202510_kr_00267",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          47765,
+          95530
+        ],
+        "event_uids": [
+          "evt_202510_0004852",
+          "evt_202510_0004853"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00708_1",
+        "bid_id": "bid_202510_kr_00708",
+        "request_id": "req_202510_kr_00283",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          59975,
+          119951
+        ],
+        "event_uids": [
+          "evt_202510_0005078",
+          "evt_202510_0005079"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00761_2",
+        "bid_id": "bid_202510_kr_00761",
+        "request_id": "req_202510_kr_00305",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          40307,
+          80614,
+          120921,
+          161229
+        ],
+        "event_uids": [
+          "evt_202510_0005627",
+          "evt_202510_0005628",
+          "evt_202510_0005629",
+          "evt_202510_0005630"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00797_2",
+        "bid_id": "bid_202510_kr_00797",
+        "request_id": "req_202510_kr_00318",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          32041,
+          64083,
+          96125,
+          128167
+        ],
+        "event_uids": [
+          "evt_202510_0005957",
+          "evt_202510_0005958",
+          "evt_202510_0005959",
+          "evt_202510_0005960"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00810_1",
+        "bid_id": "bid_202510_kr_00810",
+        "request_id": "req_202510_kr_00322",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23526,
+          47053,
+          70579,
+          94106
+        ],
+        "event_uids": [
+          "evt_202510_0006030",
+          "evt_202510_0006031",
+          "evt_202510_0006032",
+          "evt_202510_0006033"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_00918_1",
+        "bid_id": "bid_202510_kr_00918",
+        "request_id": "req_202510_kr_00367",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          58191,
+          116382
+        ],
+        "event_uids": [
+          "evt_202510_0006903",
+          "evt_202510_0006905"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01013_1",
+        "bid_id": "bid_202510_kr_01013",
+        "request_id": "req_202510_kr_00407",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21836,
+          43672,
+          65508,
+          87344
+        ],
+        "event_uids": [
+          "evt_202510_0007730",
+          "evt_202510_0007731",
+          "evt_202510_0007732",
+          "evt_202510_0007733"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01026_2",
+        "bid_id": "bid_202510_kr_01026",
+        "request_id": "req_202510_kr_00411",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          20286,
+          40572,
+          60858,
+          81144
+        ],
+        "event_uids": [
+          "evt_202510_0008010",
+          "evt_202510_0008011",
+          "evt_202510_0008012",
+          "evt_202510_0008013"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01053_1",
+        "bid_id": "bid_202510_kr_01053",
+        "request_id": "req_202510_kr_00419",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30060,
+          60121,
+          90182
+        ],
+        "event_uids": [
+          "evt_202510_0008281",
+          "evt_202510_0008282",
+          "evt_202510_0008283"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01106_1",
+        "bid_id": "bid_202510_kr_01106",
+        "request_id": "req_202510_kr_00443",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          33235,
+          66471
+        ],
+        "event_uids": [
+          "evt_202510_0008765",
+          "evt_202510_0008766"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01175_1",
+        "bid_id": "bid_202510_kr_01175",
+        "request_id": "req_202510_kr_00468",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          32562,
+          65125,
+          97688
+        ],
+        "event_uids": [
+          "evt_202510_0009133",
+          "evt_202510_0009134",
+          "evt_202510_0009135"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01220_2",
+        "bid_id": "bid_202510_kr_01220",
+        "request_id": "req_202510_kr_00487",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36155,
+          72311,
+          108466,
+          144622
+        ],
+        "event_uids": [
+          "evt_202510_0009630",
+          "evt_202510_0009631",
+          "evt_202510_0009632",
+          "evt_202510_0009633"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01228_2",
+        "bid_id": "bid_202510_kr_01228",
+        "request_id": "req_202510_kr_00491",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          20845,
+          41690,
+          62536
+        ],
+        "event_uids": [
+          "evt_202510_0009679",
+          "evt_202510_0009680",
+          "evt_202510_0009681"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01257_1",
+        "bid_id": "bid_202510_kr_01257",
+        "request_id": "req_202510_kr_00504",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21150,
+          42300,
+          63450,
+          84600
+        ],
+        "event_uids": [
+          "evt_202510_0009992",
+          "evt_202510_0009993",
+          "evt_202510_0009994",
+          "evt_202510_0009995"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01297_1",
+        "bid_id": "bid_202510_kr_01297",
+        "request_id": "req_202510_kr_00521",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21191,
+          42383,
+          63575
+        ],
+        "event_uids": [
+          "evt_202510_0010249",
+          "evt_202510_0010250",
+          "evt_202510_0010251"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01319_1",
+        "bid_id": "bid_202510_kr_01319",
+        "request_id": "req_202510_kr_00530",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          76555,
+          153111
+        ],
+        "event_uids": [
+          "evt_202510_0010411",
+          "evt_202510_0010412"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01335_2",
+        "bid_id": "bid_202510_kr_01335",
+        "request_id": "req_202510_kr_00536",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17120,
+          34240,
+          51360,
+          68481
+        ],
+        "event_uids": [
+          "evt_202510_0010603",
+          "evt_202510_0010604",
+          "evt_202510_0010605",
+          "evt_202510_0010606"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01400_2",
+        "bid_id": "bid_202510_kr_01400",
+        "request_id": "req_202510_kr_00560",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          82706,
+          165412
+        ],
+        "event_uids": [
+          "evt_202510_0011150",
+          "evt_202510_0011151"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01504_1",
+        "bid_id": "bid_202510_kr_01504",
+        "request_id": "req_202510_kr_00599",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          36547,
+          73095,
+          109643
+        ],
+        "event_uids": [
+          "evt_202510_0011819",
+          "evt_202510_0011820",
+          "evt_202510_0011821"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01507_2",
+        "bid_id": "bid_202510_kr_01507",
+        "request_id": "req_202510_kr_00600",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          34131,
+          68263
+        ],
+        "event_uids": [
+          "evt_202510_0011883",
+          "evt_202510_0011884"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_kr_01525_2",
+        "bid_id": "bid_202510_kr_01525",
+        "request_id": "req_202510_kr_00606",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          22376,
+          44752,
+          67129
+        ],
+        "event_uids": [
+          "evt_202510_0011992",
+          "evt_202510_0011993",
+          "evt_202510_0011994"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00234_1",
+        "bid_id": "bid_202510_vn_00234",
+        "request_id": "req_202510_vn_00099",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          26546,
+          53093
+        ],
+        "event_uids": [
+          "evt_202510_0004594",
+          "evt_202510_0004595"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00326_1",
+        "bid_id": "bid_202510_vn_00326",
+        "request_id": "req_202510_vn_00138",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          16268,
+          32537,
+          48806,
+          65075
+        ],
+        "event_uids": [
+          "evt_202510_0005716",
+          "evt_202510_0005717",
+          "evt_202510_0005718",
+          "evt_202510_0005719"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00340_1",
+        "bid_id": "bid_202510_vn_00340",
+        "request_id": "req_202510_vn_00142",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36019,
+          72038,
+          108057,
+          144076
+        ],
+        "event_uids": [
+          "evt_202510_0005930",
+          "evt_202510_0005931",
+          "evt_202510_0005932",
+          "evt_202510_0005933"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00380_2",
+        "bid_id": "bid_202510_vn_00380",
+        "request_id": "req_202510_vn_00161",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          23513,
+          47027,
+          70541
+        ],
+        "event_uids": [
+          "evt_202510_0006805",
+          "evt_202510_0006806",
+          "evt_202510_0006807"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00476_1",
+        "bid_id": "bid_202510_vn_00476",
+        "request_id": "req_202510_vn_00205",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          50097,
+          100194
+        ],
+        "event_uids": [
+          "evt_202510_0007775",
+          "evt_202510_0007776"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00595_1",
+        "bid_id": "bid_202510_vn_00595",
+        "request_id": "req_202510_vn_00249",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          23672,
+          47344,
+          71017
+        ],
+        "event_uids": [
+          "evt_202510_0009285",
+          "evt_202510_0009286",
+          "evt_202510_0009287"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00623_1",
+        "bid_id": "bid_202510_vn_00623",
+        "request_id": "req_202510_vn_00261",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          34371,
+          68743
+        ],
+        "event_uids": [
+          "evt_202510_0009737",
+          "evt_202510_0009738"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00632_1",
+        "bid_id": "bid_202510_vn_00632",
+        "request_id": "req_202510_vn_00265",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          22923,
+          45846,
+          68769
+        ],
+        "event_uids": [
+          "evt_202510_0009783",
+          "evt_202510_0009784",
+          "evt_202510_0009785"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00643_2",
+        "bid_id": "bid_202510_vn_00643",
+        "request_id": "req_202510_vn_00270",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          22186,
+          44372,
+          66559
+        ],
+        "event_uids": [
+          "evt_202510_0009969",
+          "evt_202510_0009970",
+          "evt_202510_0009971"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00657_2",
+        "bid_id": "bid_202510_vn_00657",
+        "request_id": "req_202510_vn_00275",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          31232,
+          62464
+        ],
+        "event_uids": [
+          "evt_202510_0010110",
+          "evt_202510_0010111"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00743_2",
+        "bid_id": "bid_202510_vn_00743",
+        "request_id": "req_202510_vn_00309",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          32316,
+          64633
+        ],
+        "event_uids": [
+          "evt_202510_0011417",
+          "evt_202510_0011418"
+        ]
+      },
+      {
+        "view_session_id": "vs_202510_vn_00790_2",
+        "bid_id": "bid_202510_vn_00790",
+        "request_id": "req_202510_vn_00329",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27762,
+          55525
+        ],
+        "event_uids": [
+          "evt_202510_0012436",
+          "evt_202510_0012437"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00066_2",
+        "bid_id": "bid_202511_kr_00066",
+        "request_id": "req_202511_kr_00026",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          71491,
+          142983
+        ],
+        "event_uids": [
+          "evt_202511_0000640",
+          "evt_202511_0000641"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00082_1",
+        "bid_id": "bid_202511_kr_00082",
+        "request_id": "req_202511_kr_00031",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27482,
+          54965
+        ],
+        "event_uids": [
+          "evt_202511_0000740",
+          "evt_202511_0000741"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00101_1",
+        "bid_id": "bid_202511_kr_00101",
+        "request_id": "req_202511_kr_00040",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          12596,
+          25193,
+          37789,
+          50386
+        ],
+        "event_uids": [
+          "evt_202511_0000980",
+          "evt_202511_0000981",
+          "evt_202511_0000982",
+          "evt_202511_0000983"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00142_2",
+        "bid_id": "bid_202511_kr_00142",
+        "request_id": "req_202511_kr_00057",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          12196,
+          24393,
+          36589,
+          48786
+        ],
+        "event_uids": [
+          "evt_202511_0001676",
+          "evt_202511_0001677",
+          "evt_202511_0001678",
+          "evt_202511_0001679"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00168_2",
+        "bid_id": "bid_202511_kr_00168",
+        "request_id": "req_202511_kr_00067",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          38435,
+          76871
+        ],
+        "event_uids": [
+          "evt_202511_0001981",
+          "evt_202511_0001982"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00281_1",
+        "bid_id": "bid_202511_kr_00281",
+        "request_id": "req_202511_kr_00115",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          15975,
+          31950,
+          47925
+        ],
+        "event_uids": [
+          "evt_202511_0003076",
+          "evt_202511_0003077",
+          "evt_202511_0003078"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00459_1",
+        "bid_id": "bid_202511_kr_00459",
+        "request_id": "req_202511_kr_00186",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          25028,
+          50057
+        ],
+        "event_uids": [
+          "evt_202511_0004667",
+          "evt_202511_0004668"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00498_1",
+        "bid_id": "bid_202511_kr_00498",
+        "request_id": "req_202511_kr_00199",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          65234,
+          130468
+        ],
+        "event_uids": [
+          "evt_202511_0005018",
+          "evt_202511_0005019"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00551_2",
+        "bid_id": "bid_202511_kr_00551",
+        "request_id": "req_202511_kr_00217",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          31944,
+          63888,
+          95833
+        ],
+        "event_uids": [
+          "evt_202511_0005446",
+          "evt_202511_0005447",
+          "evt_202511_0005448"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00555_1",
+        "bid_id": "bid_202511_kr_00555",
+        "request_id": "req_202511_kr_00219",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17173,
+          34347,
+          51520,
+          68694
+        ],
+        "event_uids": [
+          "evt_202511_0005541",
+          "evt_202511_0005542",
+          "evt_202511_0005543",
+          "evt_202511_0005544"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00606_2",
+        "bid_id": "bid_202511_kr_00606",
+        "request_id": "req_202511_kr_00240",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          21588,
+          43176,
+          64764,
+          86353
+        ],
+        "event_uids": [
+          "evt_202511_0006244",
+          "evt_202511_0006245",
+          "evt_202511_0006246",
+          "evt_202511_0006247"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00694_2",
+        "bid_id": "bid_202511_kr_00694",
+        "request_id": "req_202511_kr_00275",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30856,
+          61712
+        ],
+        "event_uids": [
+          "evt_202511_0007186",
+          "evt_202511_0007187"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00725_1",
+        "bid_id": "bid_202511_kr_00725",
+        "request_id": "req_202511_kr_00287",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          29265,
+          58530
+        ],
+        "event_uids": [
+          "evt_202511_0007431",
+          "evt_202511_0007432"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00742_1",
+        "bid_id": "bid_202511_kr_00742",
+        "request_id": "req_202511_kr_00295",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          28202,
+          56405
+        ],
+        "event_uids": [
+          "evt_202511_0007629",
+          "evt_202511_0007630"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_kr_00790_2",
+        "bid_id": "bid_202511_kr_00790",
+        "request_id": "req_202511_kr_00316",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39000,
+          78000
+        ],
+        "event_uids": [
+          "evt_202511_0008071",
+          "evt_202511_0008072"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00107_2",
+        "bid_id": "bid_202511_vn_00107",
+        "request_id": "req_202511_vn_00043",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          42456,
+          84912
+        ],
+        "event_uids": [
+          "evt_202511_0001027",
+          "evt_202511_0001028"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00138_1",
+        "bid_id": "bid_202511_vn_00138",
+        "request_id": "req_202511_vn_00057",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          19510,
+          39020,
+          58530
+        ],
+        "event_uids": [
+          "evt_202511_0001297",
+          "evt_202511_0001298",
+          "evt_202511_0001299"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00194_2",
+        "bid_id": "bid_202511_vn_00194",
+        "request_id": "req_202511_vn_00080",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          57831,
+          115662
+        ],
+        "event_uids": [
+          "evt_202511_0001736",
+          "evt_202511_0001738"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00350_2",
+        "bid_id": "bid_202511_vn_00350",
+        "request_id": "req_202511_vn_00148",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17898,
+          35796,
+          53694,
+          71592
+        ],
+        "event_uids": [
+          "evt_202511_0003465",
+          "evt_202511_0003466",
+          "evt_202511_0003467",
+          "evt_202511_0003468"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00487_1",
+        "bid_id": "bid_202511_vn_00487",
+        "request_id": "req_202511_vn_00210",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24346,
+          48693,
+          73039,
+          97386
+        ],
+        "event_uids": [
+          "evt_202511_0005152",
+          "evt_202511_0005153",
+          "evt_202511_0005154",
+          "evt_202511_0005155"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00509_1",
+        "bid_id": "bid_202511_vn_00509",
+        "request_id": "req_202511_vn_00218",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17094,
+          34188,
+          51282,
+          68376
+        ],
+        "event_uids": [
+          "evt_202511_0005464",
+          "evt_202511_0005465",
+          "evt_202511_0005466",
+          "evt_202511_0005467"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00663_1",
+        "bid_id": "bid_202511_vn_00663",
+        "request_id": "req_202511_vn_00276",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          45531,
+          91062
+        ],
+        "event_uids": [
+          "evt_202511_0006769",
+          "evt_202511_0006770"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00723_1",
+        "bid_id": "bid_202511_vn_00723",
+        "request_id": "req_202511_vn_00300",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          15442,
+          30884,
+          46326
+        ],
+        "event_uids": [
+          "evt_202511_0007382",
+          "evt_202511_0007383",
+          "evt_202511_0007384"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00759_2",
+        "bid_id": "bid_202511_vn_00759",
+        "request_id": "req_202511_vn_00316",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          26934,
+          53868,
+          80802,
+          107737
+        ],
+        "event_uids": [
+          "evt_202511_0007666",
+          "evt_202511_0007667",
+          "evt_202511_0007668",
+          "evt_202511_0007669"
+        ]
+      },
+      {
+        "view_session_id": "vs_202511_vn_00785_1",
+        "bid_id": "bid_202511_vn_00785",
+        "request_id": "req_202511_vn_00328",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          14612,
+          29224,
+          43836,
+          58448
+        ],
+        "event_uids": [
+          "evt_202511_0008047",
+          "evt_202511_0008048",
+          "evt_202511_0008049",
+          "evt_202511_0008050"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00006_1",
+        "bid_id": "bid_202512_kr_00006",
+        "request_id": "req_202512_kr_00004",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          28145,
+          56291
+        ],
+        "event_uids": [
+          "evt_202512_0000135",
+          "evt_202512_0000136"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00053_2",
+        "bid_id": "bid_202512_kr_00053",
+        "request_id": "req_202512_kr_00023",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          15033,
+          30066,
+          45099
+        ],
+        "event_uids": [
+          "evt_202512_0000825",
+          "evt_202512_0000826",
+          "evt_202512_0000827"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00083_1",
+        "bid_id": "bid_202512_kr_00083",
+        "request_id": "req_202512_kr_00034",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24936,
+          49872,
+          74808
+        ],
+        "event_uids": [
+          "evt_202512_0001080",
+          "evt_202512_0001081",
+          "evt_202512_0001082"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00108_2",
+        "bid_id": "bid_202512_kr_00108",
+        "request_id": "req_202512_kr_00044",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36124,
+          72248,
+          108372,
+          144497
+        ],
+        "event_uids": [
+          "evt_202512_0001332",
+          "evt_202512_0001333",
+          "evt_202512_0001334",
+          "evt_202512_0001335"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00157_1",
+        "bid_id": "bid_202512_kr_00157",
+        "request_id": "req_202512_kr_00062",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35356,
+          70713
+        ],
+        "event_uids": [
+          "evt_202512_0001886",
+          "evt_202512_0001887"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00265_2",
+        "bid_id": "bid_202512_kr_00265",
+        "request_id": "req_202512_kr_00102",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          81150,
+          162301
+        ],
+        "event_uids": [
+          "evt_202512_0002938",
+          "evt_202512_0002939"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00301_2",
+        "bid_id": "bid_202512_kr_00301",
+        "request_id": "req_202512_kr_00117",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          38664,
+          77329
+        ],
+        "event_uids": [
+          "evt_202512_0003246",
+          "evt_202512_0003247"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00326_2",
+        "bid_id": "bid_202512_kr_00326",
+        "request_id": "req_202512_kr_00127",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19406,
+          38812,
+          58218,
+          77624
+        ],
+        "event_uids": [
+          "evt_202512_0003472",
+          "evt_202512_0003473",
+          "evt_202512_0003474",
+          "evt_202512_0003475"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00383_2",
+        "bid_id": "bid_202512_kr_00383",
+        "request_id": "req_202512_kr_00151",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          77203,
+          154407
+        ],
+        "event_uids": [
+          "evt_202512_0004083",
+          "evt_202512_0004084"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00395_2",
+        "bid_id": "bid_202512_kr_00395",
+        "request_id": "req_202512_kr_00155",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          55691,
+          111382
+        ],
+        "event_uids": [
+          "evt_202512_0004223",
+          "evt_202512_0004224"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00398_2",
+        "bid_id": "bid_202512_kr_00398",
+        "request_id": "req_202512_kr_00156",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          48153,
+          96307,
+          144461
+        ],
+        "event_uids": [
+          "evt_202512_0004264",
+          "evt_202512_0004265",
+          "evt_202512_0004266"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00451_1",
+        "bid_id": "bid_202512_kr_00451",
+        "request_id": "req_202512_kr_00175",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21075,
+          42150,
+          63225
+        ],
+        "event_uids": [
+          "evt_202512_0004714",
+          "evt_202512_0004716",
+          "evt_202512_0004719"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00465_1",
+        "bid_id": "bid_202512_kr_00465",
+        "request_id": "req_202512_kr_00180",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          22014,
+          44029,
+          66044
+        ],
+        "event_uids": [
+          "evt_202512_0004861",
+          "evt_202512_0004862",
+          "evt_202512_0004863"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00485_2",
+        "bid_id": "bid_202512_kr_00485",
+        "request_id": "req_202512_kr_00186",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30193,
+          60386
+        ],
+        "event_uids": [
+          "evt_202512_0004998",
+          "evt_202512_0004999"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00512_2",
+        "bid_id": "bid_202512_kr_00512",
+        "request_id": "req_202512_kr_00196",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          69515,
+          139030
+        ],
+        "event_uids": [
+          "evt_202512_0005321",
+          "evt_202512_0005322"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00514_2",
+        "bid_id": "bid_202512_kr_00514",
+        "request_id": "req_202512_kr_00196",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          42220,
+          84441
+        ],
+        "event_uids": [
+          "evt_202512_0005358",
+          "evt_202512_0005360"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00574_2",
+        "bid_id": "bid_202512_kr_00574",
+        "request_id": "req_202512_kr_00220",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          29405,
+          58810
+        ],
+        "event_uids": [
+          "evt_202512_0005936",
+          "evt_202512_0005937"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00585_1",
+        "bid_id": "bid_202512_kr_00585",
+        "request_id": "req_202512_kr_00225",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          34220,
+          68441
+        ],
+        "event_uids": [
+          "evt_202512_0006080",
+          "evt_202512_0006081"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00680_2",
+        "bid_id": "bid_202512_kr_00680",
+        "request_id": "req_202512_kr_00265",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35585,
+          71170
+        ],
+        "event_uids": [
+          "evt_202512_0007144",
+          "evt_202512_0007145"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00755_2",
+        "bid_id": "bid_202512_kr_00755",
+        "request_id": "req_202512_kr_00293",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          24662,
+          49324
+        ],
+        "event_uids": [
+          "evt_202512_0007991",
+          "evt_202512_0007995"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00831_2",
+        "bid_id": "bid_202512_kr_00831",
+        "request_id": "req_202512_kr_00321",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35545,
+          71090
+        ],
+        "event_uids": [
+          "evt_202512_0008684",
+          "evt_202512_0008685"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00851_1",
+        "bid_id": "bid_202512_kr_00851",
+        "request_id": "req_202512_kr_00329",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          14427,
+          28854,
+          43281,
+          57709
+        ],
+        "event_uids": [
+          "evt_202512_0008809",
+          "evt_202512_0008810",
+          "evt_202512_0008811",
+          "evt_202512_0008812"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00888_1",
+        "bid_id": "bid_202512_kr_00888",
+        "request_id": "req_202512_kr_00343",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          20764,
+          41528,
+          62293
+        ],
+        "event_uids": [
+          "evt_202512_0009218",
+          "evt_202512_0009219",
+          "evt_202512_0009220"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00976_1",
+        "bid_id": "bid_202512_kr_00976",
+        "request_id": "req_202512_kr_00377",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23467,
+          46935,
+          70403,
+          93871
+        ],
+        "event_uids": [
+          "evt_202512_0010119",
+          "evt_202512_0010120",
+          "evt_202512_0010121",
+          "evt_202512_0010122"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_00983_2",
+        "bid_id": "bid_202512_kr_00983",
+        "request_id": "req_202512_kr_00379",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          20765,
+          41531,
+          62296,
+          83062
+        ],
+        "event_uids": [
+          "evt_202512_0010175",
+          "evt_202512_0010176",
+          "evt_202512_0010177",
+          "evt_202512_0010178"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01094_2",
+        "bid_id": "bid_202512_kr_01094",
+        "request_id": "req_202512_kr_00422",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          19882,
+          39765,
+          59648
+        ],
+        "event_uids": [
+          "evt_202512_0011394",
+          "evt_202512_0011395",
+          "evt_202512_0011396"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01095_1",
+        "bid_id": "bid_202512_kr_01095",
+        "request_id": "req_202512_kr_00423",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36133,
+          72267,
+          108401,
+          144535
+        ],
+        "event_uids": [
+          "evt_202512_0011442",
+          "evt_202512_0011443",
+          "evt_202512_0011444",
+          "evt_202512_0011445"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01103_2",
+        "bid_id": "bid_202512_kr_01103",
+        "request_id": "req_202512_kr_00427",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          57368,
+          114736
+        ],
+        "event_uids": [
+          "evt_202512_0011571",
+          "evt_202512_0011572"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01187_2",
+        "bid_id": "bid_202512_kr_01187",
+        "request_id": "req_202512_kr_00456",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24093,
+          48186,
+          72279,
+          96372
+        ],
+        "event_uids": [
+          "evt_202512_0012517",
+          "evt_202512_0012518",
+          "evt_202512_0012519",
+          "evt_202512_0012520"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01214_1",
+        "bid_id": "bid_202512_kr_01214",
+        "request_id": "req_202512_kr_00466",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          32833,
+          65667
+        ],
+        "event_uids": [
+          "evt_202512_0012856",
+          "evt_202512_0012857"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01236_2",
+        "bid_id": "bid_202512_kr_01236",
+        "request_id": "req_202512_kr_00473",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24425,
+          48851,
+          73277
+        ],
+        "event_uids": [
+          "evt_202512_0013005",
+          "evt_202512_0013006",
+          "evt_202512_0013007"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_kr_01238_1",
+        "bid_id": "bid_202512_kr_01238",
+        "request_id": "req_202512_kr_00475",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39164,
+          78328
+        ],
+        "event_uids": [
+          "evt_202512_0013043",
+          "evt_202512_0013044"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00055_2",
+        "bid_id": "bid_202512_vn_00055",
+        "request_id": "req_202512_vn_00022",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30197,
+          60394,
+          90592
+        ],
+        "event_uids": [
+          "evt_202512_0000441",
+          "evt_202512_0000442",
+          "evt_202512_0000443"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00212_1",
+        "bid_id": "bid_202512_vn_00212",
+        "request_id": "req_202512_vn_00087",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          13342,
+          26685,
+          40028,
+          53371
+        ],
+        "event_uids": [
+          "evt_202512_0001838",
+          "evt_202512_0001839",
+          "evt_202512_0001840",
+          "evt_202512_0001841"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00280_1",
+        "bid_id": "bid_202512_vn_00280",
+        "request_id": "req_202512_vn_00114",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          24447,
+          48895,
+          73343,
+          97791
+        ],
+        "event_uids": [
+          "evt_202512_0002497",
+          "evt_202512_0002498",
+          "evt_202512_0002499",
+          "evt_202512_0002500"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00288_2",
+        "bid_id": "bid_202512_vn_00288",
+        "request_id": "req_202512_vn_00117",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19385,
+          38770,
+          58155,
+          77540
+        ],
+        "event_uids": [
+          "evt_202512_0002598",
+          "evt_202512_0002599",
+          "evt_202512_0002600",
+          "evt_202512_0002601"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00349_1",
+        "bid_id": "bid_202512_vn_00349",
+        "request_id": "req_202512_vn_00143",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24665,
+          49331,
+          73997
+        ],
+        "event_uids": [
+          "evt_202512_0003382",
+          "evt_202512_0003383",
+          "evt_202512_0003384"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00370_1",
+        "bid_id": "bid_202512_vn_00370",
+        "request_id": "req_202512_vn_00154",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24187,
+          48374,
+          72562
+        ],
+        "event_uids": [
+          "evt_202512_0003726",
+          "evt_202512_0003727",
+          "evt_202512_0003728"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00430_2",
+        "bid_id": "bid_202512_vn_00430",
+        "request_id": "req_202512_vn_00180",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          45092,
+          90184
+        ],
+        "event_uids": [
+          "evt_202512_0004352",
+          "evt_202512_0004353"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00496_1",
+        "bid_id": "bid_202512_vn_00496",
+        "request_id": "req_202512_vn_00204",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          28277,
+          56555
+        ],
+        "event_uids": [
+          "evt_202512_0005105",
+          "evt_202512_0005106"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00522_2",
+        "bid_id": "bid_202512_vn_00522",
+        "request_id": "req_202512_vn_00214",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          20943,
+          41886,
+          62829,
+          83773
+        ],
+        "event_uids": [
+          "evt_202512_0005259",
+          "evt_202512_0005260",
+          "evt_202512_0005261",
+          "evt_202512_0005262"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00526_1",
+        "bid_id": "bid_202512_vn_00526",
+        "request_id": "req_202512_vn_00216",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          29616,
+          59233,
+          88849,
+          118466
+        ],
+        "event_uids": [
+          "evt_202512_0005277",
+          "evt_202512_0005278",
+          "evt_202512_0005279",
+          "evt_202512_0005280"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00737_2",
+        "bid_id": "bid_202512_vn_00737",
+        "request_id": "req_202512_vn_00304",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          40382,
+          80764,
+          121146,
+          161529
+        ],
+        "event_uids": [
+          "evt_202512_0007488",
+          "evt_202512_0007489",
+          "evt_202512_0007490",
+          "evt_202512_0007491"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00747_2",
+        "bid_id": "bid_202512_vn_00747",
+        "request_id": "req_202512_vn_00308",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          53307,
+          106614
+        ],
+        "event_uids": [
+          "evt_202512_0007607",
+          "evt_202512_0007608"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00760_2",
+        "bid_id": "bid_202512_vn_00760",
+        "request_id": "req_202512_vn_00312",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22957,
+          45914,
+          68871,
+          91829
+        ],
+        "event_uids": [
+          "evt_202512_0007735",
+          "evt_202512_0007736",
+          "evt_202512_0007737",
+          "evt_202512_0007738"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00783_2",
+        "bid_id": "bid_202512_vn_00783",
+        "request_id": "req_202512_vn_00319",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          72289,
+          144579
+        ],
+        "event_uids": [
+          "evt_202512_0008045",
+          "evt_202512_0008046"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00812_1",
+        "bid_id": "bid_202512_vn_00812",
+        "request_id": "req_202512_vn_00330",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          41843,
+          83687,
+          125531,
+          167375
+        ],
+        "event_uids": [
+          "evt_202512_0008445",
+          "evt_202512_0008446",
+          "evt_202512_0008447",
+          "evt_202512_0008448"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00877_1",
+        "bid_id": "bid_202512_vn_00877",
+        "request_id": "req_202512_vn_00355",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24900,
+          49800,
+          74700
+        ],
+        "event_uids": [
+          "evt_202512_0009083",
+          "evt_202512_0009084",
+          "evt_202512_0009085"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00888_1",
+        "bid_id": "bid_202512_vn_00888",
+        "request_id": "req_202512_vn_00361",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          36697,
+          73394,
+          110091,
+          146789
+        ],
+        "event_uids": [
+          "evt_202512_0009259",
+          "evt_202512_0009260",
+          "evt_202512_0009261",
+          "evt_202512_0009262"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_00971_1",
+        "bid_id": "bid_202512_vn_00971",
+        "request_id": "req_202512_vn_00394",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39033,
+          78066
+        ],
+        "event_uids": [
+          "evt_202512_0010325",
+          "evt_202512_0010326"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01039_1",
+        "bid_id": "bid_202512_vn_01039",
+        "request_id": "req_202512_vn_00421",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          11869,
+          23738,
+          35607,
+          47476
+        ],
+        "event_uids": [
+          "evt_202512_0010919",
+          "evt_202512_0010920",
+          "evt_202512_0010921",
+          "evt_202512_0010922"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01049_1",
+        "bid_id": "bid_202512_vn_01049",
+        "request_id": "req_202512_vn_00426",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          15321,
+          30643,
+          45964,
+          61286
+        ],
+        "event_uids": [
+          "evt_202512_0010986",
+          "evt_202512_0010987",
+          "evt_202512_0010988",
+          "evt_202512_0010989"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01090_1",
+        "bid_id": "bid_202512_vn_01090",
+        "request_id": "req_202512_vn_00445",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35971,
+          71943
+        ],
+        "event_uids": [
+          "evt_202512_0011468",
+          "evt_202512_0011469"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01192_1",
+        "bid_id": "bid_202512_vn_01192",
+        "request_id": "req_202512_vn_00483",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          28655,
+          57310
+        ],
+        "event_uids": [
+          "evt_202512_0012312",
+          "evt_202512_0012313"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01204_1",
+        "bid_id": "bid_202512_vn_01204",
+        "request_id": "req_202512_vn_00488",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          56981,
+          113963
+        ],
+        "event_uids": [
+          "evt_202512_0012436",
+          "evt_202512_0012437"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01205_1",
+        "bid_id": "bid_202512_vn_01205",
+        "request_id": "req_202512_vn_00488",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22901,
+          45803,
+          68705,
+          91607
+        ],
+        "event_uids": [
+          "evt_202512_0012443",
+          "evt_202512_0012444",
+          "evt_202512_0012445",
+          "evt_202512_0012446"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01225_2",
+        "bid_id": "bid_202512_vn_01225",
+        "request_id": "req_202512_vn_00497",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          51759,
+          103519
+        ],
+        "event_uids": [
+          "evt_202512_0012730",
+          "evt_202512_0012731"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01287_1",
+        "bid_id": "bid_202512_vn_01287",
+        "request_id": "req_202512_vn_00519",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          35196,
+          70393
+        ],
+        "event_uids": [
+          "evt_202512_0013321",
+          "evt_202512_0013322"
+        ]
+      },
+      {
+        "view_session_id": "vs_202512_vn_01386_2",
+        "bid_id": "bid_202512_vn_01386",
+        "request_id": "req_202512_vn_00559",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          58121,
+          116242,
+          174363
+        ],
+        "event_uids": [
+          "evt_202512_0014369",
+          "evt_202512_0014370",
+          "evt_202512_0014371"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00064_2",
+        "bid_id": "bid_202601_kr_00064",
+        "request_id": "req_202601_kr_00023",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17688,
+          35377,
+          53065,
+          70754
+        ],
+        "event_uids": [
+          "evt_202601_0000556",
+          "evt_202601_0000557",
+          "evt_202601_0000558",
+          "evt_202601_0000559"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00167_2",
+        "bid_id": "bid_202601_kr_00167",
+        "request_id": "req_202601_kr_00063",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          46540,
+          93081
+        ],
+        "event_uids": [
+          "evt_202601_0001794",
+          "evt_202601_0001795"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00307_1",
+        "bid_id": "bid_202601_kr_00307",
+        "request_id": "req_202601_kr_00116",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21648,
+          43297,
+          64946
+        ],
+        "event_uids": [
+          "evt_202601_0003083",
+          "evt_202601_0003084",
+          "evt_202601_0003085"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00374_1",
+        "bid_id": "bid_202601_kr_00374",
+        "request_id": "req_202601_kr_00141",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          35530,
+          71060,
+          106590
+        ],
+        "event_uids": [
+          "evt_202601_0004001",
+          "evt_202601_0004002",
+          "evt_202601_0004003"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00395_1",
+        "bid_id": "bid_202601_kr_00395",
+        "request_id": "req_202601_kr_00150",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27501,
+          55003
+        ],
+        "event_uids": [
+          "evt_202601_0004195",
+          "evt_202601_0004196"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00529_1",
+        "bid_id": "bid_202601_kr_00529",
+        "request_id": "req_202601_kr_00199",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23165,
+          46331,
+          69497,
+          92663
+        ],
+        "event_uids": [
+          "evt_202601_0005668",
+          "evt_202601_0005669",
+          "evt_202601_0005670",
+          "evt_202601_0005671"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00538_1",
+        "bid_id": "bid_202601_kr_00538",
+        "request_id": "req_202601_kr_00202",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          27779,
+          55558,
+          83337,
+          111116
+        ],
+        "event_uids": [
+          "evt_202601_0005729",
+          "evt_202601_0005730",
+          "evt_202601_0005731",
+          "evt_202601_0005732"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00543_1",
+        "bid_id": "bid_202601_kr_00543",
+        "request_id": "req_202601_kr_00204",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          54397,
+          108794,
+          163192
+        ],
+        "event_uids": [
+          "evt_202601_0005820",
+          "evt_202601_0005821",
+          "evt_202601_0005822"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00598_1",
+        "bid_id": "bid_202601_kr_00598",
+        "request_id": "req_202601_kr_00226",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          23380,
+          46760
+        ],
+        "event_uids": [
+          "evt_202601_0006097",
+          "evt_202601_0006098"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00665_1",
+        "bid_id": "bid_202601_kr_00665",
+        "request_id": "req_202601_kr_00252",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          53123,
+          106246,
+          159369
+        ],
+        "event_uids": [
+          "evt_202601_0006720",
+          "evt_202601_0006721",
+          "evt_202601_0006722"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00690_1",
+        "bid_id": "bid_202601_kr_00690",
+        "request_id": "req_202601_kr_00262",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30161,
+          60323,
+          90485
+        ],
+        "event_uids": [
+          "evt_202601_0007048",
+          "evt_202601_0007049",
+          "evt_202601_0007050"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00789_2",
+        "bid_id": "bid_202601_kr_00789",
+        "request_id": "req_202601_kr_00298",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          42136,
+          84273,
+          126409,
+          168546
+        ],
+        "event_uids": [
+          "evt_202601_0008109",
+          "evt_202601_0008111",
+          "evt_202601_0008112",
+          "evt_202601_0008113"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00871_1",
+        "bid_id": "bid_202601_kr_00871",
+        "request_id": "req_202601_kr_00331",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23975,
+          47950,
+          71925,
+          95901
+        ],
+        "event_uids": [
+          "evt_202601_0008855",
+          "evt_202601_0008856",
+          "evt_202601_0008857",
+          "evt_202601_0008858"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00930_1",
+        "bid_id": "bid_202601_kr_00930",
+        "request_id": "req_202601_kr_00353",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          30763,
+          61526,
+          92289,
+          123053
+        ],
+        "event_uids": [
+          "evt_202601_0009510",
+          "evt_202601_0009511",
+          "evt_202601_0009512",
+          "evt_202601_0009513"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00967_2",
+        "bid_id": "bid_202601_kr_00967",
+        "request_id": "req_202601_kr_00366",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          31273,
+          62546
+        ],
+        "event_uids": [
+          "evt_202601_0010002",
+          "evt_202601_0010003"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00985_2",
+        "bid_id": "bid_202601_kr_00985",
+        "request_id": "req_202601_kr_00374",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          31741,
+          63483
+        ],
+        "event_uids": [
+          "evt_202601_0010199",
+          "evt_202601_0010200"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_kr_00992_2",
+        "bid_id": "bid_202601_kr_00992",
+        "request_id": "req_202601_kr_00376",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          18704,
+          37408,
+          56112,
+          74816
+        ],
+        "event_uids": [
+          "evt_202601_0010343",
+          "evt_202601_0010344",
+          "evt_202601_0010345",
+          "evt_202601_0010346"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00012_1",
+        "bid_id": "bid_202601_vn_00012",
+        "request_id": "req_202601_vn_00007",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27443,
+          54887
+        ],
+        "event_uids": [
+          "evt_202601_0000267",
+          "evt_202601_0000268"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00026_1",
+        "bid_id": "bid_202601_vn_00026",
+        "request_id": "req_202601_vn_00012",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          15491,
+          30982,
+          46473,
+          61964
+        ],
+        "event_uids": [
+          "evt_202601_0000454",
+          "evt_202601_0000455",
+          "evt_202601_0000456",
+          "evt_202601_0000457"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00275_2",
+        "bid_id": "bid_202601_vn_00275",
+        "request_id": "req_202601_vn_00107",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          34896,
+          69792
+        ],
+        "event_uids": [
+          "evt_202601_0002708",
+          "evt_202601_0002709"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00310_2",
+        "bid_id": "bid_202601_vn_00310",
+        "request_id": "req_202601_vn_00121",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          64105,
+          128211
+        ],
+        "event_uids": [
+          "evt_202601_0003229",
+          "evt_202601_0003231"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00433_1",
+        "bid_id": "bid_202601_vn_00433",
+        "request_id": "req_202601_vn_00171",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          16134,
+          32269,
+          48404,
+          64539
+        ],
+        "event_uids": [
+          "evt_202601_0004399",
+          "evt_202601_0004400",
+          "evt_202601_0004401",
+          "evt_202601_0004402"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00449_2",
+        "bid_id": "bid_202601_vn_00449",
+        "request_id": "req_202601_vn_00178",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          74149,
+          148299
+        ],
+        "event_uids": [
+          "evt_202601_0004524",
+          "evt_202601_0004525"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00453_1",
+        "bid_id": "bid_202601_vn_00453",
+        "request_id": "req_202601_vn_00179",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          34531,
+          69062
+        ],
+        "event_uids": [
+          "evt_202601_0004549",
+          "evt_202601_0004550"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00456_2",
+        "bid_id": "bid_202601_vn_00456",
+        "request_id": "req_202601_vn_00180",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          37059,
+          74118
+        ],
+        "event_uids": [
+          "evt_202601_0004607",
+          "evt_202601_0004608"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00593_1",
+        "bid_id": "bid_202601_vn_00593",
+        "request_id": "req_202601_vn_00234",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          14969,
+          29938,
+          44907,
+          59876
+        ],
+        "event_uids": [
+          "evt_202601_0006385",
+          "evt_202601_0006386",
+          "evt_202601_0006387",
+          "evt_202601_0006388"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00700_2",
+        "bid_id": "bid_202601_vn_00700",
+        "request_id": "req_202601_vn_00274",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          42962,
+          85925,
+          128887,
+          171850
+        ],
+        "event_uids": [
+          "evt_202601_0007311",
+          "evt_202601_0007312",
+          "evt_202601_0007313",
+          "evt_202601_0007314"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00709_1",
+        "bid_id": "bid_202601_vn_00709",
+        "request_id": "req_202601_vn_00278",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          33793,
+          67587
+        ],
+        "event_uids": [
+          "evt_202601_0007501",
+          "evt_202601_0007502"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00744_1",
+        "bid_id": "bid_202601_vn_00744",
+        "request_id": "req_202601_vn_00290",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26518,
+          53036,
+          79555
+        ],
+        "event_uids": [
+          "evt_202601_0007773",
+          "evt_202601_0007775",
+          "evt_202601_0007776"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00801_2",
+        "bid_id": "bid_202601_vn_00801",
+        "request_id": "req_202601_vn_00311",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          79900,
+          159800
+        ],
+        "event_uids": [
+          "evt_202601_0008318",
+          "evt_202601_0008319"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00869_2",
+        "bid_id": "bid_202601_vn_00869",
+        "request_id": "req_202601_vn_00337",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          15155,
+          30310,
+          45465,
+          60620
+        ],
+        "event_uids": [
+          "evt_202601_0009009",
+          "evt_202601_0009010",
+          "evt_202601_0009011",
+          "evt_202601_0009012"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00886_2",
+        "bid_id": "bid_202601_vn_00886",
+        "request_id": "req_202601_vn_00343",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          49697,
+          99394
+        ],
+        "event_uids": [
+          "evt_202601_0009160",
+          "evt_202601_0009161"
+        ]
+      },
+      {
+        "view_session_id": "vs_202601_vn_00989_1",
+        "bid_id": "bid_202601_vn_00989",
+        "request_id": "req_202601_vn_00385",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          12205,
+          24410,
+          36615,
+          48821
+        ],
+        "event_uids": [
+          "evt_202601_0010272",
+          "evt_202601_0010273",
+          "evt_202601_0010274",
+          "evt_202601_0010275"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00013_1",
+        "bid_id": "bid_202602_kr_00013",
+        "request_id": "req_202602_kr_00005",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          28679,
+          57358
+        ],
+        "event_uids": [
+          "evt_202602_0000065",
+          "evt_202602_0000066"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00068_1",
+        "bid_id": "bid_202602_kr_00068",
+        "request_id": "req_202602_kr_00027",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          27838,
+          55676,
+          83515
+        ],
+        "event_uids": [
+          "evt_202602_0000719",
+          "evt_202602_0000720",
+          "evt_202602_0000721"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00074_2",
+        "bid_id": "bid_202602_kr_00074",
+        "request_id": "req_202602_kr_00030",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          28122,
+          56244,
+          84367
+        ],
+        "event_uids": [
+          "evt_202602_0000797",
+          "evt_202602_0000798",
+          "evt_202602_0000799"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00147_2",
+        "bid_id": "bid_202602_kr_00147",
+        "request_id": "req_202602_kr_00057",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          37213,
+          74427
+        ],
+        "event_uids": [
+          "evt_202602_0001495",
+          "evt_202602_0001496"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00170_1",
+        "bid_id": "bid_202602_kr_00170",
+        "request_id": "req_202602_kr_00065",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22070,
+          44140,
+          66210,
+          88281
+        ],
+        "event_uids": [
+          "evt_202602_0001651",
+          "evt_202602_0001652",
+          "evt_202602_0001653",
+          "evt_202602_0001654"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00192_1",
+        "bid_id": "bid_202602_kr_00192",
+        "request_id": "req_202602_kr_00072",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          47565,
+          95130,
+          142695
+        ],
+        "event_uids": [
+          "evt_202602_0001817",
+          "evt_202602_0001818",
+          "evt_202602_0001820"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00205_2",
+        "bid_id": "bid_202602_kr_00205",
+        "request_id": "req_202602_kr_00077",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24427,
+          48855,
+          73283
+        ],
+        "event_uids": [
+          "evt_202602_0002070",
+          "evt_202602_0002071",
+          "evt_202602_0002072"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00241_2",
+        "bid_id": "bid_202602_kr_00241",
+        "request_id": "req_202602_kr_00092",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26046,
+          52092,
+          78138
+        ],
+        "event_uids": [
+          "evt_202602_0002555",
+          "evt_202602_0002556",
+          "evt_202602_0002557"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00306_1",
+        "bid_id": "bid_202602_kr_00306",
+        "request_id": "req_202602_kr_00117",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26264,
+          52528,
+          78793
+        ],
+        "event_uids": [
+          "evt_202602_0003046",
+          "evt_202602_0003047",
+          "evt_202602_0003048"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00389_2",
+        "bid_id": "bid_202602_kr_00389",
+        "request_id": "req_202602_kr_00148",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          48425,
+          96850
+        ],
+        "event_uids": [
+          "evt_202602_0003936",
+          "evt_202602_0003937"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00459_2",
+        "bid_id": "bid_202602_kr_00459",
+        "request_id": "req_202602_kr_00176",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22001,
+          44002,
+          66003,
+          88005
+        ],
+        "event_uids": [
+          "evt_202602_0004578",
+          "evt_202602_0004579",
+          "evt_202602_0004580",
+          "evt_202602_0004581"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00469_1",
+        "bid_id": "bid_202602_kr_00469",
+        "request_id": "req_202602_kr_00179",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          19518,
+          39037,
+          58556
+        ],
+        "event_uids": [
+          "evt_202602_0004705",
+          "evt_202602_0004706",
+          "evt_202602_0004707"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00476_1",
+        "bid_id": "bid_202602_kr_00476",
+        "request_id": "req_202602_kr_00181",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          27574,
+          55149,
+          82724
+        ],
+        "event_uids": [
+          "evt_202602_0004758",
+          "evt_202602_0004760",
+          "evt_202602_0004761"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00480_1",
+        "bid_id": "bid_202602_kr_00480",
+        "request_id": "req_202602_kr_00183",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          53584,
+          107168,
+          160753
+        ],
+        "event_uids": [
+          "evt_202602_0004882",
+          "evt_202602_0004883",
+          "evt_202602_0004884"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00497_1",
+        "bid_id": "bid_202602_kr_00497",
+        "request_id": "req_202602_kr_00189",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          41064,
+          82129,
+          123193,
+          164258
+        ],
+        "event_uids": [
+          "evt_202602_0005007",
+          "evt_202602_0005008",
+          "evt_202602_0005009",
+          "evt_202602_0005010"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00542_1",
+        "bid_id": "bid_202602_kr_00542",
+        "request_id": "req_202602_kr_00207",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          20343,
+          40686,
+          61029
+        ],
+        "event_uids": [
+          "evt_202602_0005498",
+          "evt_202602_0005500",
+          "evt_202602_0005501"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00550_2",
+        "bid_id": "bid_202602_kr_00550",
+        "request_id": "req_202602_kr_00209",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          43350,
+          86701,
+          130052
+        ],
+        "event_uids": [
+          "evt_202602_0005608",
+          "evt_202602_0005609",
+          "evt_202602_0005610"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00632_2",
+        "bid_id": "bid_202602_kr_00632",
+        "request_id": "req_202602_kr_00243",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          49263,
+          98526,
+          147789
+        ],
+        "event_uids": [
+          "evt_202602_0006549",
+          "evt_202602_0006550",
+          "evt_202602_0006551"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00699_1",
+        "bid_id": "bid_202602_kr_00699",
+        "request_id": "req_202602_kr_00265",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          40802,
+          81604,
+          122407
+        ],
+        "event_uids": [
+          "evt_202602_0007162",
+          "evt_202602_0007163",
+          "evt_202602_0007164"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00758_1",
+        "bid_id": "bid_202602_kr_00758",
+        "request_id": "req_202602_kr_00286",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22731,
+          45463,
+          68195,
+          90927
+        ],
+        "event_uids": [
+          "evt_202602_0008027",
+          "evt_202602_0008028",
+          "evt_202602_0008029",
+          "evt_202602_0008031"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00830_1",
+        "bid_id": "bid_202602_kr_00830",
+        "request_id": "req_202602_kr_00311",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          25651,
+          51303
+        ],
+        "event_uids": [
+          "evt_202602_0008701",
+          "evt_202602_0008702"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00871_2",
+        "bid_id": "bid_202602_kr_00871",
+        "request_id": "req_202602_kr_00324",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30925,
+          61850,
+          92775
+        ],
+        "event_uids": [
+          "evt_202602_0009142",
+          "evt_202602_0009143",
+          "evt_202602_0009144"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00881_1",
+        "bid_id": "bid_202602_kr_00881",
+        "request_id": "req_202602_kr_00327",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          85698,
+          171397
+        ],
+        "event_uids": [
+          "evt_202602_0009202",
+          "evt_202602_0009203"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00928_1",
+        "bid_id": "bid_202602_kr_00928",
+        "request_id": "req_202602_kr_00345",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26145,
+          52291,
+          78437
+        ],
+        "event_uids": [
+          "evt_202602_0009589",
+          "evt_202602_0009590",
+          "evt_202602_0009591"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_00982_2",
+        "bid_id": "bid_202602_kr_00982",
+        "request_id": "req_202602_kr_00364",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27056,
+          54112
+        ],
+        "event_uids": [
+          "evt_202602_0010208",
+          "evt_202602_0010210"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01029_2",
+        "bid_id": "bid_202602_kr_01029",
+        "request_id": "req_202602_kr_00381",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          62765,
+          125531
+        ],
+        "event_uids": [
+          "evt_202602_0010884",
+          "evt_202602_0010885"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01035_1",
+        "bid_id": "bid_202602_kr_01035",
+        "request_id": "req_202602_kr_00383",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          32284,
+          64569
+        ],
+        "event_uids": [
+          "evt_202602_0010900",
+          "evt_202602_0010901"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01086_2",
+        "bid_id": "bid_202602_kr_01086",
+        "request_id": "req_202602_kr_00402",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          78993,
+          157987
+        ],
+        "event_uids": [
+          "evt_202602_0011592",
+          "evt_202602_0011593"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01151_2",
+        "bid_id": "bid_202602_kr_01151",
+        "request_id": "req_202602_kr_00428",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          25448,
+          50897,
+          76346
+        ],
+        "event_uids": [
+          "evt_202602_0012258",
+          "evt_202602_0012259",
+          "evt_202602_0012260"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01232_2",
+        "bid_id": "bid_202602_kr_01232",
+        "request_id": "req_202602_kr_00456",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          54153,
+          108306
+        ],
+        "event_uids": [
+          "evt_202602_0013406",
+          "evt_202602_0013407"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01297_2",
+        "bid_id": "bid_202602_kr_01297",
+        "request_id": "req_202602_kr_00483",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          32616,
+          65233,
+          97850
+        ],
+        "event_uids": [
+          "evt_202602_0013942",
+          "evt_202602_0013943",
+          "evt_202602_0013944"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01345_2",
+        "bid_id": "bid_202602_kr_01345",
+        "request_id": "req_202602_kr_00501",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          15876,
+          31752,
+          47628,
+          63504
+        ],
+        "event_uids": [
+          "evt_202602_0014475",
+          "evt_202602_0014476",
+          "evt_202602_0014477",
+          "evt_202602_0014479"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_kr_01367_2",
+        "bid_id": "bid_202602_kr_01367",
+        "request_id": "req_202602_kr_00508",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          34025,
+          68050,
+          102075,
+          136101
+        ],
+        "event_uids": [
+          "evt_202602_0014816",
+          "evt_202602_0014817",
+          "evt_202602_0014818",
+          "evt_202602_0014819"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00033_1",
+        "bid_id": "bid_202602_vn_00033",
+        "request_id": "req_202602_vn_00012",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          45093,
+          90187
+        ],
+        "event_uids": [
+          "evt_202602_0000347",
+          "evt_202602_0000349"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00068_1",
+        "bid_id": "bid_202602_vn_00068",
+        "request_id": "req_202602_vn_00027",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          28310,
+          56621,
+          84932
+        ],
+        "event_uids": [
+          "evt_202602_0000669",
+          "evt_202602_0000670",
+          "evt_202602_0000671"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00116_2",
+        "bid_id": "bid_202602_vn_00116",
+        "request_id": "req_202602_vn_00043",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17993,
+          35986,
+          53979,
+          71973
+        ],
+        "event_uids": [
+          "evt_202602_0001051",
+          "evt_202602_0001052",
+          "evt_202602_0001053",
+          "evt_202602_0001054"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00129_1",
+        "bid_id": "bid_202602_vn_00129",
+        "request_id": "req_202602_vn_00047",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          38518,
+          77036,
+          115555
+        ],
+        "event_uids": [
+          "evt_202602_0001119",
+          "evt_202602_0001120",
+          "evt_202602_0001122"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00230_1",
+        "bid_id": "bid_202602_vn_00230",
+        "request_id": "req_202602_vn_00093",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          45005,
+          90010,
+          135016
+        ],
+        "event_uids": [
+          "evt_202602_0002283",
+          "evt_202602_0002286",
+          "evt_202602_0002287"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00289_1",
+        "bid_id": "bid_202602_vn_00289",
+        "request_id": "req_202602_vn_00117",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          55473,
+          110946
+        ],
+        "event_uids": [
+          "evt_202602_0002940",
+          "evt_202602_0002941"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00337_2",
+        "bid_id": "bid_202602_vn_00337",
+        "request_id": "req_202602_vn_00135",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17449,
+          34898,
+          52347,
+          69796
+        ],
+        "event_uids": [
+          "evt_202602_0003678",
+          "evt_202602_0003679",
+          "evt_202602_0003680",
+          "evt_202602_0003681"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00433_1",
+        "bid_id": "bid_202602_vn_00433",
+        "request_id": "req_202602_vn_00176",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19750,
+          39500,
+          59250,
+          79000
+        ],
+        "event_uids": [
+          "evt_202602_0004347",
+          "evt_202602_0004348",
+          "evt_202602_0004349",
+          "evt_202602_0004350"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00447_1",
+        "bid_id": "bid_202602_vn_00447",
+        "request_id": "req_202602_vn_00182",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          32469,
+          64939,
+          97408,
+          129878
+        ],
+        "event_uids": [
+          "evt_202602_0004619",
+          "evt_202602_0004620",
+          "evt_202602_0004621",
+          "evt_202602_0004622"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00503_1",
+        "bid_id": "bid_202602_vn_00503",
+        "request_id": "req_202602_vn_00200",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24552,
+          49104,
+          73657
+        ],
+        "event_uids": [
+          "evt_202602_0005200",
+          "evt_202602_0005202",
+          "evt_202602_0005203"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00525_1",
+        "bid_id": "bid_202602_vn_00525",
+        "request_id": "req_202602_vn_00207",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26884,
+          53768,
+          80652
+        ],
+        "event_uids": [
+          "evt_202602_0005385",
+          "evt_202602_0005386",
+          "evt_202602_0005387"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00571_1",
+        "bid_id": "bid_202602_vn_00571",
+        "request_id": "req_202602_vn_00224",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22478,
+          44956,
+          67434,
+          89912
+        ],
+        "event_uids": [
+          "evt_202602_0006105",
+          "evt_202602_0006107",
+          "evt_202602_0006109",
+          "evt_202602_0006110"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00573_2",
+        "bid_id": "bid_202602_vn_00573",
+        "request_id": "req_202602_vn_00225",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22667,
+          45335,
+          68003,
+          90671
+        ],
+        "event_uids": [
+          "evt_202602_0006142",
+          "evt_202602_0006143",
+          "evt_202602_0006144",
+          "evt_202602_0006145"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00641_1",
+        "bid_id": "bid_202602_vn_00641",
+        "request_id": "req_202602_vn_00249",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21092,
+          42185,
+          63278
+        ],
+        "event_uids": [
+          "evt_202602_0006903",
+          "evt_202602_0006904",
+          "evt_202602_0006905"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00661_1",
+        "bid_id": "bid_202602_vn_00661",
+        "request_id": "req_202602_vn_00257",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39388,
+          78776
+        ],
+        "event_uids": [
+          "evt_202602_0007110",
+          "evt_202602_0007111"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00693_2",
+        "bid_id": "bid_202602_vn_00693",
+        "request_id": "req_202602_vn_00268",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          75999,
+          151998
+        ],
+        "event_uids": [
+          "evt_202602_0007458",
+          "evt_202602_0007459"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00707_1",
+        "bid_id": "bid_202602_vn_00707",
+        "request_id": "req_202602_vn_00273",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30632,
+          61265
+        ],
+        "event_uids": [
+          "evt_202602_0007551",
+          "evt_202602_0007552"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00723_1",
+        "bid_id": "bid_202602_vn_00723",
+        "request_id": "req_202602_vn_00280",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          21749,
+          43498,
+          65248
+        ],
+        "event_uids": [
+          "evt_202602_0007691",
+          "evt_202602_0007692",
+          "evt_202602_0007693"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00747_2",
+        "bid_id": "bid_202602_vn_00747",
+        "request_id": "req_202602_vn_00289",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          56788,
+          113577,
+          170366
+        ],
+        "event_uids": [
+          "evt_202602_0007888",
+          "evt_202602_0007889",
+          "evt_202602_0007890"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_00787_1",
+        "bid_id": "bid_202602_vn_00787",
+        "request_id": "req_202602_vn_00306",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22328,
+          44657,
+          66986,
+          89315
+        ],
+        "event_uids": [
+          "evt_202602_0008140",
+          "evt_202602_0008141",
+          "evt_202602_0008142",
+          "evt_202602_0008143"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_01196_2",
+        "bid_id": "bid_202602_vn_01196",
+        "request_id": "req_202602_vn_00473",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30115,
+          60230
+        ],
+        "event_uids": [
+          "evt_202602_0012750",
+          "evt_202602_0012751"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_01218_2",
+        "bid_id": "bid_202602_vn_01218",
+        "request_id": "req_202602_vn_00481",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          25112,
+          50225,
+          75338
+        ],
+        "event_uids": [
+          "evt_202602_0012856",
+          "evt_202602_0012858",
+          "evt_202602_0012859"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_01456_2",
+        "bid_id": "bid_202602_vn_01456",
+        "request_id": "req_202602_vn_00576",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          69284,
+          138568
+        ],
+        "event_uids": [
+          "evt_202602_0015191",
+          "evt_202602_0015192"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_01484_2",
+        "bid_id": "bid_202602_vn_01484",
+        "request_id": "req_202602_vn_00587",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          50402,
+          100804,
+          151206
+        ],
+        "event_uids": [
+          "evt_202602_0015452",
+          "evt_202602_0015453",
+          "evt_202602_0015454"
+        ]
+      },
+      {
+        "view_session_id": "vs_202602_vn_01510_2",
+        "bid_id": "bid_202602_vn_01510",
+        "request_id": "req_202602_vn_00595",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          40909,
+          81818
+        ],
+        "event_uids": [
+          "evt_202602_0015671",
+          "evt_202602_0015672"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_kr_00269_2",
+        "bid_id": "bid_202603_kr_00269",
+        "request_id": "req_202603_kr_00097",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          18695,
+          37391,
+          56087,
+          74783
+        ],
+        "event_uids": [
+          "evt_202603_0002590",
+          "evt_202603_0002591",
+          "evt_202603_0002592",
+          "evt_202603_0002593"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_kr_00290_2",
+        "bid_id": "bid_202603_kr_00290",
+        "request_id": "req_202603_kr_00105",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          39603,
+          79207
+        ],
+        "event_uids": [
+          "evt_202603_0002829",
+          "evt_202603_0002830"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_kr_00400_2",
+        "bid_id": "bid_202603_kr_00400",
+        "request_id": "req_202603_kr_00149",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          45384,
+          90768
+        ],
+        "event_uids": [
+          "evt_202603_0004202",
+          "evt_202603_0004203"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_kr_00695_2",
+        "bid_id": "bid_202603_kr_00695",
+        "request_id": "req_202603_kr_00258",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          27046,
+          54092,
+          81138
+        ],
+        "event_uids": [
+          "evt_202603_0007018",
+          "evt_202603_0007019",
+          "evt_202603_0007020"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_vn_00108_2",
+        "bid_id": "bid_202603_vn_00108",
+        "request_id": "req_202603_vn_00038",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26668,
+          53336,
+          80004
+        ],
+        "event_uids": [
+          "evt_202603_0001104",
+          "evt_202603_0001105",
+          "evt_202603_0001106"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_vn_00204_2",
+        "bid_id": "bid_202603_vn_00204",
+        "request_id": "req_202603_vn_00075",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          16037,
+          32075,
+          48112,
+          64150
+        ],
+        "event_uids": [
+          "evt_202603_0001847",
+          "evt_202603_0001848",
+          "evt_202603_0001849",
+          "evt_202603_0001850"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_vn_00246_2",
+        "bid_id": "bid_202603_vn_00246",
+        "request_id": "req_202603_vn_00092",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          27629,
+          55259,
+          82889
+        ],
+        "event_uids": [
+          "evt_202603_0002297",
+          "evt_202603_0002298",
+          "evt_202603_0002299"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_vn_00555_2",
+        "bid_id": "bid_202603_vn_00555",
+        "request_id": "req_202603_vn_00218",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          18919,
+          37839,
+          56759,
+          75679
+        ],
+        "event_uids": [
+          "evt_202603_0005811",
+          "evt_202603_0005812",
+          "evt_202603_0005813",
+          "evt_202603_0005814"
+        ]
+      },
+      {
+        "view_session_id": "vs_202603_vn_00724_2",
+        "bid_id": "bid_202603_vn_00724",
+        "request_id": "req_202603_vn_00282",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          43311,
+          86622
+        ],
+        "event_uids": [
+          "evt_202603_0007391",
+          "evt_202603_0007392"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00172_2",
+        "bid_id": "bid_202604_kr_00172",
+        "request_id": "req_202604_kr_00066",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          30355,
+          60710,
+          91065,
+          121421
+        ],
+        "event_uids": [
+          "evt_202604_0001665",
+          "evt_202604_0001666",
+          "evt_202604_0001667",
+          "evt_202604_0001668"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00238_2",
+        "bid_id": "bid_202604_kr_00238",
+        "request_id": "req_202604_kr_00089",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          12410,
+          24821,
+          37232,
+          49643
+        ],
+        "event_uids": [
+          "evt_202604_0002272",
+          "evt_202604_0002273",
+          "evt_202604_0002274",
+          "evt_202604_0002275"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00266_2",
+        "bid_id": "bid_202604_kr_00266",
+        "request_id": "req_202604_kr_00100",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23361,
+          46723,
+          70085,
+          93447
+        ],
+        "event_uids": [
+          "evt_202604_0002645",
+          "evt_202604_0002646",
+          "evt_202604_0002647",
+          "evt_202604_0002648"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00353_2",
+        "bid_id": "bid_202604_kr_00353",
+        "request_id": "req_202604_kr_00136",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          12521,
+          25043,
+          37565,
+          50087
+        ],
+        "event_uids": [
+          "evt_202604_0003704",
+          "evt_202604_0003705",
+          "evt_202604_0003706",
+          "evt_202604_0003707"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00434_2",
+        "bid_id": "bid_202604_kr_00434",
+        "request_id": "req_202604_kr_00166",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          42296,
+          84593
+        ],
+        "event_uids": [
+          "evt_202604_0004178",
+          "evt_202604_0004179"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00492_2",
+        "bid_id": "bid_202604_kr_00492",
+        "request_id": "req_202604_kr_00190",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          41133,
+          82266,
+          123399
+        ],
+        "event_uids": [
+          "evt_202604_0004647",
+          "evt_202604_0004651",
+          "evt_202604_0004653"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00520_2",
+        "bid_id": "bid_202604_kr_00520",
+        "request_id": "req_202604_kr_00201",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          20970,
+          41941,
+          62912,
+          83883
+        ],
+        "event_uids": [
+          "evt_202604_0004969",
+          "evt_202604_0004970",
+          "evt_202604_0004971",
+          "evt_202604_0004972"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00583_2",
+        "bid_id": "bid_202604_kr_00583",
+        "request_id": "req_202604_kr_00226",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          26055,
+          52111,
+          78167
+        ],
+        "event_uids": [
+          "evt_202604_0005779",
+          "evt_202604_0005780",
+          "evt_202604_0005781"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00625_2",
+        "bid_id": "bid_202604_kr_00625",
+        "request_id": "req_202604_kr_00241",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          39306,
+          78612,
+          117919
+        ],
+        "event_uids": [
+          "evt_202604_0006143",
+          "evt_202604_0006144",
+          "evt_202604_0006145"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00668_2",
+        "bid_id": "bid_202604_kr_00668",
+        "request_id": "req_202604_kr_00256",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          27463,
+          54927
+        ],
+        "event_uids": [
+          "evt_202604_0006496",
+          "evt_202604_0006497"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00671_2",
+        "bid_id": "bid_202604_kr_00671",
+        "request_id": "req_202604_kr_00257",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          24863,
+          49726,
+          74589
+        ],
+        "event_uids": [
+          "evt_202604_0006572",
+          "evt_202604_0006573",
+          "evt_202604_0006574"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_kr_00930_2",
+        "bid_id": "bid_202604_kr_00930",
+        "request_id": "req_202604_kr_00357",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          70933,
+          141867
+        ],
+        "event_uids": [
+          "evt_202604_0009085",
+          "evt_202604_0009086"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_vn_00560_2",
+        "bid_id": "bid_202604_vn_00560",
+        "request_id": "req_202604_vn_00222",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          31210,
+          62420,
+          93631
+        ],
+        "event_uids": [
+          "evt_202604_0005854",
+          "evt_202604_0005855",
+          "evt_202604_0005856"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_vn_00640_2",
+        "bid_id": "bid_202604_vn_00640",
+        "request_id": "req_202604_vn_00252",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          22745,
+          45490
+        ],
+        "event_uids": [
+          "evt_202604_0006956",
+          "evt_202604_0006957"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_vn_00801_2",
+        "bid_id": "bid_202604_vn_00801",
+        "request_id": "req_202604_vn_00319",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          13128,
+          26256,
+          39384,
+          52512
+        ],
+        "event_uids": [
+          "evt_202604_0008541",
+          "evt_202604_0008542",
+          "evt_202604_0008543",
+          "evt_202604_0008544"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_vn_00949_2",
+        "bid_id": "bid_202604_vn_00949",
+        "request_id": "req_202604_vn_00375",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          52958,
+          105917
+        ],
+        "event_uids": [
+          "evt_202604_0009932",
+          "evt_202604_0009933"
+        ]
+      },
+      {
+        "view_session_id": "vs_202604_vn_01158_2",
+        "bid_id": "bid_202604_vn_01158",
+        "request_id": "req_202604_vn_00453",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23874,
+          47749,
+          71624,
+          95499
+        ],
+        "event_uids": [
+          "evt_202604_0011421",
+          "evt_202604_0011422",
+          "evt_202604_0011423",
+          "evt_202604_0011424"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00381_2",
+        "bid_id": "bid_202605_kr_00381",
+        "request_id": "req_202605_kr_00149",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          22434,
+          44868,
+          67302,
+          89737
+        ],
+        "event_uids": [
+          "evt_202605_0003464",
+          "evt_202605_0003465",
+          "evt_202605_0003466",
+          "evt_202605_0003467"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00466_2",
+        "bid_id": "bid_202605_kr_00466",
+        "request_id": "req_202605_kr_00187",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          16774,
+          33548,
+          50323
+        ],
+        "event_uids": [
+          "evt_202605_0004352",
+          "evt_202605_0004353",
+          "evt_202605_0004354"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00503_2",
+        "bid_id": "bid_202605_kr_00503",
+        "request_id": "req_202605_kr_00199",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          72490,
+          144980
+        ],
+        "event_uids": [
+          "evt_202605_0004785",
+          "evt_202605_0004786"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00534_2",
+        "bid_id": "bid_202605_kr_00534",
+        "request_id": "req_202605_kr_00211",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          48833,
+          97667
+        ],
+        "event_uids": [
+          "evt_202605_0005294",
+          "evt_202605_0005295"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00619_2",
+        "bid_id": "bid_202605_kr_00619",
+        "request_id": "req_202605_kr_00244",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          15501,
+          31002,
+          46504
+        ],
+        "event_uids": [
+          "evt_202605_0005846",
+          "evt_202605_0005847",
+          "evt_202605_0005848"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00766_2",
+        "bid_id": "bid_202605_kr_00766",
+        "request_id": "req_202605_kr_00303",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          18218,
+          36436,
+          54654,
+          72873
+        ],
+        "event_uids": [
+          "evt_202605_0007571",
+          "evt_202605_0007572",
+          "evt_202605_0007573",
+          "evt_202605_0007574"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00787_2",
+        "bid_id": "bid_202605_kr_00787",
+        "request_id": "req_202605_kr_00313",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          44202,
+          88404,
+          132606
+        ],
+        "event_uids": [
+          "evt_202605_0007787",
+          "evt_202605_0007788",
+          "evt_202605_0007789"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_00922_2",
+        "bid_id": "bid_202605_kr_00922",
+        "request_id": "req_202605_kr_00368",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          37825,
+          75650,
+          113475
+        ],
+        "event_uids": [
+          "evt_202605_0009424",
+          "evt_202605_0009425",
+          "evt_202605_0009426"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_01176_2",
+        "bid_id": "bid_202605_kr_01176",
+        "request_id": "req_202605_kr_00468",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          36090,
+          72180
+        ],
+        "event_uids": [
+          "evt_202605_0012339",
+          "evt_202605_0012340"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_kr_01196_2",
+        "bid_id": "bid_202605_kr_01196",
+        "request_id": "req_202605_kr_00476",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          43027,
+          86054,
+          129081
+        ],
+        "event_uids": [
+          "evt_202605_0012629",
+          "evt_202605_0012630",
+          "evt_202605_0012631"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_00234_2",
+        "bid_id": "bid_202605_vn_00234",
+        "request_id": "req_202605_vn_00094",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          16653,
+          33306,
+          49959,
+          66613
+        ],
+        "event_uids": [
+          "evt_202605_0002858",
+          "evt_202605_0002859",
+          "evt_202605_0002860",
+          "evt_202605_0002861"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_00322_2",
+        "bid_id": "bid_202605_vn_00322",
+        "request_id": "req_202605_vn_00128",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          55624,
+          111248
+        ],
+        "event_uids": [
+          "evt_202605_0003767",
+          "evt_202605_0003768"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_00408_2",
+        "bid_id": "bid_202605_vn_00408",
+        "request_id": "req_202605_vn_00161",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19142,
+          38285,
+          57427,
+          76570
+        ],
+        "event_uids": [
+          "evt_202605_0004548",
+          "evt_202605_0004549",
+          "evt_202605_0004550",
+          "evt_202605_0004551"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_00415_2",
+        "bid_id": "bid_202605_vn_00415",
+        "request_id": "req_202605_vn_00164",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          31777,
+          63555
+        ],
+        "event_uids": [
+          "evt_202605_0004595",
+          "evt_202605_0004596"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_00540_2",
+        "bid_id": "bid_202605_vn_00540",
+        "request_id": "req_202605_vn_00213",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          30699,
+          61399
+        ],
+        "event_uids": [
+          "evt_202605_0005875",
+          "evt_202605_0005876"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_01074_2",
+        "bid_id": "bid_202605_vn_01074",
+        "request_id": "req_202605_vn_00420",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          29300,
+          58601
+        ],
+        "event_uids": [
+          "evt_202605_0011318",
+          "evt_202605_0011319"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_01113_2",
+        "bid_id": "bid_202605_vn_01113",
+        "request_id": "req_202605_vn_00436",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          17022,
+          34045,
+          51068,
+          68091
+        ],
+        "event_uids": [
+          "evt_202605_0011615",
+          "evt_202605_0011616",
+          "evt_202605_0011617",
+          "evt_202605_0011618"
+        ]
+      },
+      {
+        "view_session_id": "vs_202605_vn_01198_2",
+        "bid_id": "bid_202605_vn_01198",
+        "request_id": "req_202605_vn_00469",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          23491,
+          46983,
+          70475,
+          93967
+        ],
+        "event_uids": [
+          "evt_202605_0012609",
+          "evt_202605_0012610",
+          "evt_202605_0012611",
+          "evt_202605_0012612"
+        ]
+      },
+      {
+        "view_session_id": "vs_202606_kr_00019_2",
+        "bid_id": "bid_202606_kr_00019",
+        "request_id": "req_202606_kr_00010",
+        "checkpoint_count": 3,
+        "active_time_ms_seq": [
+          30708,
+          61416,
+          92125
+        ],
+        "event_uids": [
+          "evt_202606_0000295",
+          "evt_202606_0000296",
+          "evt_202606_0000297"
+        ]
+      },
+      {
+        "view_session_id": "vs_202606_kr_00124_2",
+        "bid_id": "bid_202606_kr_00124",
+        "request_id": "req_202606_kr_00053",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          22739,
+          45478
+        ],
+        "event_uids": [
+          "evt_202606_0001722",
+          "evt_202606_0001723"
+        ]
+      },
+      {
+        "view_session_id": "vs_202606_kr_00143_2",
+        "bid_id": "bid_202606_kr_00143",
+        "request_id": "req_202606_kr_00060",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          46752,
+          93505
+        ],
+        "event_uids": [
+          "evt_202606_0001973",
+          "evt_202606_0001974"
+        ]
+      },
+      {
+        "view_session_id": "vs_202606_vn_00042_2",
+        "bid_id": "bid_202606_vn_00042",
+        "request_id": "req_202606_vn_00017",
+        "checkpoint_count": 4,
+        "active_time_ms_seq": [
+          19937,
+          39874,
+          59811,
+          79748
+        ],
+        "event_uids": [
+          "evt_202606_0000268",
+          "evt_202606_0000269",
+          "evt_202606_0000270",
+          "evt_202606_0000271"
+        ]
+      },
+      {
+        "view_session_id": "vs_202606_vn_00091_2",
+        "bid_id": "bid_202606_vn_00091",
+        "request_id": "req_202606_vn_00036",
+        "checkpoint_count": 2,
+        "active_time_ms_seq": [
+          44276,
+          88552
+        ],
+        "event_uids": [
+          "evt_202606_0000867",
+          "evt_202606_0000868"
+        ]
+      }
+    ]
+  },
+  "class_b_ga4_registry": [
+    {
+      "reserved_id": "evt_qt_dup_01",
+      "case_type": "duplicate_event_uid",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 2,
+      "expected_fault": "Duplicate event_uid appears twice in ga4_quality_test_events.(jsonl|csv)"
+    },
+    {
+      "reserved_id": "evt_qt_dup_02",
+      "case_type": "duplicate_event_uid",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 2,
+      "expected_fault": "Duplicate event_uid appears twice in ga4_quality_test_events.(jsonl|csv)"
+    },
+    {
+      "reserved_id": "evt_qt_dup_03",
+      "case_type": "duplicate_event_uid",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 2,
+      "expected_fault": "Duplicate event_uid appears twice in ga4_quality_test_events.(jsonl|csv)"
+    },
+    {
+      "reserved_id": "evt_qt_dup_04",
+      "case_type": "duplicate_event_uid",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 2,
+      "expected_fault": "Duplicate event_uid appears twice in ga4_quality_test_events.(jsonl|csv)"
+    },
+    {
+      "reserved_id": "evt_qt_dup_05",
+      "case_type": "duplicate_event_uid",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 2,
+      "expected_fault": "Duplicate event_uid appears twice in ga4_quality_test_events.(jsonl|csv)"
+    },
+    {
+      "reserved_id": "evt_qt_miss_01",
+      "case_type": "missing_required_field_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "missing_customer_request_id"
+    },
+    {
+      "reserved_id": "evt_qt_miss_02",
+      "case_type": "missing_required_field_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "null_event_timestamp"
+    },
+    {
+      "reserved_id": "evt_qt_miss_03",
+      "case_type": "missing_required_field_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "missing_hotel_bid_id_on_offer_event"
+    },
+    {
+      "reserved_id": "evt_qt_miss_04",
+      "case_type": "missing_required_field_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "missing_ga_session_id"
+    },
+    {
+      "reserved_id": "evt_qt_miss_05",
+      "case_type": "missing_required_field_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "missing_room_option_id_on_select_event"
+    },
+    {
+      "reserved_id": "evt_qt_orphan_01",
+      "case_type": "orphan_bid_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "References non-existent hotel_bid_id=bid_qt_nonexistent_01"
+    },
+    {
+      "reserved_id": "evt_qt_orphan_02",
+      "case_type": "orphan_bid_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "References non-existent hotel_bid_id=bid_qt_nonexistent_02"
+    },
+    {
+      "reserved_id": "evt_qt_orphan_03",
+      "case_type": "orphan_bid_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "References non-existent hotel_bid_id=bid_qt_nonexistent_03"
+    },
+    {
+      "reserved_id": "evt_qt_orphan_04",
+      "case_type": "orphan_bid_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "References non-existent room_option_id=bro_qt_nonexistent_01"
+    },
+    {
+      "reserved_id": "evt_qt_orphan_05",
+      "case_type": "orphan_bid_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "References non-existent room_option_id=bro_qt_nonexistent_02"
+    },
+    {
+      "reserved_id": "evt_qt_mismatch_01",
+      "case_type": "request_mismatch_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "customer_request_id=req_202509_kr_00001 disagrees with bid parent customerRequest=req_202509_kr_00007"
+    },
+    {
+      "reserved_id": "evt_qt_mismatch_02",
+      "case_type": "request_mismatch_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "customer_request_id=req_202509_kr_00001 disagrees with bid parent customerRequest=req_202509_kr_00007"
+    },
+    {
+      "reserved_id": "evt_qt_mismatch_03",
+      "case_type": "request_mismatch_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "customer_request_id=req_202509_kr_00001 disagrees with bid parent customerRequest=req_202509_kr_00008"
+    },
+    {
+      "reserved_id": "evt_qt_mismatch_04",
+      "case_type": "request_mismatch_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "customer_request_id=req_202509_kr_00001 disagrees with bid parent customerRequest=req_202509_kr_00009"
+    },
+    {
+      "reserved_id": "evt_qt_mismatch_05",
+      "case_type": "request_mismatch_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "customer_request_id=req_202509_kr_00001 disagrees with bid parent customerRequest=req_202509_kr_00009"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_01",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T00:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_02",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T00:15:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_03",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T01:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_04",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T02:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_05",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T04:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_06",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-01T12:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_07",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-02T00:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "evt_qt_postcut_08",
+      "case_type": "post_cutoff_event_ga4",
+      "classification": "INTENTIONAL_FAULT_GA4",
+      "row_count": 1,
+      "expected_fault": "event_timestamp=2026-12-03T00:00:00Z >= global cutoff 2026-12-01T00:00:00Z"
+    },
+    {
+      "reserved_id": "obs_qt_postcut_01",
+      "case_type": "post_cutoff_observation_window",
+      "classification": "INTENTIONAL_FAULT_METADATA",
+      "row_count": 1,
+      "expected_fault": "observation_windows.asOf=2026-12-01T02:00:00Z strictly > global cutoff 2026-12-01T00:00:00Z"
+    }
+  ]
+}
